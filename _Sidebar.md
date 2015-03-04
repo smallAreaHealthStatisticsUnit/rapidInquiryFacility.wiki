@@ -9,3 +9,14 @@
 # Design
 
 * [Database Design] (https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/Database-design)
+
+# Install
+
+## Postgres
+
+* Installing the RIF from github
+* Installing the RIF from a pg_dump (Postgres database dump) file
+
+## Microsoft SQL Server
+
+* Installing the RIF from github
