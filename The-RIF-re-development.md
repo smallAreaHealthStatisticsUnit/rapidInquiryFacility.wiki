@@ -10,6 +10,7 @@ IT Administrators will appreciate the ability to generate an audit trail that wi
 
 The development will also focus on optimising RIF performance on very large datasets to allow the RIF to be used on larger studies than at present. The new RIF will also be designed as a multi user application fully able to support the complex information governance requirements to keep research health databases secure.
 
+![Screenshot of RIF 4.0](http://www.sahsu.org/sites/impc_sahsu/files/disease_mapping_screenshot.png)
 References:
 
 1. P Aylin, R Maheswaran, J Wakefield, S Cockings, L Jarup, R Arnold, G Wheeler, P Elliott. A national facility for small area disease mapping and rapid initial assessment of apparent disease clusters around a point source: the UK Small Area Health Statistics Unit. J Public Health 1999; 21(3): 289-298. doi:10.1093/pubmed/21.3.289
