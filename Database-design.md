@@ -1,6 +1,6 @@
 # Database design documentation
 
-The database design documentation was created using http://dbmstools.sourceforge.net/. See the [https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/tree/master/rifDatabase/ERD#rif-erd] (https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/tree/master/rifDatabase/ERD#rif-erd) file in the rifDatabase/ERD directory for how to re-create it. This is the current SAHSULAND database. The core schema and the SAHSUland example data are documented.
+The database design documentation was created using http://dbmstools.sourceforge.net/. See the [README.md](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/tree/master/rifDatabase/ERD#rif-erd) file in the rifDatabase/ERD directory for how to re-create it. This is the current SAHSULAND database. The core schema and the SAHSUland example data are documented.
 
 * [SAHSUland core rif40 schema](github-windows://openRepo/https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility?branch=master&filepath=rifDatabase%2FERD%2Frif40%2Findex-sahsuland-postgres8.html)
 
