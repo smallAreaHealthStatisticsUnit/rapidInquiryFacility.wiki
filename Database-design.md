@@ -1,9 +1,13 @@
 # Database design documentation
 
-Any early draft of the database design documentation was created using http://dbmstools.sourceforge.net/. See the README.txt file in the rifDatabase/ERD directory. This is the standard SAHSULAND database as at the SQL server port split.
+The database design documentation was created using http://dbmstools.sourceforge.net/. See the README.md file in the rifDatabase/ERD directory for how to re-create it. This is the current SAHSULAND database. The core schema and the SAHSUland example data are documented.
 
-[View using Github for Windows](github-windows://openRepo/https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility?branch=master&filepath=rifDatabase%2FERD%2Fdocs%2Findex-sahsuland-postgres8.html)
+* [SAHSUland core rif40 schema](github-windows://openRepo/https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility?branch=master&filepath=rifDatabase%2FERD%2Frif40%2Findex-rif40-postgres8.html)
 
-You will need to have rapidInquiryFacility as a local repository.
+* [SAHSUland example data - the rif_data schema](github-windows://openRepo/https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility?branch=master&filepath=rifDatabase%2FERD%2Fsahsuland%2Findex-sahsuland-postgres8.html)
 
-The process will be automated and properly documented later.
+The following are not documented:
+
+* Partitioning (rif40_partitions schema). This will be a separate series of WIKIs.
+* PL/pgsql code in rif40_<code area/type, e.g. R, sql, sm - for statemachine, geo>_pkgs. Again this will be documented separately.
+* rif_studies (example test case data; also show structure of the output tables)
