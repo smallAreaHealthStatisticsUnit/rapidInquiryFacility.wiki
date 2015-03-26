@@ -14,9 +14,9 @@
 
 ## Postgres
 
-* Building the RIF from github
-* Installing the RIF from a pg_dump (Postgres database dump) file
+* [Building](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/Postgres/BUILD.md) the RIF database from github
+* Installing the RIF database from a pg_dump (Postgres database dump) file
 
 ## Microsoft SQL Server
 
-* Building the RIF from github
+* Building the RIF database from github
