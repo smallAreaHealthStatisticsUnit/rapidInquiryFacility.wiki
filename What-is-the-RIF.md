@@ -15,9 +15,9 @@ The software application was originally developed in the late 1990s by SAHSU sta
 ## Screenshots of the new RIF 4.0: 
 
 1. Start Dialog
-![RIF 4.0 Start Dialog](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/StatDialog.png)
+![RIF 4.0 Start Dialog](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/StatDialog.png =250x)
 2. Run Dialog
-![RIF 4.0 Run Dialog](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/runDialog.png =400px)
+![RIF 4.0 Run Dialog](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/runDialog.png)
 3. Investigation Parameters
 ![RIF 4.0 Investigation Parameters](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/invParameters.png)
 4. Disease Mapping Study Area Selection
