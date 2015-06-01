@@ -1,3 +1,5 @@
+# What is the RIF?
+
 The Rapid Inquiry Facility (RIF) is an application that supports two types of environmental health activities: disease mapping studies and risk analysis studies. It was designed to help epidemiologists and public health researchers to rapidly investigate potential environmental hazards, especially those related to industrial sites. The tool uses health, environmental, socio-economic, population and geographic data to calculate risks in relation to sources of exposure and to generate maps.
 
 Disease mapping studies are used to visualise mortality or morbidity rates and risks across an area. They are used to explore spatial patterns of health outcomes; identify potential issues regarding data quality by geographical area; and identify areas which need additional study.  
@@ -6,13 +8,21 @@ Risk analysis studies are used to provide an initial investigation into whether 
 
 The software application was originally developed in the late 1990s by SAHSU staff. The most widely used RIF distribution (version 3.x) an embedded plug-in for ArcGIS 9.x has been employed by many institution and public health practitioners around the world to both automatically  generate disease maps and asses disease risk in proximity to  known source of pollution.
 
-Screenshot of the old RIF 3.x, an embedded plug-in for ArcGIS 9
+# Screen Shots
+##Screenshot of the old RIF 3.x, an embedded plug-in for ArcGIS 9
 ![RIF 3.0 screenshot](http://www.sahsu.org/sites/impc_sahsu/files/rif%203%20screenshot.png)
 
-Screenshots of the new RIF 4.0: ![RIF 4.0 Start Dialog](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/StatDialog.png)
+## Screenshots of the new RIF 4.0: 
+
+1. Start Dialog
+![RIF 4.0 Start Dialog](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/StatDialog.png)
+2. Run Dialog
 ![RIF 4.0 Run Dialog](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/ScreenshotsrunDialog.png)
+3. Investigation Parameters
 ![RIF 4.0 Investigation Parameters](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/invParameters.png)
+4. Disease Mapping Study Area Selection
 ![RIF 4.0 Disease Mapping Study Area Selection](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/studyArea.png)
+5. Map Synchronisation
 ![RIF 4.0 Map Synchronisation](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/syncMap.png)
 
 This software was developed as part of the [EUROHEIS and EUROHEIS2] (http://www.euroheis.org projects), funded by the European Commission’s Directorate for General Health and Consumer Protection.  It also received funding from the US Center for Disease Control (CDC) as part of the [US] [Environment and Health Public Tracking Program] (http://www.cdc.gov/nceh/tracking).
