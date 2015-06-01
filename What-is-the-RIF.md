@@ -14,30 +14,33 @@ The software application was originally developed in the late 1990s by SAHSU sta
 
 ## Screenshots of the new RIF 4.0: 
 
-1. Initial Screen
+* Initial Screen
 
 ![RIF 4.0 Initial Screen](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/Screenshot%202015-06-01%2014.00.54.png)
 
 This is the current view of the web facing test server (still behind two firewalls until it passes penetration testing). Currently the middleware is not running, hence the error.  
 
-2. Run Dialog
+* Run Dialog
 ![RIF 4.0 Run Dialog](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/runDialog.png)
 
 This shows a study about to be run. Unlike the old RIF the front end sends the study to the middleware which verifies it and them saves the study in the database. The study is then run by the RIF batch. The databaser extracts the health data and then hands the data over to R for processing before saving the process data in the database.   
 
-3. Investigation Parameters
+* Investigation Parameters
 ![RIF 4.0 Investigation Parameters](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/invParameters.png)
 
-This shows an investifations being setup
+This shows an investigation being setup.
 
-4. Disease Mapping Study Area Selection
+* Disease Mapping Study Area Selection
 ![RIF 4.0 Disease Mapping Study Area Selection](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/studyArea.png)
-5. Map Synchronisation
+
+This shows a disease mapping study area being selected.
+
+* Map Synchronisation
 ![RIF 4.0 Map Synchronisation](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/syncMap.png)
 
-This shows the user being asked to pick between the map or the table of areas
+This shows the user being asked to pick between the map or the table of areas.
 
-6. Statistics Dialog
+* Statistics Dialog
 <img src="https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/StatDialog.png" alt="RIF 4.0 Start Dialog" onclick="window.open(this.href); return false;" onkeypress="window.open(this.href); return false;"/>
 
 This box show the choosing of the statistical methods.
