@@ -16,6 +16,9 @@ The software application was originally developed in the late 1990s by SAHSU sta
 
 1. Start Dialog
 <img src="https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/StatDialog.png" alt="RIF 4.0 Start Dialog" onclick="window.open(this.href); return false;" onkeypress="window.open(this.href); return false;"/>
+
+The start dialog
+
 2. Run Dialog
 ![RIF 4.0 Run Dialog](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/runDialog.png)
 3. Investigation Parameters
