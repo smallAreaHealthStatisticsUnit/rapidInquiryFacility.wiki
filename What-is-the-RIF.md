@@ -9,6 +9,10 @@ The software application was originally developed in the late 1990s by SAHSU sta
 Screenshot of the old RIF 3.x, an embedded plug-in for ArcGIS 9
 ![RIF 3.0 screenshot](http://www.sahsu.org/sites/impc_sahsu/files/rif%203%20screenshot.png)
 
-Screenshot of the new RIF 4.0: ![RIF 4.0 Start Dialog](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/StatDialog.png)
+Screenshots of the new RIF 4.0: ![RIF 4.0 Start Dialog](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/StatDialog.png)
+![RIF 4.0 Run Dialog](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/ScreenshotsRunDialog.png)
+![RIF 4.0 Run Parameters](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/runParameters.png)
+![RIF 4.0 Disease Mapping Study Area Selection](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/studyArea.png)
+![RIF 4.0 Map Synchronisation](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/SyncMap.png)
 
 This software was developed as part of the [EUROHEIS and EUROHEIS2] (http://www.euroheis.org projects), funded by the European Commission’s Directorate for General Health and Consumer Protection.  It also received funding from the US Center for Disease Control (CDC) as part of the [US] [Environment and Health Public Tracking Program] (http://www.cdc.gov/nceh/tracking).
