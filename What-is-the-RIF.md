@@ -6,7 +6,9 @@ Risk analysis studies are used to provide an initial investigation into whether 
 
 The software application was originally developed in the late 1990s by SAHSU staff. The most widely used RIF distribution (version 3.x) an embedded plug-in for ArcGIS 9.x has been employed by many institution and public health practitioners around the world to both automatically  generate disease maps and asses disease risk in proximity to  known source of pollution.
 
-Screenshot of the RIF 3.x, an embedded plug-in for ArcGIS 9
+Screenshot of the old RIF 3.x, an embedded plug-in for ArcGIS 9
 ![RIF 3.0 screenshot](http://www.sahsu.org/sites/impc_sahsu/files/rif%203%20screenshot.png)
+
+Screenshot of the new RIF 4.0: ![https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/StatDialog.png)
 
 This software was developed as part of the [EUROHEIS and EUROHEIS2] (http://www.euroheis.org projects), funded by the European Commission’s Directorate for General Health and Consumer Protection.  It also received funding from the US Center for Disease Control (CDC) as part of the [US] [Environment and Health Public Tracking Program] (http://www.cdc.gov/nceh/tracking).
