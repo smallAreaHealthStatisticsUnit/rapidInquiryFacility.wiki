@@ -11,7 +11,7 @@ Screenshot of the old RIF 3.x, an embedded plug-in for ArcGIS 9
 
 Screenshots of the new RIF 4.0: ![RIF 4.0 Start Dialog](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/StatDialog.png)
 ![RIF 4.0 Run Dialog](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/ScreenshotsRunDialog.png)
-![RIF 4.0 Run Parameters](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/runParameters.png)
+![RIF 4.0 Investigation Parameters](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/invParameters.png)
 ![RIF 4.0 Disease Mapping Study Area Selection](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/studyArea.png)
 ![RIF 4.0 Map Synchronisation](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/SyncMap.png)
 
