@@ -2,13 +2,11 @@
 
 The database design documentation was created using http://dbmstools.sourceforge.net/. See the [README.md](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/tree/master/rifDatabase/ERD#rif-erd) file in the rifDatabase/ERD directory for how to re-create it. This is the current SAHSULAND database. The core schema and the SAHSUland example data are documented.
 
-* [SAHSUland core rif40 schema](github-windows://openRepo/https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility?branch=master&filepath=rifDatabase%2FERD%2Frif40%2Findex-sahsuland-postgres8.html)
+* [SAHSUland core rif40 schema](https://rawgit.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/master/rifDatabase/ERD/rif40/index-sahsuland-postgres8.html)
 
-* [SAHSUland example data - the rif_data schema](github-windows://openRepo/https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility?branch=master&filepath=rifDatabase%2FERD%2Fsahsuland%2Findex-sahsuland-postgres8.html)
+* [SAHSUland example data - the rif_data schema](https://rawgit.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/master/rifDatabase/ERD/sahsuland/index-sahsuland-postgres8.html)
 
-* [Example test case data; also show structure of the output tables - the rif_studies schema](github-windows://openRepo/https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility?branch=master&filepath=rifDatabase%2FERD%2Frif_studies%2Findex-sahsuland-postgres8.html)
-
-**You will need a Windows version of the github client installed to view these schemas or point your browser to the rapidInquiryFacility/rifDatabase/ERD/rif40 or sahsuland or rif_studies directory.**
+* [Example test case data; also show structure of the output tables - the rif_studies schema](https://rawgit.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/master/rifDatabase/ERD/rif_studies/index-sahsuland-postgres8.html)
 
 The following are not documented:
 
