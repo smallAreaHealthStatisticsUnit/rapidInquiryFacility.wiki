@@ -51,9 +51,21 @@ pieces of information for the next step.
 Edit the properties file located at:
 rapidInquiryFacility\rifDataLoaderTool\src\main\resources\RIFDataLoaderToolStartupProperties.properties file.
 
-First, ensure the property databaseType is set to the correct value.  By default it is 'pg', which tells the Data
-Loader Tool to use the properties prefixed with 'pg.' that are designed for Postgres.  If you're using PostgreSQL
-you don't have to change this parameter.  Second, set port and host properties (eg: pg.host=localhost, pg.port=5432). 
+You may need to alter a few of the properties before the build can produce an executable that will work.  These
+are:
+1. databaseType: by default it's 'pg' for PostgreSQL but in future it will also need 'ms' for SQL Server.  This
+property tells the Data Loader Tool whether it should use the pg.* property values or the ms.* property values.
+2. databaseName: We use tmp_sahsu_db but in future it may be renamed.
+2. host: typically localhost but it refer to a network host as well.
+3. port: typically 5432 for PostgreSQL and 1433 for SQL Server.
+4. databasePasswordFile: The full path of a text file that contains the userID and password of the user that the
+Data Loader Tool will act as when it tries to create and process tables in tmp_sahsu_db. An example path might
+be C://rif_scripts//db//RIFDatabaseProperties.txt and that file will contain two lines that might look like 
+this:
+
+userID=postgres
+password=wilbur1
+
 The Data Loader Tool will now know enough to determine how to connect with the tmp_sahsu_db that you have set up
 already.  This property file will automatically be included in the build we do to create an executable jar file,
 but to do that, we'll need Maven.
@@ -76,20 +88,10 @@ the dependencies it needs to work.  When the script has successfully completed, 
 JAR file called rifDataLoaderTool.jar.  It will be located in the target directory Maven uses to generate its build
 products.  For example, it could be something like "C:\Users\kgarwood\Desktop\GitHub\rapidInquiryFacility\rifDataLoaderTool\target\rifDataLoaderTool.jar"
 
-We're almost ready to go but we have to ensure we have the following file installed:
-C:\rif_scripts\db\RIFDatabaseProperties.txt.  You can see this referenced in these two classes:
-1. dataLoaderTool.dataStorageLayer.pg.PGSQLConnectionManager
-2. dataLoaderTool.dataStorageLayer.ms.MSSQLConnectionManager
-
-This is a hard-coded dependency that should be changed soon.  The file name should be migrated to be another
-property in the RIFDatabaseProperties.txt file.  It is just a properties file that will contain entries like
-userID=postgres
-password=[whatever the password is for your postgres role is]
-
-This file is where the Data Loader Tool finds out the password for the user that will execute the queries that the tool generates.
-
-Now you should be able to double click on the executable jar file and see the application come up.
-
+Now double click on rifDataLoaderTool.jar.  It should work now, but remember if you take it away to another machine
+you will need to make sure you have the same file available in the same location that is expected in the
+databasePasswordFile property that appears in the RIFDataLoaderToolStartupProperties.properties file we described
+in Step 3.
 
 
 
