@@ -2,6 +2,27 @@ by Kevin Garwood
 
 This page covers some installation notes for setting up parts of the RIF that are not already covered by the database installation notes.
 
+# Building and Installing the Main RIF Web Application
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 # Building and Installing the Data Loader Tool
@@ -26,7 +47,7 @@ Tool assumes that these exist.  Take note of the host and port that you would ac
 would be host=localhost and port=5232 for PostgreSQL. In SQL Server, port would typically be 1433.  You'll need these
 pieces of information for the next step.
 
-Step 3: Set database connection parameters for your database.
+**Step 3**: Set database connection parameters for your database.
 Edit the properties file located at:
 rapidInquiryFacility\rifDataLoaderTool\src\main\resources\RIFDataLoaderToolStartupProperties.properties file.
 
@@ -37,7 +58,7 @@ The Data Loader Tool will now know enough to determine how to connect with the t
 already.  This property file will automatically be included in the build we do to create an executable jar file,
 but to do that, we'll need Maven.
 
-**Step 3**: Ensure you have installed Maven
+**Step 4**: Ensure you have installed Maven
 We've set up the database, and now we want to create an executable image for the application that uses the database.
 For that, we'll rely on maven to produce a single executable jar file that you should be able to double click on to
 start the Data Loader Tool Application.
@@ -45,7 +66,7 @@ start the Data Loader Tool Application.
 Download Maven 3.3.9 and ensure that you have added the path to the mvn executable to your path variable.  For example, you might add something like C:\apache-maven-3.3.9\bin.  Ensure that you can type 'mvn' from the command line, no matter
 what directory you're in.
 
-Step 4: Use Maven to build an Executable Jar File
+**Step 5**: Use Maven to build an Executable Jar File
 Open a command-line window and navigate to the rifDataLoaderTool directory in the Github repository.  It might look like:
 C:\Users\kgarwood\Desktop\GitHub\rapidInquiryFacility\rifDataLoaderTool.  You should see a pom.xml file there that will
 contain all the details Maven needs to produce the jar file. 
