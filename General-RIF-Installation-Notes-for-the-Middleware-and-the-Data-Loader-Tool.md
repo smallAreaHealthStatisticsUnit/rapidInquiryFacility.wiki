@@ -5,24 +5,41 @@ This page covers some installation notes for setting up parts of the RIF that ar
 # Building and Installing the Main RIF Web Application
 
 
+# Step 1: Set the properties for the RIF Service
+Now that you have checked out the code repository, you may need to make some changes to the parameter values that
+rifServices uses to support a web application.  Most of these will relate to the database connection properties
+that rifServices will use to interact with the RIF production database that contains all the tables that are used
+by the scientists who are creating studies.
 
 
 
+# Step 2: Use Maven to Build the RIF Web Application
+When Maven is trying to find things, it downloads and moves what it needs to a directory called .m2.  You can usually
+find it somewhere like: C:\Users\kgarwood\.m2.  In this repository, we have some dependencies between projects:
+rifServices depends on rifGenericLibrary and rapidInquiryFacility sub-projects.  In order for Maven to find these
+dependencies, they must first be installed.  Create a command-line window.  We are going to execute the following
+command in multiple directories: 
 
+"mvn -Dmaven.test.skip=true install".  
 
+The 'skip' part tells Maven to not bother running any JUnit test cases.  The install part means that whether the
+product of the build is a pom.xml file, a jar file or a war file, it should be installed in the .m2 directory.
 
+1. Go to rapidInquiryFacility/rapidInquiryFacility and type the command.
+2. Go to rapidInquiryFacility/rifGenericLibrary and type the command.
+3. Go to rapidInquiryFacility/taxonomyServices and type the command.
+4. Go to rapidInquiryFacility/rifServices and type the command.
 
+To see what this sequence of commands has done, go to the .m2\repository\rapidInquiryFacility subdirectory. You
+should see a number of folders, each of which will correspond to an artefactID shown in one of the project POM
+files.  This build process is trying to treat the build products of each sub-project as if they were any other
+kind of dependency to consider. 
 
-
-
-
-
-
-
-
-
-
-
+Now grab the product that matters most.  Go to the target directory for rifServices 
+(ie: rapidInquiryFacility/rifServices/target).  Copy the war file into Tomcat's web application directory
+(eg: C:/Program Files/Apache Software Foundation/Tomcat 8.0/webapps).  If Tomcat is already running, you should see
+that suddenly a folder called "rifServices" appears, which matches the name of the *.war file you just added to
+the webapps directory).
 
 
 # Building and Installing the Data Loader Tool
