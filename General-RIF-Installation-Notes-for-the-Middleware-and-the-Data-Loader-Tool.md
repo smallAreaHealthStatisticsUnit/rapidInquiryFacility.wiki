@@ -86,10 +86,9 @@ contain all the details Maven needs to produce the jar file.
 Type: "mvn compile assembly:single" and press Enter.  The script will probably take awhile to run as it gathers all
 the dependencies it needs to work.  When the script has successfully completed, you should be able to see a new
 JAR file called rifDataLoaderTool.jar.  It will be located in the target directory Maven uses to generate its build
-products.  For example, it could be something like "C:\Users\kgarwood\Desktop\GitHub\rapidInquiryFacility\rifDataLoaderTool\target\rifDataLoaderTool.jar"
+products.  For example, it could be something like "C:\Users\kgarwood\Desktop\GitHub\rapidInquiryFacility\rifDataLoaderTool\target\rifDataLoaderTool-jar-with-dependencies.jar"
 
-Now double click on rifDataLoaderTool.jar.  It should work now, but remember if you take it away to another machine
-you will need to make sure you have the same file available in the same location that is expected in the
+Now double click on rifDataLoaderTool-jar-with-dependencies.jar.  It should work now, but remember if you take it away to another machine you will need to make sure you have the same file available in the same location that is expected in the
 databasePasswordFile property that appears in the RIFDataLoaderToolStartupProperties.properties file we described
 in Step 3.
 
