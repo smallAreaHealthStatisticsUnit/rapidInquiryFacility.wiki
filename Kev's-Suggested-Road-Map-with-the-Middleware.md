@@ -7,12 +7,12 @@ if you want to run any automated test cases, they will be located in the src/tes
 3. Right click over a method in a class
 4. Click "Run As..." and choose JUnit Test.
 
-#Eclipse tips
+# Eclipse tips
 If you're wondering what is calling what, the most useful command is to highlight a method name, right click and choose
 "Call Hierarchy".  This will tell you what might be calling the method in the code base.  If nothing is calling it, then
 it might be a piece of dead code that you can comment out and then later remove.
 
-#Project: rifJobSubmissionTool
+# Project: rifJobSubmissionTool
 This is a legacy project from the early development of RIF v4.0.  It's built using Java Swing and was initially created to
 help me figure out what kinds of API methods should exist in a service that is letting scientists specify study submissions
 for the RIF.  It has done its job but now it should be deleted from the tree.  The old tool will now appear incomplete 
@@ -28,7 +28,7 @@ nothing depends on it.
 "mvn -Dmaven.test.skip=true compile".  If it is successful, you can again confirm nothing depends on it.
 
 
-#Project: taxonomyServices
+# Project: taxonomyServices
 This project has been designed to be as independent of the RIF as possible.  Much of its source code draws upon generic 
 code found in the rifGenericLibrary.  The taxonomyServices project will not be affected by Porting issues.
 
@@ -53,7 +53,7 @@ put http://localhost:8080/taxonomyServices/taxonomyServices/initialiseServices. 
 like this for your icd 9 service: http://localhost:8080/taxonomyServices/taxonomyServices/getRootTerms?taxonomy_id=icd9
 If you get a bunch of terms expressed in JSON, you'll know it's probably working.
 
-#Project: rifServices
+# Project: rifServices
 
 ## Eliminate HealthOutcomeManager
 Early in development, rifServices contains classes to help support taxonomy services.  These were later moved to an independent
@@ -86,7 +86,7 @@ This explains why rifServices.restfulWebServiceResource is so large - it ended u
 by the different services.  It should be refactored so that many smaller web services are created.  For example, you could
 have one for Investigations, another for retrieving data for the interactive map display etc.
 
-#Project: rifDataLoaderTool
+# Project: rifDataLoaderTool
 The most important class is rifDataLoaderTool.presentationLayer.interactive.RIFDataLoaderToolApplication.  This contains the main class that will create the RIF Data Loader Tool dialog.
 
 
