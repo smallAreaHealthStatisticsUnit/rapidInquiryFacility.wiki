@@ -36,7 +36,7 @@ Maven organises test case classes into project directories marked with src/main/
 
 ## Package-Level Coding Conventions
 The following list shows some common phrases that will appear in the names of one or more packages appearing in various projects.  
-_presentationLayer_: contains code that relates to front-end GUI components written using Java-Swing.  Although this layer will support features for guided data entry, it is not meant to do much validation.
+**_presentationLayer_**: contains code that relates to front-end GUI components written using Java-Swing.  Although this layer will support features for guided data entry, it is not meant to do much validation.
 dataStorageLayer: contains code that uses attributes of business class objects to assemble and execute queries against the RIF databases.  The data storage layer also converts the JDBC result set data back into business class objects.
 _businessConceptLayer_: contains definitions for business classes and service APIs.  The classes each act as a data container, as well as defining important behaviour for creating, copying, comparing or validating business objects.  Service APIs use methods for actions and business class objects for parameters.  This is the kind of package that end-users will most likely be able to understand.
 _system_: contains code that is used ubiquitously throughout one project.  Typically it will contain an Enumeration containing error codes that can be used to test for specific kinds of error scenarios that may be exercised in some automated test cases. It will also contain a properties class that fetches message strings from a *.properties file.  
