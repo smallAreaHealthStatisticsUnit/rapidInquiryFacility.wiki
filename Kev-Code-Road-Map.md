@@ -1,12 +1,12 @@
 # Code Road Map
 
 The RIF code base is organised into multiple sub-projects, most of which support the Java-based middleware.  The code road map focuses mainly on how the Java code is organised, what the various parts of it do and how it can be extended.  Our discussion here is limited to the following sub-projects:
-1. rapidInquiryFacility
-rifGenericLibrary
-rifServices
-rifJobSubmissionTool
-rifDataLoaderTool
-taxonomyServices
+rapidInquiryFacility
+* rifGenericLibrary
+* rifServices
+* rifJobSubmissionTool
+* rifDataLoaderTool
+* taxonomyServices
 
 ## Overview of the RIF Sub-Projects
 rapidInquiryFacility is a top-level project whose purpose is to define resources that are shared by the others and to help maven compile the other sub-projects.  It contains no Java code and is unlikely to ever be altered unless there are Java Jar files that are likely to be needed by one or more of the other projects.
