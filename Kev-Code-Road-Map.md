@@ -25,6 +25,7 @@ Entry Points into the Code Base
 **taxonomyServices**: When Tomcat starts, it will first identify the taxonomyServices.RIFTaxonomyWebServiceApplication class, which is responsible for the first part of a URL used to make a service call (eg: http://localhost:8080/taxonomyServices).  From there, the next most important class will be taxonomyServices.RIFTaxonomyWebServiceResource, which will map the operation described in the URL to a specific method.  For example, as a Jersey web service resource, the command http://localhost:8080/taxonomyService/getTaxonomyServiceProviders will be associated with the method getTaxonomyServicerProviders. 
 
 **rifServices**: The project supports two web service resources, each of which will be referenced in different parts of the rifWebApplication.  Finding where to start understanding the code for rifServices follows a similar path to the taxonomyServices project.  URLs beginning with http://localhost:8080/rifServices/studySubmission or http://localhost:8080/rifServices/studyResultRetrieval are related respectively to the RIFStudySubmissionWebServiceApplication and RIFStudyResultRetrievalWebServiceApplication classes found in the rifServices.restfulWebServices package.  The next part of the URL will correspond to a method in either RIFStudySubmissionWebServiceResource and RIFStudyResultRetrievalWebServiceResource classes in the same package.  Most of the important code supporting web services methods is located in the AbstractRIFWebServiceResource class.
+
 In a typical web service method, the URL parameters are mapped to Java objects, which are then passed to instances of services whose APIs are defined in the rifServices.businessConceptLayer.*API interfaces.  The implementations of the services APIs are found in the rifServices.dataStorageLayer package and end in “Service”.  
 I would recommend that when you create or modify a web service method, you first add it to the Service APIs and create automated test cases that test the API methods before you start to test whether the web services can be called through a URL.
 
@@ -36,31 +37,50 @@ Maven organises test case classes into project directories marked with src/main/
 
 ## Package-Level Coding Conventions
 The following list shows some common phrases that will appear in the names of one or more packages appearing in various projects.  
+
 **_presentationLayer_**: contains code that relates to front-end GUI components written using Java-Swing.  Although this layer will support features for guided data entry, it is not meant to do much validation.
+
 **_dataStorageLayer_**: contains code that uses attributes of business class objects to assemble and execute queries against the RIF databases.  The data storage layer also converts the JDBC result set data back into business class objects.
+
 **_businessConceptLayer_**: contains definitions for business classes and service APIs.  The classes each act as a data container, as well as defining important behaviour for creating, copying, comparing or validating business objects.  Service APIs use methods for actions and business class objects for parameters.  This is the kind of package that end-users will most likely be able to understand.
+
 **__system__**: contains code that is used ubiquitously throughout one project.  Typically it will contain an Enumeration containing error codes that can be used to test for specific kinds of error scenarios that may be exercised in some automated test cases. It will also contain a properties class that fetches message strings from a *.properties file.  
+
 **_fileFormats_**: contains code that will serialise or de-serialise business class objects for various file formats.  It will usually be XML and HTML.
 
 ## Class-Level Coding Conventions
 **_*.fileFormats.[business concept]ContentHandler_**: are classes that will read and write fragments of XML corresponding to various business classes.  Reading XML is done using the SAX parser.  Sometimes the file will also contain write methods for creating HTML output.
+
 **_*.fileFormats.*Reader/Writer_**: Reads and writes files, and are often what the File Menu items in applications will call.  Each of these classes will initialise and use the *ContentHandler class that corresponds to the top level of a document.
 **_*.fileFormats.*FileFilter_**: usually used to help JFileChooser objects limit the kinds of files they let users specify.
+
 **_*.businessConceptLayer.*API_**: contain definitions of service interfaces.  
-**_*.dataStorageLayer.SQL[business concept]Manager_**: assembles SQL queries using Java business class objects, executes them using JDBC and stuffs JDBC result sets back into other business class objects.  Generally they manage CRUD routines for a single business concept.
+**_*.dataStorageLayer.SQL[business concept]Manager_**: assembles SQL queries using Java business class objects, executes 
+
+them using JDBC and stuffs JDBC result sets back into other business class objects.  Generally they manage CRUD routines for a single business concept.
 **_*.dataStorageLayer.[Test/Production/Abstract]*Service_**: implements some service API defined in the businessConceptLayer.  They will be start with Test, Production or Abstract, which correspond to an implementation for a test service, an implementation for a production service or an Abstract class.  If it begins with Test, it will likely have other methods that delete records from the database in order to reset the state of a test case to what it was before it ran.
+
 **_*.dataStorageLayer.*ServiceBundle_**: These are classes that create and initialise instances of the various manager classes in a way that ensures they can’t be used until all of the managers have been created.  They were developed as a convenient way to access manager instances and to minimise the likelihood they would be involved in concurrency error scenarios.
+
 **_*.dataStorageLayer.*SubmissionStep_**: These classes contain code for a step in the work flow used to process CSV files.
+
 **_*.restfulWebServices.[business concept]Proxy_**: these classes are designed to make it easy for the Jackson libraries to serialise a Java object into a JSON representation.  Proxies exist so that the implementations of their corresponding business classes do not have to be influenced in response to Jackson’s annotation conventions.  The only part of the code base in a project that should know anything about web services should be the *.restfulWebServices project.  The rest of the code, especially the business classes, should remain ignorant of it.
+
 **_*.restfulWebServices.[business concept]Converter_**: a special type of convenience class that helps serialise collections of certain types of business objects into JSON.  
+
 **_*.restfulWebServices.*WebServiceApplication_**: used by Jersey to identify an application, and this is where you’ll find the first phrases that will appear in a web service URL (eg: http://localhost:8080/rifServices/studySubmission) 
+
 **_*.restfulWebServices.*WebServiceResource_**: these are used by Jersey and will help bind a fragment of a web service URL and its parameters to a method eg: getTaxonomyServiceProviders in the taxonomyServices. RIFTaxonomyWebServiceResource class.
 
 **_*.*StartupOptions_**: These are the classes that will contain the parameter values that are taken from property files.
+
 **_*.*StartupProperties_**: a class that gets values of property names that relate to the way some kind of RIF service will start.
+
 **_*.presentationLayer.*Application_**: This will contain a Main class that will create the main GUI screen when it is run.
 **_*Utility_**: Typically the code for these classes has come from a business class that was getting too large.  In an effort to curb having too much behaviour expressed in one class, methods were migrated to a utility class.
+
 **_*Factory_**: Used to help centralise repetitive code used to instantiate objects.  They can also be used to help make the creation of objects safe with respect to concurrency concerns.
+
 **rifGenericLibrary.dataStorageLayer.*QueryFormatter**: they capture code that creates parameterised templates of SQL queries that are meant to be used in PostgreSQL or SQL Server.  They try to hide implementation details of database porting and render the query in a format that is meant to foster readability.
 
 ## Property File Conventions
