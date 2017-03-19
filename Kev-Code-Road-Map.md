@@ -88,7 +88,7 @@ them using JDBC and stuffs JDBC result sets back into other business class objec
 
 **_*Factory_**: Used to help centralise repetitive code used to instantiate objects.  They can also be used to help make the creation of objects safe with respect to concurrency concerns.
 
-****rifGenericLibrary.dataStorageLayer.*QueryFormatter****: they capture code that creates parameterised templates of SQL queries that are meant to be used in PostgreSQL or SQL Server.  They try to hide implementation details of database porting and render the query in a format that is meant to foster readability.
+**_rifGenericLibrary.dataStorageLayer.*QueryFormatter_**: they capture code that creates parameterised templates of SQL queries that are meant to be used in PostgreSQL or SQL Server.  They try to hide implementation details of database porting and render the query in a format that is meant to foster readability.
 
 ## Property File Conventions
 All property files will be stored in the src/main/resources part of a project and they will all end with
