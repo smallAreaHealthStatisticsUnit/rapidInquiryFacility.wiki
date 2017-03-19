@@ -97,3 +97,4 @@ GUI and error messages out of the class files.
 
 ## How to...
 ### Add more code to the scripts that are generated when the Data Loader Tool is run?
+If it's code that relates to the entire script, you'll want to add methods to rifDataLoaderTool.targetScriptGenerator.pg.PGDataLoadingScriptGenerator. If it only applies to the numerator, denominator or covariates, then consult the scripts for those themes in the script generator packages.
