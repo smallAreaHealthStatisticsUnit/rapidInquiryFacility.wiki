@@ -28,6 +28,7 @@
 ## Microsoft SQL Server
 
 * [Building the RIF SQL Server database from github](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/SQLserver/installation/README.md)
+* [Installing the RIF SQL Server database from a SAHSU supplied database export](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/SQLserver/installation/INSTALL.md)
 
 ## Web Services
 
