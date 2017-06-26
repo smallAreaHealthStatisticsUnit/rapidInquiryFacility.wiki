@@ -29,7 +29,36 @@ Files (x86)\Microsoft SQL Server\120\Tools\Binn\ManagementStudio\;C:\Program Fil
 am Files\nodejs\;C:\Program Files\Apache Software Foundation\apache-maven-3.3.9\bin;C:\Program Files\R\R-3.4.0\bin;C:\Program Files
 (x86)\Skype\Phone\;.
 ```
+* To use R from Tomcat Java you will need to install JRI. Fortunately, JRI is now a part of rJava and is installed with it.
+  JRI will require its own native shared library which is already installed with rJava. To locate JRI installed with 
+  rJava, use
+```
+> system.file("jri",package="rJava")
+[1] "C:/Program Files/R/R-3.4.0/library/rJava/jri"
+>
+```
+  from inside of R [command-line]. Above command will give you a path. You will be able to find *libjri.so*
+  which is the shared library JRI is looking for. You can specify this path retrieved above through JAVA_OPTS as
+```
+-Djava.library.path=${path-retrieved-from-R}
+```
+  e.g.
+```
+C:\Program Files\Apache Software Foundation\Tomcat 8.5\bin>cd C:/Program Files/R/R-3.4.0/library/rJava/jri
 
+C:\Program Files\R\R-3.4.0\library\rJava\jri>dir jri.dll
+ Volume in drive C is OS
+ Volume Serial Number is BEDC-5990
+
+ Directory of C:\Program Files\R\R-3.4.0\library\rJava\jri
+
+26/06/2017  11:37            90,755 jri.dll
+               1 File(s)         90,755 bytes
+               0 Dir(s)  66,743,345,152 bytes free
+
+C:\Program Files\R\R-3.4.0\library\rJava\jri>
+```
+  So *JAVA_OPTS* needs to be set to: *-Djava.library.path=C:\Program Files\R\R-3.4.0\library\rJava\jri*
 * For R, .libPaths() must be set as R_LIBS_USER Envioronment Variable
 * When installing R packages for use with JRI, run R in Admin mode
 
