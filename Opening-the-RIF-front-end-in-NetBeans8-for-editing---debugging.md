@@ -10,3 +10,5 @@
 8. Copy the RIF content: rifWebApplication/src/main/webapp/WEB-INF into public_html
 
 9. To sync your edits to GitHub you will have to manually copy-paste from the local NetBeans project folder to your RIF repository each time you want to make commits
+
+10. To debug in Chrome, you will need to add the CORS Allow-Control-Allow-Origin (Important!) and NetBeans Connector extensions
