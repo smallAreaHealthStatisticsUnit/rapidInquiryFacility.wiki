@@ -33,3 +33,8 @@
 ## Web Services
 
 * [Building RIF web services from github and installing securely in Tomcat](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifWebApplication/Readme.md)
+
+## Data Loading
+
+* [Manual data loading]
+(https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/DataLoaderData/DataLoading.md)
