@@ -142,9 +142,9 @@ TileMaker is ciurrently working with some minor faults but needs to:
 * Support very large shapefiles (e.g. COA2011)
 * Needs a manual!
 * GUI's needs to be merged and brought up to same standard as the rest of the RIF. The TileViewer screen is in better shape 
-  than the TileMaker screen
+  than the TileMaker screen. Probably the best solution is to use Angular.
 * Support for database logons
-* Needs to calculate geogrpaghic centroids using the database
+* Needs to calculate geographic centroids using the database
 
 ## Minor issues
 
@@ -245,10 +245,10 @@ Note: no bounding box (bbox) in tiles.
 * Test json file
 * Change audit trail: Unions, linestring to polygon conversions, ST_invalid => ST_MakeValid geomtery validators; 
 * Add tests:
-	i. Unsupported projection files (modify proj data slightly...)
-	ii. Wrong shapefile (by bounds) in set
-	iii. No shapefile with only 1 area if > 1 shapefile
-	iv. Total area mismatch between shapefiles
+	- Unsupported projection files (modify proj data slightly...)
+	- Wrong shapefile (by bounds) in set
+	- No shapefile with only 1 area if > 1 shapefile
+	- Total area mismatch between shapefiles
 * Add GID, shapefile fields to lookup tables;
 * Add areaid as well as <geolevel_name> in lookup tables;
   
