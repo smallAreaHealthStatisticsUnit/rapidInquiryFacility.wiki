@@ -10,12 +10,12 @@ Welcome to the rapidInquiryFacility wiki!
   - [2.1 Screen Shots](#21-screen-shots)
     - [2.1.1 Screenshot of the old RIF 3.x](#211-screenshot-of-the-old-rif-3x)
     - [2.1.2 Screenshots of the new RIF 4.0](#212-screenshots-of-the-new-rif-40)
-- [3. Authors](#3-authors)
-- [4. Funders](#4-funders)
+- [3. Who has authored the RIF?](#3-authors)
+- [4. Who funds the development?](#4-funders)
   - [4.1 Funders](#4-funders)
   - [4.2 Other Contributors](#4-other-contributors)
-- [5. Licensing](#5-licensing)
-- [6. Build and Install](#6-build-and-install)
+- [5. What are the licensing terms?](#5-licensing)
+- [6. How do you build and install the RIF?](#6-build-and-install)
   - [6.1 Postgres](#61-postgres)
     - [6.1.1 Building the RIF Postgres Database](#611-building-the-rif-postgres-database)
     - [6.1.2 Installing the RIF Postgres Database](#612-installing-the-rif-postgres-database)
@@ -24,11 +24,11 @@ Welcome to the rapidInquiryFacility wiki!
     - [6.2.2 Installing the RIF SQL Server Database](#622-installing-the-rif-sql-server-database)
   - [6.3 Web Services](#63-web-services)
   - [6.4 Data Loading](#64-data-loading)
-    - [6.4.1 Manual Data Loading](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/DataLoaderData/DataLoading.md)
+    - [6.4.1 Manual Data Loading](#641-manual-data-loading)
     - [6.4.2 Using the Data Loading Tool](#642-using-the-data-Loading-tool)
-  - [7. Manuals](#7-manuals)
-  - [8. For Developers](#8-for-developers)
-  - [9. TODO list](#9-toto-list)
+- [7. Are there manuals available?](#7-manuals)
+- [8. Are there resources for developers?](#8-for-developers)
+- [9. What is left TODO?](#9-todo-list)
 
 # 1. What is the RIF?
 
@@ -224,8 +224,8 @@ The RIF also received funding from:
 
 ## 4.2 Other Contributors
 
-* The [European Commission has supported previous RIF versions](https://ec.europa.eu/commission/index_en/)
-* [Public Health England (PHE)](https://www.gov.uk/government/organisations/public-health-england/)
+* The [European Commission](https://ec.europa.eu/commission/index_en/) has supported previous RIF versions
+* [Public Health England (PHE)](https://www.gov.uk/government/organisations/public-health-england/) is the principal funder of SAHSU.
 
 ## 5. Licensing
 
@@ -295,9 +295,9 @@ This section is a series of links to developer documentation
 * [Database Design](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/Database-design)
 * [Database test harness](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/tree/master/rifDatabase/TestHarness/db_test_harness)
 * [General RIF Installation Notes for the Middleware and the Data Loader Tool](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/General-RIF-Installation-Notes-for-the-Middleware-and-the-Data-Loader-Tool)
-* [](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/Kevs-Suggested-Road-Map-with-the-Middleware)
+* [Kevs Suggested Road Map with the Middleware](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/Kevs-Suggested-Road-Map-with-the-Middleware)
 * [Middleware Code Road Map](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/Kev-Code-Road-Map)
-* [Middleware hnadover notes](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/Kev-Handover-Notes)
+* [Middleware Handover Notes](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/Kev-Handover-Notes)
 * [Opening the RIF front end in NetBeans8 for editing and debugging](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/Opening-the-RIF-front-end-in-NetBeans8-for-editing---debugging)
 * [Opening the RIF repository in Eclipse for editing](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/Opening-the-RIF-repository-in-Eclipse-for-editing)
 * [Setting up JRI in Eclipse](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/Setting-up-JRI-in-Eclipse)
