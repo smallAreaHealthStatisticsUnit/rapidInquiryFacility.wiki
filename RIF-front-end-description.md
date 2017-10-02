@@ -60,13 +60,14 @@ rifm-app: The definition of the RIF angular module. This is where the "$statePro
 # The UI
 
 For more info on:
-•	The modal windows: https://angular-ui.github.io/bootstrap/
-•	The split containers: https://github.com/angular-ui/ui-layout
-•	The notification bar: https://github.com/alexbeletsky/ng-notifications-bar
-•	The tables: http://ui-grid.info/
-•	The maps: http://leafletjs.com/
-•	The graphs: https://d3js.org/
-•	Some of the fancy stuff: https://material.angularjs.org/latest/
+
+* The modal windows: https://angular-ui.github.io/bootstrap/
+* The split containers: https://github.com/angular-ui/ui-layout
+* The notification bar: https://github.com/alexbeletsky/ng-notifications-bar
+* The tables: http://ui-grid.info/
+* The maps: http://leafletjs.com/
+* The graphs: https://d3js.org/
+* Some of the fancy stuff: https://material.angularjs.org/latest/
 
 The RIF specific CSS is a bit of a mess and may have a lot of redundancy. This was inherited from the old RIF prototype. I did not have 
 time to go through it properly. How the split containers refresh on resize and on browser resize needs to be looked at. It is either 
@@ -101,7 +102,7 @@ scope and controllers), but also to restore the RIF defaults if needed. The save
 states.
 
 Each dashboard also has an html partial (e.g. **rifp-dmap-main**) which renders in div defined in index.html with the data-ui-view attribute. 
-Changing the tab on the main RIF tab bar changes the state (rifc-util-tabctrl) as defined in the module (rifm-app).
+Changing the tab on the main RIF tab bar changes the state (**rifc-util-tabctrl**) as defined in the module (**rifm-app**).
 
 Each dashboard has a main controller. These are often quite large and could be refactored in the future, in particular there is a lot of 
 functionality that could be moved into services. For example, it is not very 'angular' to have code that does not deal directly with the 
@@ -124,7 +125,7 @@ several other controllers are responsible for entering user defined submission d
 Each "tree" has at least its own controller, often multiple controllers.
 
 The results of user selections are stored in the relevant states (see the submission/services). On clicking "Run", we use these states to 
-populate a lump of JSON (rifs-dsub-model). This JSON object is then posted to the database with the submitStudy method in 
+populate a lump of JSON (**rifs-dsub-model**). This JSON object is then posted to the database with the submitStudy method in 
 **rifs-back-requests** as submissionFile.txt. No actual calculations are done by the front-end. The save (**rifc-dsub-save**), reset 
 (**rifc-dsub-reset**) and open (**rifc-dsub-fromfile**) RIF job methods work with this JSON and the associated state services.
 
@@ -140,18 +141,18 @@ handle "risk_analysis_study" and will throw an error. All this depends on how ri
 
 Using rifd-dsub-maptable, areas can be selected at the required resolution, 
 
-•	By clicking on the table or map (synced with a $watchCollection)
-•	By drawing polygons and concentric circles (uses the LeafletDraw library modified in **rifs-util-leafletdraw** to broadcast on 
-    *$rootScope*)
-•	By uploading a csv list of districts in the format: [ID, band] (**rifc-dsub-idlist**)
-•	By selecting with a zipped shapefile (see **rifd-dsub-risk**). Various methods are possible; defining buffers around a point file, defining
-    selection by polygon extent, defining selection by polygon attribute.
-•	Note that selection based on shapefile/polygon overlay is determined on the basis of intersection with the districts centroid and the 
-    overlay. Essentially a simple point-in-polygon test: **rifs-util-gis**.
-•	Study area for risk analysis allows 1:6 bands, disease mapping just one band. Comparison areas always only allow one band. There is 
-    still some discussion on standard ways to select risk analysis areas as "in the old RIF", so some new selection functionality may 
-	need to be added.
-•	Methods to select layers will be refined once we have some user feedback
+* By clicking on the table or map (synced with a $watchCollection)
+* By drawing polygons and concentric circles (uses the LeafletDraw library modified in **rifs-util-leafletdraw** to broadcast on 
+  *$rootScope*)
+* By uploading a csv list of districts in the format: [ID, band] (**rifc-dsub-idlist**)
+* By selecting with a zipped shapefile (see **rifd-dsub-risk**). Various methods are possible; defining buffers around a point file, defining
+  selection by polygon extent, defining selection by polygon attribute.
+* Note that selection based on shapefile/polygon overlay is determined on the basis of intersection with the districts centroid and the 
+  overlay. Essentially a simple point-in-polygon test: **rifs-util-gis**.
+* Study area for risk analysis allows 1:6 bands, disease mapping just one band. Comparison areas always only allow one band. There is 
+  still some discussion on standard ways to select risk analysis areas as "in the old RIF", so some new selection functionality may 
+  need to be added.
+* Methods to select layers will be refined once we have some user feedback
 
 Investigation parameters is where the taxonomy service is used. This is a standalone service due to copyright issues with the ICD10 codes 
 (we cannot distribute this on github). ICD10 is the only services available - more taxonomies are planned to be incorporated. This is a 
@@ -180,7 +181,7 @@ difference with these should be and what actually is required, the two-tab appro
 prototype. Hopefully with some user feedback, the functionality of these should be refined. 
 
 The main difference is that the viewer allows a map and table view, while the mapper allows two maps and focuses on "bow-tie" plots of 
-risks. Both allow choropleth mapping (**rifc-util-choro**) and changeable basemaps in Leaflet (rifc-util-basemap). Mapping and Viewer 
+risks. Both allow choropleth mapping (**rifc-util-choro**) and changeable basemaps in Leaflet (**rifc-util-basemap**). Mapping and Viewer 
 dashboards have their own main controllers (**rifc-dmap-main** and **rifc-view-viewer**), but the mapping itself is governed by the 
 **rifc-util-mapping** controller as functionality is shared. The appropriate Leaflet container (div) is referenced as either 
 "diseasemap1", "diseasemap2" or "viewermap".
@@ -208,7 +209,7 @@ The processed study being mapped are selected via the drop-downs. There is an in
 see the method getDetailsForProcessedStudy.
 
 Choropleth mapping uses colour scales defined by colorbrewer.org (**rifs-util-colorbrewer**). Category definitions follow the usual 
-methods; equal interval, quantile etc (rifs-util-choro). The code to do the rendering is a bit messy and could do with a tidy 
+methods; equal interval, quantile etc (**rifs-util-choro**). The code to do the rendering is a bit messy and could do with a tidy 
 (**rifc-util-choro**)
 
 ## Export
