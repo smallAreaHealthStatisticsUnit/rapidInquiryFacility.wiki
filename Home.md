@@ -17,9 +17,15 @@ Welcome to the rapidInquiryFacility wiki!
 - [5. Licensing](#5-licensing)
 - [6. Build and Install](#6-build-and-install)
 - [6.1 Postgres](#61-postgres)
-- [6.2 Microsoft SQL Server](#62-microsoft-sql-erver)
+- [6.1.1 Building the RIF Postgres Database](#611-building-the-rif-postgres-database)
+- [6.1.2 Installing the RIF Postgres Database](#612-installing-the-rif-postgres-database)
+- [6.2 Microsoft SQL Server](#62-microsoft-sql-server)
+- [6.2.1 Building the RIF SQL Server Database](#621-building-the-rif-sql-server-database)
+- [6.2.2 Installing the RIF SQL Server Database](#622-installing-the-rif-sql-server-database)
 - [6.3 Web Services](#63-web-services)
 - [6.4 Data Loading](#64-data-loading)
+- [6.4.1 Manual Data Loading](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/DataLoaderData/DataLoading.md)
+- [6.4.2 Using the Data Loading Tool](#642-using-the-data-Loading-tool)
 - [7. Manuals](#7-Manuals)
 - [8. For Developers](#8-for-developers)
 - [9. TODO list](#9-toto-list)
@@ -229,29 +235,50 @@ from [RIF GitHub](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryF
 
 ## 6.1 Postgres
 
-This section is a series of links to howto guides
+This section is a series of links to howto guides on the Postgres databas
 
-## 6.1.1 [Building the RIF Postgres database from github](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/Postgres/docs/BUILD.md) 
+### 6.1.1 Building the RIF Postgres database
+
+See: [Building the RIF Postgres database from github](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/Postgres/docs/BUILD.md)
+
+Port specific install notes:
+
   * [Windows install notes](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/Postgres/docs/windows.md)
   * [Linux install from repository notes](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/Postgres/docs/linux_repo.md)
   * [MACoS install from repository notes](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/Postgres/docs/macos_repo.md)
   * [Linux install from source notes](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/Postgres/docs/linux_source.md)
+
+Detailed build instructions for Postgres:
+  
   * [Postgres build process detail](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/Postgres/README.md)
-### 6.1.2 [Installing a Windows RIF database from a pg_dump (Postgres database dump) file](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/Postgres/production/windows_install_from_pg_dump.md)
+ 
+### 6.1.2 Installing the RIF Postgres Database
+
+See: [Installing a Windows RIF database from a pg_dump (Postgres database dump) file](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/Postgres/production/windows_install_from_pg_dump.md)
 
 ## 6.2 Microsoft SQL Server
 
-### 6.2.1 [Building the RIF SQL Server database from github](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/SQLserver/installation/README.md)
-### 6.2.2 [Installing the RIF SQL Server database from a SAHSU supplied database export](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/SQLserver/production/INSTALL.md)
+### 6.2.1 Building the RIF SQL Server Database
+
+See: [Building the RIF SQL Server database from github](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/SQLserver/installation/README.md)
+
+### 6.2.2 Installing the RIF SQL Server Database
+
+See: [Installing the RIF SQL Server database from a SAHSU supplied database export](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/SQLserver/production/INSTALL.md)
 
 ## 6.3 Web Services
 
-* [Building RIF web services from github and installing securely in Tomcat](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifWebApplication/Readme.md)
+See: [Building RIF web services from github and installing securely in Tomcat](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifWebApplication/Readme.md)
 
 ## 6.4 Data Loading
 
-### 6.4.1 [Manual data loading](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/DataLoaderData/DataLoading.md)
+### 6.4.1 Manual Data Loading
+
+See: [Manual data loading](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/DataLoaderData/DataLoading.md)
+
 ### 6.4.2 Using the Data Loading Tool
+
+See: [MANUAL]l
 
 # 7. Manuals
 
