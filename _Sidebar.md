@@ -6,4 +6,4 @@
 - [6. How do you build and install the RIF?](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki#6-build-and-install)
 - [7. Are there manuals available?](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki#7-manuals)
 - [8. Are there resources for developers?](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki#8-for-developers)
-- [9. What is left TODO?](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki#9-todo-list)
+- [9. What is left TODO?](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/TODO)

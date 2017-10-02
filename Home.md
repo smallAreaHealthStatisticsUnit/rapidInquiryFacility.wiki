@@ -283,6 +283,8 @@ See: [RIF Data Loader Manual](https://github.com/smallAreaHealthStatisticsUnit/r
 
 # 7. Manuals
 
+Currently there are two manuals:
+
 * [RIF 4.0 Manual](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Documentation/RIF%20v4%200%20Manual.pdf)
 * [RIF 4.0 Data Loader Manual](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Documentation/RIF%20Data%20Loader%20Manual.pdf)
 
