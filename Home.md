@@ -15,6 +15,11 @@ Welcome to the rapidInquiryFacility wiki!
 - [4.1 Funders](#4-funders)
 - [4.2 Other Contributors](#4-other-contributors)
 - [5. Licensing](#5-licensing)
+- [6. Build and Install](#6-build-and-install)
+- [6.1 Postgres](#61-postgres)
+- [6.2 Microsoft SQL Server](#62-microsoft-sql-erver)
+- [6.3 Web Services](#63-web-services)
+- [6.4 Data Loading](#64-data-loading)
 
 # 1. What is the RIF?
 
@@ -116,7 +121,7 @@ Study area  section. Comparision are selection is identical.
 
 ![RIF 4.0 study area selection](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/RIF_studyarea.png)
 
-The invesitgation. This shows an investigation being setup.
+This shows an investigation being setup.
 
 ![RIF 4.0 investigation setup](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/RIF_investigation.png)
 
@@ -124,7 +129,7 @@ This box shows the choosing of the statistical methods.
 
 ![RIF 4.0 Statistics Dialog](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/RIF_statistical_methods.png)
 
-The study is then subbmitted. It is checked and then saved in the database and a procedure called to extract the required data. This is then 
+The study is then submitted. It is checked and then saved in the database and a procedure called to extract the required data. This is then 
 passed to R to perform the required statistics, with the results saved to the database.
 
 ![RIF 4.0 study submission](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/RIF_submission.png)
@@ -134,11 +139,12 @@ for further analysis.
 
 ![RIF 4.0 data viewer](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/RIF_viewer.png)
 
-Add:
+The maps displayed here use the synthetic test dataset, *SAHSULAND* are are using the classification scheme from the 
+[THE ENVIRONMENT AND HEALTH ATLAS FOR ENGLAND AND WALES](http://www.envhealthatlas.co.uk/homepage/)
 
 ![RIF 4.0 mapping](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/RIF_mapping.png)
 
-Finally, tje userr can export the study data for further analysis and inclusion in papers and reports.
+Finally, the user can export the study data for further analysis and inclusion in papers and reports.
 
 ![RIF 4.0 data export](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/RIF_export.png)
 
@@ -190,7 +196,7 @@ areas: 34,000 and census output areas: 175,000) from the 1981, 1991 and 2001 cen
 
 The software application was originally developed in the late 1990s by SAHSU staff.  The RIF was further developed as part of the 
 ![EUROHEIS and EUROHEIS2](http://www.euroheis.org/) projects, funded by the European Commission’s Directorate for General Health and 
-Consumer Protection.  The aim of these projects was to improve health information and analysis in order to assess relationships between 
+Consumer Protection. The aim of these projects was to improve health information and analysis in order to assess relationships between 
 environmental pollution and disease. 
 
 The RIF also received funding from:
@@ -213,6 +219,38 @@ The RIF also received funding from:
 
 ## 5. Licensing
 
-The RIF is licensed GNU LESSER GENERAL PUBLIC LICENSE and is freely available from 
-[RIF GitHub](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility)
+The RIF is licensed by the ![GNU LESSER GENERAL PUBLIC LICENSE](https://www.gnu.org/licenses/lgpl-3.0.en.html) and is freely available 
+from [RIF GitHub](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility)
+
+# 6. Build and Install
+
+## 6.1 Postgres
+
+* [Building the RIF Postgres database from github](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/Postgres/docs/BUILD.md) 
+  * [Windows install notes](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/Postgres/docs/windows.md)
+  * [Linux install from repository notes](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/Postgres/docs/linux_repo.md)
+  * [MACoS install from repository notes](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/Postgres/docs/macos_repo.md)
+  * [Linux install from source notes](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/Postgres/docs/linux_source.md)
+  * [Postgres build process detail](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/Postgres/README.md)
+* [Installing a Windows RIF database from a pg_dump (Postgres database dump) file](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/Postgres/production/windows_install_from_pg_dump.md)
+
+## 6.2 Microsoft SQL Server
+
+* [Building the RIF SQL Server database from github](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/SQLserver/installation/README.md)
+* [Installing the RIF SQL Server database from a SAHSU supplied database export](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/SQLserver/production/INSTALL.md)
+
+## 6.3 Web Services
+
+* [Building RIF web services from github and installing securely in Tomcat](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifWebApplication/Readme.md)
+
+## 6.4 Data Loading
+
+* [Manual data loading](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/DataLoaderData/DataLoading.md)
+
+# 7. Development
+
+* [RIF Re-development](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/The-RIF-re-development)
+* [RIF design documentation on Sourceforge](http://rapidinquiryfacility.sourceforge.net/index.html)
+* [Database Design](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/Database-design)
+* [Database test harness](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/tree/master/rifDatabase/TestHarness/db_test_harness)
 
