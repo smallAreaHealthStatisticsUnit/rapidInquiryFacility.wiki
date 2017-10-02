@@ -5,10 +5,14 @@ Welcome to the rapidInquiryFacility wiki!
 
 - [1. What is the RIF?](#1-what-is-the-rif)
 - [2. What does the RIF do?](#2-what-does-the-rif-do)
-- [3. Screen Shots](#3-screen-shots)
-- [3.1 Screenshot of the old RIF 3.x](#31-screenshot-of-the-old-rif-3x)
-- [3.2 Screenshots of the new RIF 4.0](#32-screenshots-of-the-new-rif-40)
-- [4. Funders](#4-funders) 
+- [2.1 Screen Shots](#3-screen-shots)
+- [2.1.1 Screenshot of the old RIF 3.x](#31-screenshot-of-the-old-rif-3x)
+- [2.1.2 Screenshots of the new RIF 4.0](#32-screenshots-of-the-new-rif-40)
+- [3. Authors](#3-authors)
+- [4. Funders](#4-funders)
+- [4.1 Funders](#4-funders)
+- [4.2 Other Contributors](#4-other-contributors)
+- [5 Licensing](#5-licensing)
 
 # 1. What is the RIF?
 
@@ -44,15 +48,15 @@ Demonstrations of the current RIF are available. These are large Windows Media V
 
 [Old V3 RIF Disease mapping example video](http://www.sahsu.org/Disease%20Mapping%20Demo.zip)
 
-# 3. Screen Shots
+## 2.1. Screen Shots
 
-## 3.1 Screenshot of the old RIF 3.x
+### 2.1.1 Screenshot of the old RIF 3.x
 
 The old RIF was an embedded plug-in for ArcGIS 9 and used Oracle or access as a database backend. It was written in VBA 
 
 ![RIF 3.0 screenshot](http://www.sahsu.org/sites/impc_sahsu/files/rif%203%20screenshot.png)
 
-## 3.2 Screenshots of the new RIF 4.0 
+### 2.1.2 Screenshots of the new RIF 4.0 
 
 The Rapid Inquiry Facility (RIF) is a freely available software application that supports two types of environmental health activities: 
 disease mapping studies and risk analysis studies.
@@ -69,7 +73,7 @@ The RIF 4.0 integrates advanced methods in statistics, exposure assessment and d
 linkage to external software for the assessment  of air pollution exposure and noise. Each block has been developed independently using 
 a mixture of technologies which are connected together using an abstract interface (Middle layer).
 
-![RIF 4.0 login screen](/Progress%20Reports/Screenshots/RIF_login.png)
+![RIF 4.0 login screen](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility//Progress%20Reports/Screenshots/RIF_login.png)
 
 This is the current view of the web facing test server (still behind two firewalls until it passes penetration testing). Currently the 
 middleware is not running, hence the error.  
@@ -121,14 +125,38 @@ This box shows the choosing of the statistical methods.
 ![RIF 4.0 Statistics Dialog]
 (https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/StatDialog.png)
 
+# 3. Authors
+
+The RIF was developed by the ![The Small Area Health Statistics Unit](http://www.sahsu.org/) at 
+![Imperial College London](http://www.imperial.ac.uk/)
 
 # 4. Funders
 
 The software application was originally developed in the late 1990s by SAHSU staff.  The RIF was further developed as part of the 
 [EUROHEIS and EUROHEIS2] (http://www.euroheis.org/) projects, funded by the European Commission’s Directorate for General Health and 
-Consumer Protection.  The aim of these projects was to improve health information and analysis in order to assess relationships between environmental pollution and disease. 
+Consumer Protection.  The aim of these projects was to improve health information and analysis in order to assess relationships between 
+environmental pollution and disease. 
 
-The RIF also received funding from the US Center for Disease Control (CDC) as part of the [US] [Environment and Health Public Tracking 
-Program](http://www.cdc.gov/nceh/tracking).  As an example, the State of Utah Department of Health used the RIF to investigate the 
-perceived excess of leukaemia in relation to oil refineries in Utah [3].  The CDC support enabled modifications to the RIF to increase its functionality, ease of use and versatility.
+The RIF also received funding from:
+
+* The US Center for Disease Control (CDC) as part of the [US] [Environment and Health Public Tracking 
+  Program](http://www.cdc.gov/nceh/tracking).  As an example, the State of Utah Department of Health used the RIF to investigate the 
+  perceived excess of leukaemia in relation to oil refineries in Utah [3].  The CDC support enabled modifications to the RIF to increase 
+  its functionality, ease of use and versatility.
+* ![The National Institute for Health Research Health Protection Research Unit](http://www.nihr.ac.uk/)
+
+## 4.1 Collaborators
+
+* ![The US Centers for Disease Control and Prevention (CDC)](http://www.cdc.gov/)
+* ![The National Institute for Health Research Health Protection Research Unit](http://www.nihr.ac.uk/)
+
+## 4.2 Other Contributors
+
+* ![The European Commission has supported previous RIF versions](http://ec.europa.eu/)
+* ![Public Health England (PHE)](https://www.gov.uk/government/organisations/public-health-england)
+
+## 5. Licensing
+
+The RIF is licensed GNU LESSER GENERAL PUBLIC LICENSE and is freely available from 
+[RIF GitHub](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility)
 
