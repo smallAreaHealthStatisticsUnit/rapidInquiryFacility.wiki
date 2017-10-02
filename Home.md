@@ -55,7 +55,7 @@ to both automatically  generate disease maps and asses disease risk in proximity
   Development of Deprivation Index and its relation to premature mortality due to diseases of  circulatory system in Hungary, 1998-2004.
   Social Science & Medicine, Elsevier, vol. 70(9), pages 1342-1349.
 * Holowaty EJ, Norwood TA, Wanigaratne S, Abellan JJ, Beale L, 2010, 
-  International Feasibility and utility of mapping disease risk at the neighbourhood level within a Canadian public health unit: an  
+  International Feasibility and utility of mapping disease risk at the neighbourhood level within a Canadian public health unit: an
   ecological study. 
   International Journal of Health Geographics, 9:21.
 * L Beale, S Hodgson, JJ Abellan, S LeFevre, L Jarup. 
@@ -120,6 +120,10 @@ The invesitgation. This shows an investigation being setup.
 
 ![RIF 4.0 investigation setup](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/RIF_investigation.png)
 
+This box shows the choosing of the statistical methods.
+
+![RIF 4.0 Statistics Dialog](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/RIF_statistical_methods.png)
+
 The study is then subbmitted. It is checked and then saved in the database and a procedure called to extract the required data. This is then 
 passed to R to perform the required statistics, with the results saved to the database.
 
@@ -129,46 +133,14 @@ When the study is complete the user is informed and the data can be viewed or ma
 for further analysis.
 
 ![RIF 4.0 data viewer](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/RIF_viewer.png)
+
+Add:
+
 ![RIF 4.0 mapping](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/RIF_mapping.png)
 
-* Initial Screen
+Finally, tje userr can export the study data for further analysis and inclusion in papers and reports.
 
-![RIF 4.0 Initial Screen](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/Screenshot%202015-06-01%2014.00.54.png)
-
-* Run Study Dialog
-
-This shows a study about to be run. Unlike the old RIF the front end sends the study to the middleware which verifies it and then 
-saves the study in the database. The study is then run by the RIF batch. The databaser extracts the health data and then hands the 
-data over to R for processing before saving the process data in the database.   
-
-![RIF 4.0 Run Study Dialog](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/runDialog.png)
-
-
-* Investigation Parameters
-
-This shows an investigation being setup.
-
-![RIF 4.0 Investigation Parameters](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/invParameters.png)
-
-
-* Disease Mapping Study Area Selection
-
-This shows a disease mapping study area being selected.
-
-![RIF 4.0 Disease Mapping Study Area Selection](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/studyArea.png)
-
-
-* Map Synchronisation
-This shows the user being asked to pick between the map or the table of areas.
-
-![RIF 4.0 Map Synchronisation](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/syncMap.png)
-
-
-* Statistics Dialog
-
-This box shows the choosing of the statistical methods.
-
-![RIF 4.0 Statistics Dialog](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/StatDialog.png)
+![RIF 4.0 data export](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/RIF_export.png)
 
 # 3. Authors
 
@@ -176,7 +148,7 @@ The RIF was developed by the ![The Small Area Health Statistics Unit](http://www
 ![Imperial College London](http://www.imperial.ac.uk/). SAHSU is part of the 
 ![MRC-PHE Centre for Environment and Health](http://www.environment-health.ac.uk)
 
-MRC-PHE Centre for Environment and Health:
+## MRC-PHE Centre for Environment and Health
 
 The national Centre for Environment and Health is funded jointly by the Medical Research Council and Public Health England, with five 
 years funding 2009-2014, renewed w to mid 2019. The Centre is held jointly between Imperial College London (lead institution) and 
@@ -188,7 +160,7 @@ King’s College with St George’s University of London.
 
 The Centre is an international centre of excellence for research and training on the health effects of environmental pollutants and the translation of this knowledge to inform national and international policies to improve health.  The Centre aims to integrate individual-level and small-area analyses of environmental exposures and health, combined with experimental data, biomarker and mechanistic studies, and analyses of large population cohorts, to tackle environmental health problems of public health and scientific importance. There is a particular focus in environmental epidemiology.  There is an extensive training programme with PhD studentships, Masters courses and short courses.  
 
-UK Small Area Health Statistics Unit (SAHSU)
+## UK Small Area Health Statistics Unit (SAHSU)
 
 Following the identification of a ‘cluster’ of childhood leukaemia near the Sellafield nuclear plant in 1983, the Government established 
 SAHSU in 1987 with a remit that includes the investigation of disease near sources of environmental pollution and the study more generally 
@@ -217,7 +189,7 @@ areas: 34,000 and census output areas: 175,000) from the 1981, 1991 and 2001 cen
 # 4. Funders
 
 The software application was originally developed in the late 1990s by SAHSU staff.  The RIF was further developed as part of the 
-[EUROHEIS and EUROHEIS2] (http://www.euroheis.org/) projects, funded by the European Commission’s Directorate for General Health and 
+![EUROHEIS and EUROHEIS2](http://www.euroheis.org/) projects, funded by the European Commission’s Directorate for General Health and 
 Consumer Protection.  The aim of these projects was to improve health information and analysis in order to assess relationships between 
 environmental pollution and disease. 
 
