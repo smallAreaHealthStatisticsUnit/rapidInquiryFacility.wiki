@@ -7,7 +7,8 @@ Welcome to the rapidInquiryFacility wiki!
 - [2. What does the RIF do?](#2-what-does-the-rif-do)
 - [3. Screen Shots](#3-screen-shots)
 - [3.1 Screenshot of the old RIF 3.x](#31-screenshot-of-the-old-rif-3x)
-- [3.2 Screenshots of the new RIF 4.0](#32-screenshots-of-the-new-rif-40) 
+- [3.2 Screenshots of the new RIF 4.0](#32-screenshots-of-the-new-rif-40)
+- [4. Funders](#4-funders) 
 
 # 1. What is the RIF?
 
@@ -45,7 +46,10 @@ Demonstrations of the current RIF are available. These are large Windows Media V
 
 # 3. Screen Shots
 
-## 3.1 Screenshot of the old RIF 3.x, an embedded plug-in for ArcGIS 9
+## 3.1 Screenshot of the old RIF 3.x
+
+The old RIF was an embedded plug-in for ArcGIS 9 and used Oracle or access as a database backend. It was written in VBA 
+
 ![RIF 3.0 screenshot](http://www.sahsu.org/sites/impc_sahsu/files/rif%203%20screenshot.png)
 
 ## 3.2 Screenshots of the new RIF 4.0 
@@ -70,43 +74,55 @@ a mixture of technologies which are connected together using an abstract interfa
 This is the current view of the web facing test server (still behind two firewalls until it passes penetration testing). Currently the 
 middleware is not running, hence the error.  
 
-![RIF 4.0 study submission](/Progress%20Reports/Screenshots/RIF_submission.png)
-![RIF 4.0 study area selection](/Progress%20Reports/Screenshots/RIF_studyarea.png)
-![RIF 4.0 investigation setup](/Progress%20Reports/Screenshots/RIF_investigation.png)
-![RIF 4.0 data viewer](/Progress%20Reports/Screenshots/RIF_viewer.png)
-![RIF 4.0 mapping](/Progress%20Reports/Screenshots/RIF_mapping.png)
+![RIF 4.0 study submission](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/Progress%20Reports/Screenshots/RIF_submission.png)
+![RIF 4.0 study area selection](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/Progress%20Reports/Screenshots/RIF_studyarea.png)
+![RIF 4.0 investigation setup](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/Progress%20Reports/Screenshots/RIF_investigation.png)
+![RIF 4.0 data viewer](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/Progress%20Reports/Screenshots/RIF_viewer.png)
+![RIF 4.0 mapping](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/Progress%20Reports/Screenshots/RIF_mapping.png)
 
 * Initial Screen
 
 ![RIF 4.0 Initial Screen](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/Screenshot%202015-06-01%2014.00.54.png)
 
 
-* Run Dialog
-![RIF 4.0 Run Dialog](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/runDialog.png)
+* Run Study Dialog
 
-This shows a study about to be run. Unlike the old RIF the front end sends the study to the middleware which verifies it and them saves the study in the database. The study is then run by the RIF batch. The databaser extracts the health data and then hands the data over to R for processing before saving the process data in the database.   
+This shows a study about to be run. Unlike the old RIF the front end sends the study to the middleware which verifies it and then 
+saves the study in the database. The study is then run by the RIF batch. The databaser extracts the health data and then hands the 
+data over to R for processing before saving the process data in the database.   
+
+![RIF 4.0 Run Study Dialog](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/runDialog.png)
+
 
 * Investigation Parameters
-![RIF 4.0 Investigation Parameters](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/invParameters.png)
 
 This shows an investigation being setup.
 
+![RIF 4.0 Investigation Parameters](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/invParameters.png)
+
+
 * Disease Mapping Study Area Selection
-![RIF 4.0 Disease Mapping Study Area Selection](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/studyArea.png)
 
 This shows a disease mapping study area being selected.
 
-* Map Synchronisation
-![RIF 4.0 Map Synchronisation](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/syncMap.png)
+![RIF 4.0 Disease Mapping Study Area Selection](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/studyArea.png)
 
+
+* Map Synchronisation
 This shows the user being asked to pick between the map or the table of areas.
 
+![RIF 4.0 Map Synchronisation](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/syncMap.png)
+
+
 * Statistics Dialog
-<img src="https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/StatDialog.png" alt="RIF 4.0 Start Dialog" onclick="window.open(this.href); return false;" onkeypress="window.open(this.href); return false;"/>
 
-This box show the choosing of the statistical methods.
+This box shows the choosing of the statistical methods.
 
-## Funders
+![RIF 4.0 Statistics Dialog]
+(https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/StatDialog.png)
+
+
+# 4. Funders
 
 The software application was originally developed in the late 1990s by SAHSU staff.  The RIF was further developed as part of the 
 [EUROHEIS and EUROHEIS2] (http://www.euroheis.org/) projects, funded by the European Commission’s Directorate for General Health and 
