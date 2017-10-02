@@ -6,8 +6,8 @@ Welcome to the rapidInquiryFacility wiki!
 - [1. What is the RIF?](#1-what-is-the-rif)
 - [2. What does the RIF do?](#2-what-does-the-rif-do)
 - [2.1 Screen Shots](#3-screen-shots)
-- [2.1.1 Screenshot of the old RIF 3.x](#31-screenshot-of-the-old-rif-3x)
-- [2.1.2 Screenshots of the new RIF 4.0](#32-screenshots-of-the-new-rif-40)
+- [2.1.1 Screenshot of the old RIF 3.x](#211-screenshot-of-the-old-rif-3x)
+- [2.1.2 Screenshots of the new RIF 4.0](#212-screenshots-of-the-new-rif-40)
 - [3. Authors](#3-authors)
 - [4. Funders](#4-funders)
 - [4.1 Funders](#4-funders)
@@ -73,21 +73,20 @@ The RIF 4.0 integrates advanced methods in statistics, exposure assessment and d
 linkage to external software for the assessment  of air pollution exposure and noise. Each block has been developed independently using 
 a mixture of technologies which are connected together using an abstract interface (Middle layer).
 
-![RIF 4.0 login screen](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility//Progress%20Reports/Screenshots/RIF_login.png)
+![RIF 4.0 login screen](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/RIF_login.png)
 
 This is the current view of the web facing test server (still behind two firewalls until it passes penetration testing). Currently the 
 middleware is not running, hence the error.  
 
-![RIF 4.0 study submission](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/Progress%20Reports/Screenshots/RIF_submission.png)
-![RIF 4.0 study area selection](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/Progress%20Reports/Screenshots/RIF_studyarea.png)
-![RIF 4.0 investigation setup](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/Progress%20Reports/Screenshots/RIF_investigation.png)
-![RIF 4.0 data viewer](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/Progress%20Reports/Screenshots/RIF_viewer.png)
-![RIF 4.0 mapping](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/Progress%20Reports/Screenshots/RIF_mapping.png)
+![RIF 4.0 study submission](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/RIF_submission.png)
+![RIF 4.0 study area selection](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/RIF_studyarea.png)
+![RIF 4.0 investigation setup](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/RIF_investigation.png)
+![RIF 4.0 data viewer](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/RIF_viewer.png)
+![RIF 4.0 mapping](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/RIF_mapping.png)
 
 * Initial Screen
 
 ![RIF 4.0 Initial Screen](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/Screenshot%202015-06-01%2014.00.54.png)
-
 
 * Run Study Dialog
 
