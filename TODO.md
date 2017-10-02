@@ -17,20 +17,22 @@ David Morley, September 2017
 
 6.	Risk Analysis: The Front-end can supply the following to the middleware as part of the JSON submission posted as submitStudy:
 	type = 'risk_analysis_study';
-              areaType = 'risk_analysis_study_area';
-
+	```
+            areaType = 'risk_analysis_study_area';
+	```
 	OR
-
-            	type = "disease_mapping_study";
-            	areaType = "disease_mapping_study_area";
-
+	```
+            type = "disease_mapping_study";
+            areaType = "disease_mapping_study_area";
+	```
+	
 	Depending on the study type selected by the user. Currently, only disease mapping will 	work. If you attempt to submit risk_analysis you will get an error. This lump of JSON is read 	by the middleware as getRIFSubmissionFromJSONSource(inputStream).
 
-	Also, each map area has a band attribute (for disease mapping this is not expected by the 	middleware and is not used (Sequential and unique band IDs are assigned in the database by 	Peter). For risk analysis, the bands assigned by the user in the front-end must be used.
+	Also, each map area has a band attribute (for disease mapping this is not expected by the middleware and is not used (Sequential and unique band IDs are assigned in the database by 	Peter). For risk analysis, the bands assigned by the user in the front-end must be used.
 
-	"map_areas":{"map_area":[{"id":"01.008","gid":8,"label":"01.008","band":1}]}
+	```"map_areas":{"map_area":[{"id":"01.008","gid":8,"label":"01.008","band":1}]}```
 
-	THERE IS NOTHING IN THE MIDDLEWARE/DATABASE/R TO HANDLE RISK ANALYSIS (at least I 	don't think so)
+	THERE IS NOTHING IN THE MIDDLEWARE/DATABASE/R TO HANDLE RISK ANALYSIS (at least I don't think so)
 
 	There exists a class 'DiseaseMappingStudy' this will probably form the basis of a risk 	mapping study processing via runStudyThread. Either by incorporating risk analysis into this 	class, or duplicating the class, renaming to RiskAnalysisStudy and adjusting to handle risk 	analysis.
 
