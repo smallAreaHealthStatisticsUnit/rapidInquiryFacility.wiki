@@ -211,20 +211,20 @@ environmental pollution and disease.
 The RIF also received funding from:
 
 * The US Center for Disease Control (CDC) as part of the [US] [Environment and Health Public Tracking 
-  Program](http://www.cdc.gov/nceh/tracking/).  As an example, the State of Utah Department of Health used the RIF to investigate the 
+  Program](https://www.cdc.gov/nceh/tracking/).  As an example, the State of Utah Department of Health used the RIF to investigate the 
   perceived excess of leukaemia in relation to oil refineries in Utah [reference 3].  The CDC support enabled modifications to the RIF to increase 
   its functionality, ease of use and versatility.
-* The ![National Institute for Health Research](http://www.nihr.ac.uk/) which funds a Health Protection Research Unit into 
+* The ![National Institute for Health Research](https://www.nihr.ac.uk/) which funds a Health Protection Research Unit into 
   [Health Impact of Environmental Hazards](http://hieh.hpru.nihr.ac.uk/our-research/research-themes/theme-1-project-3-cluster-guidelinesrapid-inquiry-facility/)
 
 ## 4.1 Collaborators
 
-* The ![US Centers for Disease Control and Prevention (CDC)](http://www.cdc.gov/)
-* The ![National Institute for Health Research](http://www.nihr.ac.uk/)
+* The ![US Centers for Disease Control and Prevention (CDC)](https://www.cdc.gov/)
+* The ![National Institute for Health Research](https://www.nihr.ac.uk/)
 
 ## 4.2 Other Contributors
 
-* The ![European Commission has supported previous RIF versions](http://ec.europa.eu/)
+* The ![European Commission has supported previous RIF versions](https://ec.europa.eu/commission/index_en/)
 * The ![Public Health England (PHE)](https://www.gov.uk/government/organisations/public-health-england/)
 
 ## 5. Licensing
