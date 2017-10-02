@@ -159,9 +159,9 @@ Finally, the user can export the study data for further analysis and inclusion i
 
 # 3. Authors
 
-The RIF was developed by the ![The Small Area Health Statistics Unit](http://www.sahsu.org/) at 
-![Imperial College London](http://www.imperial.ac.uk/). SAHSU is part of the 
-![MRC-PHE Centre for Environment and Health](http://www.environment-health.ac.uk)
+The RIF was developed by the [The Small Area Health Statistics Unit](http://www.sahsu.org/) at 
+[Imperial College London](http://www.imperial.ac.uk/). SAHSU is part of the 
+[MRC-PHE Centre for Environment and Health](http://www.environment-health.ac.uk)
 
 ## MRC-PHE Centre for Environment and Health
 
@@ -204,7 +204,7 @@ areas: 34,000 and census output areas: 175,000) from the 1981, 1991 and 2001 cen
 # 4. Funders
 
 The software application was originally developed in the late 1990s by SAHSU staff.  The RIF was further developed as part of the 
-![EUROHEIS and EUROHEIS2](http://www.euroheis.org/) projects, funded by the European Commission’s Directorate for General Health and 
+[EUROHEIS and EUROHEIS2](http://www.euroheis.org/) projects, funded by the European Commission’s Directorate for General Health and 
 Consumer Protection. The aim of these projects was to improve health information and analysis in order to assess relationships between 
 environmental pollution and disease. 
 
@@ -214,22 +214,22 @@ The RIF also received funding from:
   Program](https://www.cdc.gov/nceh/tracking/).  As an example, the State of Utah Department of Health used the RIF to investigate the 
   perceived excess of leukaemia in relation to oil refineries in Utah [reference 3].  The CDC support enabled modifications to the RIF to increase 
   its functionality, ease of use and versatility.
-* The ![National Institute for Health Research](https://www.nihr.ac.uk/) which funds a Health Protection Research Unit into 
+* The [National Institute for Health Research](https://www.nihr.ac.uk/) which funds a Health Protection Research Unit into 
   [Health Impact of Environmental Hazards](http://hieh.hpru.nihr.ac.uk/our-research/research-themes/theme-1-project-3-cluster-guidelinesrapid-inquiry-facility/)
 
 ## 4.1 Collaborators
 
-* The ![US Centers for Disease Control and Prevention (CDC)](https://www.cdc.gov/)
-* The ![National Institute for Health Research](https://www.nihr.ac.uk/)
+* The [US Centers for Disease Control and Prevention (CDC)](https://www.cdc.gov/)
+* The [National Institute for Health Research](https://www.nihr.ac.uk/)
 
 ## 4.2 Other Contributors
 
-* The ![European Commission has supported previous RIF versions](https://ec.europa.eu/commission/index_en/)
-* The ![Public Health England (PHE)](https://www.gov.uk/government/organisations/public-health-england/)
+* The [European Commission has supported previous RIF versions](https://ec.europa.eu/commission/index_en/)
+* [Public Health England (PHE)](https://www.gov.uk/government/organisations/public-health-england/)
 
 ## 5. Licensing
 
-The RIF is licensed by the ![GNU LESSER GENERAL PUBLIC LICENSE](https://www.gnu.org/licenses/lgpl-3.0.en.html) and is freely available 
+The RIF is licensed by the [GNU LESSER GENERAL PUBLIC LICENSE](https://www.gnu.org/licenses/lgpl-3.0.en.html) and is freely available 
 from the [RIF GitHub](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/) repository.
 
 # 6. Build and Install
@@ -279,9 +279,12 @@ See: [Manual data loading](https://github.com/smallAreaHealthStatisticsUnit/rapi
 
 ### 6.4.2 Using the Data Loading Tool
 
-See: [MANUAL]l
+See: [RIF Data Loader Manual](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Documentation/RIF%20Data%20Loader%20Manual.pdf)
 
 # 7. Manuals
+
+* [RIF 4.0 Man ual](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Documentation/RIF%20v4%200%20Manual.pdf)
+* [RIF 4.0 Data Loader Manual](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Documentation/RIF%20Data%20Loader%20Manual.pdf)
 
 # 8. For Developers
 
