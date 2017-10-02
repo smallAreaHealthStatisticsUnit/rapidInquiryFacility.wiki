@@ -110,7 +110,7 @@ RIF TODO LIST
 
 # PH October TODO:
 
-This is focussed on getting the RIF ready for testing by SAHAUS and the CDC.
+This is focussed on getting the RIF ready for testing by SAHSU and the CDC.
 
 1. R tracing of faults:
 
@@ -119,9 +119,10 @@ This is focussed on getting the RIF ready for testing by SAHAUS and the CDC.
 
 2. Reporting study run to users:
 
-* Fix rifc-util-tabctrl.js to handle studies completing correctly; currently reports all studies
+* Fix rifc-util-tabctrl.js to handle studies completing correctly; currently reports all studies and does not report errors from either  
+  the data extract or the R smoothing.
 
-3. Postgfres Export program
+3. Postgres Export program
 
 * Add rif40_dmp_pkg.csv_dump to SQL server port (and fix the Postgres one!). Issues:
 
@@ -135,10 +136,24 @@ This is focussed on getting the RIF ready for testing by SAHAUS and the CDC.
  
 # TileMaker/TileViewer
 
+TileMaker is ciurrently working with some minor faults but needs to:
+
+* Run the generated scripts
+* Support very large shapefiles (e.g. COA2011)
+* Needs a manual!
+* GUI's needs to be merged and brought up to same standard as the rest of the RIF. The TileViewer screen is in better shape 
+  than the TileMaker screen
+* Support for database logons
+* Needs to calculate geogrpaghic centroids using the database
+
+## Minor issues
+
+The following minor issues from PH's development notes will be explained properly, reviewed and then categorised:
+
 * US geography and centroids fixes
 * Add area name to results map table
 * Area tests (area_check.sql) is failing for Halland - suspect area is too small, could be projection is wrong. 
-* Use of the Geography datatype in SQL Server -needs to be converted to geometry
+* Use of the Geography datatype in SQL Server - needs to be converted to geometry
 * NVarchar support for areaName
 * Get fetch views to handle zoomlevel beyond max zoomlevel (returning the usual NULL geojson)
 * Add tileid to tile topoJSON/GeoJSON; include in error messages; add version number 
@@ -154,9 +169,8 @@ This is focussed on getting the RIF ready for testing by SAHAUS and the CDC.
 * Separate DB logons using UUID; add username/password support
 * Convert v4_0_create_sahsuland.sql to use tileMaker sahsuland, and remaining test scripts)
 * Tilemaker drop scripts. Probably needed for v4_0_drop.sql and hence sahsuland_dev rebuild
-  
 * SAHSULAND was using Nevada north 1927, now using OSGB at present. The original plan
-  was for tandard test configurations:
+  was for standard test configurations:
   * SAHSULAND: relocated to Utah: reprojected to 1983 North American Projection (EPSG:4269)
 	* Obsolete t_rif40_sahsu_geometry/t_rif40_sahsu_maptiles; use rif40_geolevels lookup_table/tile_table
   * DOGGERLAND: relocated to 54°20'0"N 5°42'59"E on the Dogger Bank. This is the site of wreck of SMS Blucher. 
@@ -219,7 +233,6 @@ Note: no bounding box (bbox) in tiles.
 * Add areaKm2 (using bounding box) as jsonfile property. Needs turf.
 * Calucation of quantization and the max zoomlevel using area. Enforcement in browser. 
 * Hover support for area name, area_km2 and shapefile supplied data at highest resolution
-
 * SQL server RHR force to support mixed LH and RH in multipolygons
   [c.%1.ReorientObject() is used as c.%1.STUnion(%1.STStartPoint()) does NOT work] where %1 is the geometry column 
   [Needs Turf support]
