@@ -7,7 +7,7 @@ Welcome to the rapidInquiryFacility wiki!
 - [1.1 Study Aims](#11-study-aims)
 - [1.2 References](#12-references)
 - [2. What does the RIF do?](#2-what-does-the-rif-do)
-- [2.1 Screen Shots](#3-screen-shots)
+- [2.1 Screen Shots](#21-screen-shots)
 - [2.1.1 Screenshot of the old RIF 3.x](#211-screenshot-of-the-old-rif-3x)
 - [2.1.2 Screenshots of the new RIF 4.0](#212-screenshots-of-the-new-rif-40)
 - [3. Authors](#3-authors)
@@ -212,24 +212,24 @@ The RIF also received funding from:
 
 * The US Center for Disease Control (CDC) as part of the [US] [Environment and Health Public Tracking 
   Program](http://www.cdc.gov/nceh/tracking).  As an example, the State of Utah Department of Health used the RIF to investigate the 
-  perceived excess of leukaemia in relation to oil refineries in Utah [3].  The CDC support enabled modifications to the RIF to increase 
+  perceived excess of leukaemia in relation to oil refineries in Utah [Reference 3].  The CDC support enabled modifications to the RIF to increase 
   its functionality, ease of use and versatility.
-* ![The National Institute for Health Research Health Protection Research Unit](http://www.nihr.ac.uk/)
+* The ![National Institute for Health Research Health Protection Research Unit](http://www.nihr.ac.uk/)
 
 ## 4.1 Collaborators
 
-* ![The US Centers for Disease Control and Prevention (CDC)](http://www.cdc.gov/)
-* ![The National Institute for Health Research Health Protection Research Unit](http://www.nihr.ac.uk/)
+* The ![US Centers for Disease Control and Prevention (CDC)](http://www.cdc.gov/)
+* The ![National Institute for Health Research Health Protection Research Unit](http://www.nihr.ac.uk/)
 
 ## 4.2 Other Contributors
 
-* ![The European Commission has supported previous RIF versions](http://ec.europa.eu/)
-* ![Public Health England (PHE)](https://www.gov.uk/government/organisations/public-health-england)
+* The ![European Commission has supported previous RIF versions](http://ec.europa.eu/)
+* The ![Public Health England (PHE)](https://www.gov.uk/government/organisations/public-health-england)
 
 ## 5. Licensing
 
 The RIF is licensed by the ![GNU LESSER GENERAL PUBLIC LICENSE](https://www.gnu.org/licenses/lgpl-3.0.en.html) and is freely available 
-from [RIF GitHub](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility)
+from the [RIF GitHub](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility) repository.
 
 # 6. Build and Install
 
