@@ -4,31 +4,31 @@ Welcome to the rapidInquiryFacility wiki!
 # Contents
 
 - [1. What is the RIF?](#1-what-is-the-rif)
-- [1.1 Study Aims](#11-study-aims)
-- [1.2 References](#12-references)
+  - [1.1 Study Aims](#11-study-aims)
+  - [1.2 References](#12-references)
 - [2. What does the RIF do?](#2-what-does-the-rif-do)
-- [2.1 Screen Shots](#21-screen-shots)
-- [2.1.1 Screenshot of the old RIF 3.x](#211-screenshot-of-the-old-rif-3x)
-- [2.1.2 Screenshots of the new RIF 4.0](#212-screenshots-of-the-new-rif-40)
+  - [2.1 Screen Shots](#21-screen-shots)
+    - [2.1.1 Screenshot of the old RIF 3.x](#211-screenshot-of-the-old-rif-3x)
+    - [2.1.2 Screenshots of the new RIF 4.0](#212-screenshots-of-the-new-rif-40)
 - [3. Authors](#3-authors)
 - [4. Funders](#4-funders)
-- [4.1 Funders](#4-funders)
-- [4.2 Other Contributors](#4-other-contributors)
+  - [4.1 Funders](#4-funders)
+  - [4.2 Other Contributors](#4-other-contributors)
 - [5. Licensing](#5-licensing)
 - [6. Build and Install](#6-build-and-install)
-- [6.1 Postgres](#61-postgres)
-- [6.1.1 Building the RIF Postgres Database](#611-building-the-rif-postgres-database)
-- [6.1.2 Installing the RIF Postgres Database](#612-installing-the-rif-postgres-database)
-- [6.2 Microsoft SQL Server](#62-microsoft-sql-server)
-- [6.2.1 Building the RIF SQL Server Database](#621-building-the-rif-sql-server-database)
-- [6.2.2 Installing the RIF SQL Server Database](#622-installing-the-rif-sql-server-database)
-- [6.3 Web Services](#63-web-services)
-- [6.4 Data Loading](#64-data-loading)
-- [6.4.1 Manual Data Loading](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/DataLoaderData/DataLoading.md)
-- [6.4.2 Using the Data Loading Tool](#642-using-the-data-Loading-tool)
-- [7. Manuals](#7-Manuals)
-- [8. For Developers](#8-for-developers)
-- [9. TODO list](#9-toto-list)
+  - [6.1 Postgres](#61-postgres)
+    - [6.1.1 Building the RIF Postgres Database](#611-building-the-rif-postgres-database)
+    - [6.1.2 Installing the RIF Postgres Database](#612-installing-the-rif-postgres-database)
+  - [6.2 Microsoft SQL Server](#62-microsoft-sql-server)
+    - [6.2.1 Building the RIF SQL Server Database](#621-building-the-rif-sql-server-database)
+    - [6.2.2 Installing the RIF SQL Server Database](#622-installing-the-rif-sql-server-database)
+  - [6.3 Web Services](#63-web-services)
+  - [6.4 Data Loading](#64-data-loading)
+    - [6.4.1 Manual Data Loading](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/DataLoaderData/DataLoading.md)
+    - [6.4.2 Using the Data Loading Tool](#642-using-the-data-Loading-tool)
+  - [7. Manuals](#7-manuals)
+  - [8. For Developers](#8-for-developers)
+  - [9. TODO list](#9-toto-list)
 
 # 1. What is the RIF?
 
@@ -283,7 +283,7 @@ See: [RIF Data Loader Manual](https://github.com/smallAreaHealthStatisticsUnit/r
 
 # 7. Manuals
 
-* [RIF 4.0 Man ual](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Documentation/RIF%20v4%200%20Manual.pdf)
+* [RIF 4.0 Manual](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Documentation/RIF%20v4%200%20Manual.pdf)
 * [RIF 4.0 Data Loader Manual](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Documentation/RIF%20Data%20Loader%20Manual.pdf)
 
 # 8. For Developers
@@ -294,5 +294,15 @@ This section is a series of links to developer documentation
 * [RIF design documentation on Sourceforge](http://rapidinquiryfacility.sourceforge.net/index.html)
 * [Database Design](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/Database-design)
 * [Database test harness](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/tree/master/rifDatabase/TestHarness/db_test_harness)
+* [General RIF Installation Notes for the Middleware and the Data Loader Tool](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/General-RIF-Installation-Notes-for-the-Middleware-and-the-Data-Loader-Tool)
+* [](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/Kevs-Suggested-Road-Map-with-the-Middleware)
+* [Middleware Code Road Map](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/Kev-Code-Road-Map)
+* [Middleware hnadover notes](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/Kev-Handover-Notes)
+* [Opening the RIF front end in NetBeans8 for editing and debugging](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/Opening-the-RIF-front-end-in-NetBeans8-for-editing---debugging)
+* [Opening the RIF repository in Eclipse for editing](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/Opening-the-RIF-repository-in-Eclipse-for-editing)
+* [Setting up JRI in Eclipse](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/Setting-up-JRI-in-Eclipse)
+* [RIF Front End Description](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/RIF-front-end-description)
 
 # 9. TODO list
+
+* [To Do List](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/TODO)

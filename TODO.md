@@ -1,0 +1,68 @@
+RIF TODO LIST
+=============
+
+David Morley, September 2017
+
+# Java
+
+1.	Note that Kevin Garwood was the lead Java developer who left in March 2017. Since then there has not been a full-time Java developer working on the RIF. The below are just things that I have noticed and not had the time and/or expertise in Java to fix.
+
+2.	DataStorageLayer is split into ms and pg. All web services have either /ms or /pg in the URL to signify which database is being used. This needs to be refactored into a common super class for both databases and dispense of the two separate lumps of code for each database type. The actual differences between ms and pg are not very big. The RIF works the way things are now, but there is a lot of duplication of code and it will cause a huge maintenance problem in the future.
+
+3.	The R script uses ODBC. Now that JRI is used this can be changed to JDBC to allow Linux version of RIF.
+
+4.	Improved logging. PH to lead.
+
+5.	Still A LOT of redundant, dead-end, stubbed, duplicate or unused code resulting from the lack of initial scoping as to what the RIF was going to do.
+
+6.	Risk Analysis: The Front-end can supply the following to the middleware as part of the JSON submission posted as submitStudy:
+	type = 'risk_analysis_study';
+              areaType = 'risk_analysis_study_area';
+
+	OR
+
+            	type = "disease_mapping_study";
+            	areaType = "disease_mapping_study_area";
+
+	Depending on the study type selected by the user. Currently, only disease mapping will 	work. If you attempt to submit risk_analysis you will get an error. This lump of JSON is read 	by the middleware as getRIFSubmissionFromJSONSource(inputStream).
+
+	Also, each map area has a band attribute (for disease mapping this is not expected by the 	middleware and is not used (Sequential and unique band IDs are assigned in the database by 	Peter). For risk analysis, the bands assigned by the user in the front-end must be used.
+
+	"map_areas":{"map_area":[{"id":"01.008","gid":8,"label":"01.008","band":1}]}
+
+	THERE IS NOTHING IN THE MIDDLEWARE/DATABASE/R TO HANDLE RISK ANALYSIS (at least I 	don't think so)
+
+	There exists a class 'DiseaseMappingStudy' this will probably form the basis of a risk 	mapping study processing via runStudyThread. Either by incorporating risk analysis into this 	class, or duplicating the class, renaming to RiskAnalysisStudy and adjusting to handle risk 	analysis.
+
+	The best possible outcome here is that we just have to keep the diseaseMappingStudy class 	as it is (assuming that the extract table for disease mapping and risk analysis can be the 	same). Then, within this class there is some kind of switch that just sets of a different R script 	to run risk analysis.
+
+	Anna FS is tasked to write the associated R script to do risk analysis. This will be run in the 	RIF using JRI as is the disease mapping Bayesian INLA R script.
+
+# JavaScript
+
+1.	Code mostly works - may need some tidying in places
+
+2.	Export map to png functionality. This is very difficult to implement as it is not really supported in Leaflet and in all browsers. In reality, this functionality may have to be removed. The user can download the data to import into a GIS anyway. Another option would be to recommend the use of making the map full screen then using the Print Scrn button to copy to clipboard. Same goes for the export D3 to png code. This sort of works, but does not work at all in IE, but right click save works. Needs looking at or maybe removing functionality.
+
+3.	Save rifSubmission to text file (.JSON). This is currently done with a directive in JS and as such is a bit temperamental because of various browser/security issues. We need a new middleware method to save the rifSubmission.txt as a .json file.
+
+4.	Some of the references to parent and child scopes are messy and non-angular and may need looking at. But it does work. 
+
+5.	Adapt front-end (investigation) to accept multiple covariates (database cannot this yet, but should in future). Change drop-down to a check-box list.
+
+6.	Adapt front-end (investigation) to accept multiple investigations (database cannot this yet, but should in future).
+
+7.	Possible refactor the submission mapping tools (rifd-dsub-maptable) to fit in with the Leaflet stuff used in disease mapping and data viewer as there is a lot of duplication. It works fine as it is though, just a maintenance issue.
+
+8.	Main CSS needs removal of redundant code
+
+9.	At some point, Leaflet version used will need to be updated to v1.2.x. Breaking changes to the RIF expected.
+
+10.	New D3 output graphs as-and-when requested by users. It is likely that when risk analysis is done, new graphs and/or tables will be needed.
+
+# From database
+
+1.	Retrieve information on a completed study. Used in the info button in disease mapping and data viewer. The database cannot return all the required information. This requires changes to both the backend and middleware.
+
+2.	I'm not sure the statistical method is being stored in the database correctly, that is it is always NONE.
+
