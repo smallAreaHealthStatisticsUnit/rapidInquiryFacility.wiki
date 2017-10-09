@@ -7,7 +7,7 @@ RIF TODO LIST
 # Contents
 
 - [Java](#java)
-- [JavaScript](#javaScript)
+- [JavaScript](#javascript)
 - [Database](#database)
   - [Missing information not stored in the database](#missing-information-not-stored-in-the-database)
   - [Postgres Port](#postgres-port)
@@ -79,8 +79,8 @@ RIF TODO LIST
         at java.lang.Thread.run(Unknown Source)
         at rifServices.dataStorageLayer.pg.PGSQLAbstractRIFStudySubmissionService.submitStudy(PGSQLAbstractRIFStudySubmissionService
      ```
-     The solution is to restart tomcat. Server reload needs to stop R. This requires a @WebListener 
-	 [Context Listener (javax.servlet.ServletContextListener)].
+     The solution is to restart tomcat. Server reload needs to stop R. This requires a ```@WebListener 
+	 [Context Listener (javax.servlet.ServletContextListener)]```.
   
 # JavaScript
 
@@ -127,8 +127,8 @@ RIF TODO LIST
 
 ## Postgres Port
 
-1. The Postgres port is slow. This iscause by the logging function rif40_log() which is not compiled in Postgres and therefore slow. Needs to 
-   either be made acceptablely fast on the debug messages commented out. This particularily effects triggers.
+1. The Postgres port is slow. This iscause by the logging function *rif40_log()* is not compiled in Postgres and therefore slow. Needs to 
+   either be made acceptablely fast or the debug messages commented out. This particularily effects triggers.
 2. Data loading scripts needs to be made make independent - i.e. run from a single script like the SQL server ones, with one file/object. 
 3. Patches needs to be merged.
 
@@ -143,7 +143,7 @@ This is focussed on getting the RIF ready for testing by SAHSU and the CDC.
 
 2. Reporting study run to users:
 
-   * Fix rifc-util-tabctrl.js to handle studies completing correctly; currently reports all studies and does not report errors from either  
+   * Fix rifc-util-tabctrl.js to handle studies completing correctly; currently reports all studies and does not report errors from either
      the data extract or the R smoothing.
 
 3. Postgres Export program
@@ -157,16 +157,18 @@ This is focussed on getting the RIF ready for testing by SAHSU and the CDC.
      ```   
 	   RETURN NEXT trim(trailing line_term_text from select_text); /* Remove last CRLF */
      ``` 
+    * As an alternative I may use the R CSV files since they already exist. The rownumber column needs to be removed!
 
 # TileMaker and TileViewer
 
 TileMaker is currently working with some minor faults but needs to:
 
-1. Run the generated scripts
+1. Run the generated scripts. This requires the ability to logon and PSQL copy needs to be replaced to SQL COPY from STDIN/to STDOUT with STDIN/STOUT
+   file handlers in Node.js.
 2. Support very large shapefiles (e.g. COA2011)
 3. Needs a manual!
 4. GUI's needs to be merged and brought up to same standard as the rest of the RIF. The TileViewer screen is in better shape 
    than the TileMaker screen. Probably the best solution is to use Angular.
-5. Support for database logons
-6. Needs to calculate geographic centroids using the database
+5. Support for database logons.
+6. Needs to calculate geographic centroids using the database.
 
