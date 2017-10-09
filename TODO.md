@@ -4,6 +4,16 @@ RIF TODO LIST
 * David Morley, September 2017
 * Peter Hambly, October 2017
 
+# Contents
+
+- [Java](#java)
+- [JavaScript](#javaScript)
+- [Database](#database)
+  - [Missing information not stored in the database](#missing-information-not-stored-in-the-database)
+  - [Postgres Port](#postgres-port)
+- [PH October TODO](#ph-october-todo)
+- [TileMaker and TileViewer](#tilemaker-and-tileviewer)
+
 # Java
 
 1.	Note that Kevin Garwood was the lead Java developer who left in March 2017. Since then there has not been a full-time Java developer 
@@ -106,48 +116,57 @@ RIF TODO LIST
 	
 11. A download link is required to download the actual ZIP file [this requires a Middleware method too!]
 
-# Missing information not stored in database
+# Database
+
+## Missing information not stored in the database
 
 1.	Retrieve information on a completed study. Used in the info button in disease mapping and data viewer. The database cannot return 
     all the required information. This requires changes to both the backend and middleware.
 
 2.	I'm not sure the statistical method is being stored in the database correctly, that is it is always NONE.
 
-# PH October TODO:
+## Postgres Port
+
+1. The Postgres port is slow. This iscause by the logging function rif40_log() which is not compiled in Postgres and therefore slow. Needs to 
+   either be made acceptablely fast on the debug messages commented out. This particularily effects triggers.
+2. Data loading scripts needs to be made make independent - i.e. run from a single script like the SQL server ones, with one file/object. 
+3. Patches needs to be merged.
+
+# PH October TODO
 
 This is focussed on getting the RIF ready for testing by SAHSU and the CDC.
 
 1. R tracing of faults:
 
-* Dump adjacency matrix in R to CSV
-* Develop a script to re-run R without front end (i.e. recreate the R faults)
+   * Dump adjacency matrix in R to CSV
+   * Develop a script to re-run R without front end (i.e. recreate the R faults)
 
 2. Reporting study run to users:
 
-* Fix rifc-util-tabctrl.js to handle studies completing correctly; currently reports all studies and does not report errors from either  
-  the data extract or the R smoothing.
+   * Fix rifc-util-tabctrl.js to handle studies completing correctly; currently reports all studies and does not report errors from either  
+     the data extract or the R smoothing.
 
 3. Postgres Export program
 
-* Add rif40_dmp_pkg.csv_dump to SQL server port (and fix the Postgres one!). Issues:
+   * Add rif40_dmp_pkg.csv_dump to SQL server port (and fix the Postgres one!). Issues:
 
-  The function processes rows in batches of 100. On the last row of each batch a new line is not added (/n or whatever) 
-  so we get 2 rows on one row every 100 rows in the csv.
+     The function processes rows in batches of 100. On the last row of each batch a new line is not added (/n or whatever) 
+     so we get 2 rows on one row every 100 rows in the csv.
  
-  Probably here is the culprit (line 203)
-  ```   
+     Probably here is the culprit (line 203)
+     ```   
 	   RETURN NEXT trim(trailing line_term_text from select_text); /* Remove last CRLF */
-  ``` 
- 
-# TileMaker/TileViewer
+     ``` 
+
+# TileMaker and TileViewer
 
 TileMaker is currently working with some minor faults but needs to:
 
-* Run the generated scripts
-* Support very large shapefiles (e.g. COA2011)
-* Needs a manual!
-* GUI's needs to be merged and brought up to same standard as the rest of the RIF. The TileViewer screen is in better shape 
-  than the TileMaker screen. Probably the best solution is to use Angular.
-* Support for database logons
-* Needs to calculate geographic centroids using the database
+1. Run the generated scripts
+2. Support very large shapefiles (e.g. COA2011)
+3. Needs a manual!
+4. GUI's needs to be merged and brought up to same standard as the rest of the RIF. The TileViewer screen is in better shape 
+   than the TileMaker screen. Probably the best solution is to use Angular.
+5. Support for database logons
+6. Needs to calculate geographic centroids using the database
 
