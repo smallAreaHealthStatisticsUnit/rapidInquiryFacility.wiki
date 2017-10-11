@@ -136,7 +136,7 @@ RIF TODO LIST
 
 This is focussed on getting the RIF ready for testing by SAHSU and the CDC.
 
-1. R tracing of faults:
+1. R tracing of faults: [DONE]
 
    * Dump adjacency matrix in R to CSV
    * Develop a script to re-run R without front end (i.e. recreate the R faults)
@@ -146,7 +146,7 @@ This is focussed on getting the RIF ready for testing by SAHSU and the CDC.
    * Fix rifc-util-tabctrl.js to handle studies completing correctly; currently reports all studies and does not report errors from either
      the data extract or the R smoothing.
 
-3. Postgres Export program
+3. Postgres Export program; [DONE: used R extracts, rif40_dmp_pkg.csv_dump obsolete]
 
    * Add rif40_dmp_pkg.csv_dump to SQL server port (and fix the Postgres one!). Issues:
 
@@ -158,6 +158,8 @@ This is focussed on getting the RIF ready for testing by SAHSU and the CDC.
 	   RETURN NEXT trim(trailing line_term_text from select_text); /* Remove last CRLF */
      ``` 
     * As an alternative I may use the R CSV files since they already exist. The rownumber column needs to be removed!
+
+4. Export download
 
 # TileMaker and TileViewer
 
