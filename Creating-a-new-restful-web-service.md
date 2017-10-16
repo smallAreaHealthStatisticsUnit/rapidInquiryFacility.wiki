@@ -1,9 +1,21 @@
 Creating a new restful web service
 ----------------------------------
 
-# Define the web service
 
-## GetExtractStatus definition
+# Contents
+
+- [1. Define the web service](#1-define-the-web-service)
+  - [1.1 GetExtractStatus Definition](#11-getextractstatus-definition)
+  - [1.2 GetExtractStatus Parameters](#11-getextractstatus-parameters)
+  - [1.3 GetExtractStatus Return Data](#11-getextractstatus-return-data)
+  
+# 1. Define the web service
+
+The object of this document is to detail how to add a restful web service to the RIF.
+
+This is work in progress and is not complete.
+
+## 1.1 GetExtractStatus Definition
 
 Get textual extract status of a study.                          
   
@@ -11,18 +23,18 @@ This fucntion determines whether a study can be extracted from the database and 
 
 Returns the following textual strings:
 
-* STUDY_INCOMPLETE_NOT_ZIPPABLE: returned for the following rif40_studies.study_status codes/meanings:
+* STUDY_INCOMPLETE_NOT_ZIPPABLE: returned for the following rif40_studies.study_state codes/meanings:
   * C: created, not verified;
   * V: verified, but no other work done; [NOT USED BY MIDDLEWARE]
   * E: extracted imported or created, but no results or maps created;
   * R: initial results population, create map table; [NOT USED BY MIDDLEWARE] design]
   * W: R warning. [NOT USED BY MIDDLEWARE]
 
-* STUDY_FAILED_NOT_ZIPPABLE: returned for the following rif40_studies.study_status codes/meanings:
+* STUDY_FAILED_NOT_ZIPPABLE: returned for the following rif40_studies.study_state codes/meanings:
   * G: Extract failure, extract, results or maps not created;
   * F: R failure, R has caught one or more exceptions [depends on the exception handler]
 
-* STUDY_EXTRACTABLE_NEEDS_ZIPPING: returned for the following rif40_studies.study_status code/meaning of: S: R success; 
+* STUDY_EXTRACTABLE_NEEDS_ZIPPING: returned for the following rif40_studies.study_state code/meaning of: S: R success; 
   when the ZIP extrsct file has not yet been created
 
 * STUDY_EXTRABLE_ZIPPID: returned for the following rif40_studies.study_statu code/meaning of: S: R success; 
@@ -30,14 +42,17 @@ Returns the following textual strings:
 
 * STUDY_NOT_FOUND: returned where the studyID was not found in rif40_studies
 	
-## Parameters
+## 1.1 GetExtractStatus Parameters
 
 * userID: Database username of logged on user.
 * studyID: Integer study identifier (database study_id field).
 	
-## Returns
+## 1.3 GetExtractStatus Return Data
 
-* Returns textual extract status 
+GetExtractStatus returns textual extract status, e.g. ```STUDY_EXTRABLE_ZIPPID``` or a JSON error:
+```
+[{"errorMessages":["Record \"Study\" with value \"535\" not found in the database."]}]
+```
 	 
 ## Add to PG/MSSQLRIFStudySubmissionWebServiceResource class:
 
@@ -127,7 +142,7 @@ rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\M
 	 * <p>
 	 * Returns the following textual strings:
 	 * <il>
-	 *   <li>STUDY_INCOMPLETE_NOT_ZIPPABLE: returned for the following rif40_studies.study_status codes/meanings:
+	 *   <li>STUDY_INCOMPLETE_NOT_ZIPPABLE: returned for the following rif40_studies.study_state codes/meanings:
 	 *     <ul>
 	 *	     <li>C: created, not verified;</li>
 	 *	     <li>V: verified, but no other work done; [NOT USED BY MIDDLEWARE]</li>
@@ -136,11 +151,11 @@ rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\M
 	 *	     <li>W: R warning. [NOT USED BY MIDDLEWARE]</li>
 	 *     <ul>
 	 *   </li>
-	 *   <li>STUDY_FAILED_NOT_ZIPPABLE: returned for the following rif40_studies.study_status codes/meanings:
+	 *   <li>STUDY_FAILED_NOT_ZIPPABLE: returned for the following rif40_studies.study_state codes/meanings:
 	 *	     <li>G: Extract failure, extract, results or maps not created;</li> 
 	 *	     <li>F: R failure, R has caught one or more exceptions [depends on the exception handler]</li> 
 	 *   </li>
-	 *   <li>STUDY_EXTRACTABLE_NEEDS_ZIPPING: returned for the following rif40_studies.study_status code/meaning of: S: R success; 
+	 *   <li>STUDY_EXTRACTABLE_NEEDS_ZIPPING: returned for the following rif40_studies.study_state code/meaning of: S: R success; 
 	 *       when the ZIP extrsct file has not yet been created
 	 *   </il>
 	 *   <li>STUDY_EXTRABLE_ZIPPID: returned for the following rif40_studies.study_statu  code/meaning of: S: R success; 
@@ -264,7 +279,7 @@ rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\M
 	 * <p>
 	 * Returns the following textual strings:
 	 * <il>
-	 *   <li>STUDY_INCOMPLETE_NOT_ZIPPABLE: returned for the following rif40_studies.study_status codes/meanings:
+	 *   <li>STUDY_INCOMPLETE_NOT_ZIPPABLE: returned for the following rif40_studies.study_state codes/meanings:
 	 *     <ul>
 	 *	     <li>C: created, not verified;</li>
 	 *	     <li>V: verified, but no other work done; [NOT USED BY MIDDLEWARE]</li>
@@ -273,11 +288,11 @@ rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\M
 	 *	     <li>W: R warning. [NOT USED BY MIDDLEWARE]</li>
 	 *     <ul>
 	 *   </li>
-	 *   <li>STUDY_FAILED_NOT_ZIPPABLE: returned for the following rif40_studies.study_status codes/meanings:
+	 *   <li>STUDY_FAILED_NOT_ZIPPABLE: returned for the following rif40_studies.study_state codes/meanings:
 	 *	     <li>G: Extract failure, extract, results or maps not created;</li> 
 	 *	     <li>F: R failure, R has caught one or more exceptions [depends on the exception handler]</li> 
 	 *   </li>
-	 *   <li>STUDY_EXTRACTABLE_NEEDS_ZIPPING: returned for the following rif40_studies.study_status code/meaning of: S: R success; 
+	 *   <li>STUDY_EXTRACTABLE_NEEDS_ZIPPING: returned for the following rif40_studies.study_state code/meaning of: S: R success; 
 	 *       when the ZIP extrsct file has not yet been created
 	 *   </il>
 	 *   <li>STUDY_EXTRABLE_ZIPPID: returned for the following rif40_studies.study_statu  code/meaning of: S: R success; 
@@ -330,7 +345,7 @@ rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\M
 					case 'S':	/* R success */
 						break;
 					default:
-						throw new Exception("Invalid rif40_studies.study_status: " + studyStatus);
+						throw new Exception("Invalid rif40_studies.study_state: " + studyStatus);
 				}
 			}
 			
@@ -439,3 +454,7 @@ java.lang.NullPointerException
 	rifServices.restfulWebServices.ms.MSSQLAbstractRIFWebServiceResource.getZipFile(MSSQLAbstractRIFWebServiceResource.java:975)
 	rifServices.restfulWebServices.ms.MSSQLRIFStudySubmissionWebServiceResource.getZipFile(MSSQLRIFStudySubmissionWebServiceResource.java:1233)
 ```
+
+  
+Peter Hambly
+16th October 2017
