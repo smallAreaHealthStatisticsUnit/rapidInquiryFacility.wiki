@@ -6,8 +6,8 @@ Creating a new restful web service
 
 - [1. Define the web service](#1-define-the-web-service)
   - [1.1 GetExtractStatus Definition](#11-getextractstatus-definition)
-  - [1.2 GetExtractStatus Parameters](#11-getextractstatus-parameters)
-  - [1.3 GetExtractStatus Return Data](#11-getextractstatus-return-data)
+  - [1.2 GetExtractStatus Parameters](#12-getextractstatus-parameters)
+  - [1.3 GetExtractStatus Return Data](#13-getextractstatus-return-data)
   
 # 1. Define the web service
 
