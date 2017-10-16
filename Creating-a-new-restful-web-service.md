@@ -161,8 +161,6 @@ rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\M
 	 *   <li>STUDY_EXTRABLE_ZIPPID: returned for the following rif40_studies.study_statu  code/meaning of: S: R success; 
 	 *       when the ZIP extrsct file has been created
 	 *   </il>
-	 *   <il>STUDY_NOT_FOUND: returned where the studyID was not found in rif40_studies
-	 *   </il>
 	 * </il>
 	 * </p>
 	 * <p>
@@ -317,18 +315,22 @@ rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\M
 			final String studyID
 			)
 					throws RIFServiceException {
+		
 		String result=null;
 		File submissionZipFile = null;
-		
+		String zipFileName="UNKNOWN";
+			
 		try {
 			//Establish the phrase that will be used to help name the main zip
 			//file and data files within its directories
 			
 			String studyStatus=getRif40StudyState(connection, studyID);
 			
-			if (studyStatus == null) { // Study ID does not exist
-				result="STUDY_NOT_FOUND";
+			if (studyStatus == null) { 	// Study ID does not exist. You will not get this
+										// [this is raised as an exception in the calling function: RIFStudySubmission.getRIFStudySubmission()]
+				throw new Exception("STUDY_NOT_FOUND: " + studyID);
 			}
+					
 			if (result != null && studyStatus != null) { 
 				switch (studyStatus.charAt(0)) {
 					case 'C':
@@ -356,6 +358,7 @@ rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\M
 				submissionZipFile = createSubmissionZipFile(
 						user,
 						baseStudyName);
+				zipFileName=submissionZipFile.getAbsolutePath();
 				if (submissionZipFile.isFile()) { // ZIP file exists - no need to recreate
 					result="STUDY_EXTRABLE_ZIPPID";
 				}
@@ -365,22 +368,22 @@ rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\M
 			}
 		}
 		catch(Exception exception) {
-			rifLogger.error(this.getClass(), "MSSQLStudyExtractManager ERROR", exception);
+			rifLogger.error(this.getClass(), "PGSQLStudyExtractManager ERROR", exception);
 				
 			String errorMessage
 				= RIFServiceMessages.getMessage(
 					"sqlStudyStateManager.error.unableToGetExtractStatus",
 					user.getUserID(),
-					submissionZipFile.getAbsolutePath());
+					studyID,
+					zipFileName);
 			RIFServiceException rifServiceExeption
 				= new RIFServiceException(
 					RIFServiceError.ZIPFILE_GET_STATUS_FAILED, 
 					errorMessage);
 			throw rifServiceExeption;
 		}
-		finally {
-			return result;
-		}
+		
+		return result;
 	}
 
 	public String getRif40StudyState(
@@ -410,9 +413,7 @@ rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\M
 				exception);
 			throw exception;
 		}
-		finally {
-			return studyStatus;
-		}
+		return studyStatus;
 	}		
 ```
 
@@ -424,7 +425,7 @@ To: rapidInquiryFacility\rifServices\src\main\resources\RIFServiceMessages.prope
 logging.getExtractStatus=User:\"{0}\" IP:\"{1}\" Cheking status of extract for study {2}.
 
 
-sqlStudyStateManager.error.unableToGetExtractStatus=Unable to get extract zipfile ststus for user \"{0}\", zipfile \"{1}\".
+sqlStudyStateManager.error.unableToGetExtractStatus=Unable to get extract zipfile status for user \"{0}\", study \"{1}\", zipfile \"{2}\".
 ```
 
 ## To error code to RIFServiceError enum
@@ -442,17 +443,254 @@ To: rapidInquiryFacility\rifServices\src\main\resources\AbstractSQLManager.prope
 getRif40StudyState=true
 ```
 
-* Example stack for documnet restful services
+* Example log of error from restful services, including stacks
 ```
-java.lang.NullPointerException
-	rifGenericLibrary.dataStorageLayer.pg.PGSQLQueryUtility.createPreparedStatement(PGSQLQueryUtility.java:328)
-	rifServices.dataStorageLayer.ms.MSSQLAbstractSQLManager.createPreparedStatement(MSSQLAbstractSQLManager.java:163)
-	rifServices.dataStorageLayer.ms.MSSQLStudyStateManager.checkNonExistentStudyID(MSSQLStudyStateManager.java:761)
-	rifServices.dataStorageLayer.ms.MSSQLRIFSubmissionManager.getDiseaseMappingStudy(MSSQLRIFSubmissionManager.java:280)
-	rifServices.dataStorageLayer.ms.MSSQLRIFSubmissionManager.getRIFStudySubmission(MSSQLRIFSubmissionManager.java:258)
-	rifServices.dataStorageLayer.ms.MSSQLAbstractRIFStudySubmissionService.getStudyExtractFIleName(MSSQLAbstractRIFStudySubmissionService.java:1194)
-	rifServices.restfulWebServices.ms.MSSQLAbstractRIFWebServiceResource.getZipFile(MSSQLAbstractRIFWebServiceResource.java:975)
-	rifServices.restfulWebServices.ms.MSSQLRIFStudySubmissionWebServiceResource.getZipFile(MSSQLRIFStudySubmissionWebServiceResource.java:1233)
+User:"peter" IP:"0:0:0:0:0:0:0:1" Cheking status of extract for study 53.
+15:49:04.857 [http-nio-8080-exec-7] WARN  rifGenericLibrary.util.RIFLogger : [rifServices.dataStorageLayer.ms.MSSQLStudyExtractManager]:
+MSSQLAbstractSQLManager checkIfQueryLoggingEnabled=FALSE property: getRif40StudyState NOT FOUND
+15:49:04.889 [http-nio-8080-exec-7] ERROR rifGenericLibrary.util.RIFLogger : [rifServices.dataStorageLayer.ms.MSSQLStudyExtractManager]:
+Error in SQL Statement: >>> 
+SELECT a.study_statey
+FROM rif40.rif40_studies a
+WHERE a.study_id = ?
+
+
+getMessage:          SQLServerException: Invalid column name 'study_statey'.
+getRootCauseMessage: SQLServerException: Invalid column name 'study_statey'.
+getThrowableCount:   1
+getRootCauseStackTrace >>>
+com.microsoft.sqlserver.jdbc.SQLServerException: Invalid column name 'study_statey'.
+	at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDatabaseError(SQLServerException.java:232)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.getNextResult(SQLServerStatement.java:1672)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.doExecutePreparedStatement(SQLServerPreparedStatement.java:460)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement$PrepStmtExecCmd.doExecute(SQLServerPreparedStatement.java:405)
+	at com.microsoft.sqlserver.jdbc.TDSCommand.execute(IOBuffer.java:7535)
+	at com.microsoft.sqlserver.jdbc.SQLServerConnection.executeCommand(SQLServerConnection.java:2438)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeCommand(SQLServerStatement.java:208)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeStatement(SQLServerStatement.java:183)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.executeQuery(SQLServerPreparedStatement.java:317)
+	at rifServices.dataStorageLayer.ms.MSSQLStudyExtractManager.getRif40StudyState(MSSQLStudyExtractManager.java:773)
+	at rifServices.dataStorageLayer.ms.MSSQLStudyExtractManager.getExtractStatus(MSSQLStudyExtractManager.java:263)
+	at rifServices.dataStorageLayer.ms.MSSQLAbstractRIFStudySubmissionService.getExtractStatus(MSSQLAbstractRIFStudySubmissionService.java:1190)
+	at rifServices.restfulWebServices.ms.MSSQLAbstractRIFWebServiceResource.getExtractStatus(MSSQLAbstractRIFWebServiceResource.java:972)
+	at rifServices.restfulWebServices.ms.MSSQLRIFStudySubmissionWebServiceResource.getExtractStatus(MSSQLRIFStudySubmissionWebServiceResource.java:1216)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at com.sun.jersey.spi.container.JavaMethodInvokerFactory$1.invoke(JavaMethodInvokerFactory.java:60)
+	at com.sun.jersey.server.impl.model.method.dispatch.AbstractResourceMethodDispatchProvider$ResponseOutInvoker._dispatch(AbstractResourceMethodDispatchProvider.java:205)
+	at com.sun.jersey.server.impl.model.method.dispatch.ResourceJavaMethodDispatcher.dispatch(ResourceJavaMethodDispatcher.java:75)
+	at com.sun.jersey.server.impl.uri.rules.HttpMethodRule.accept(HttpMethodRule.java:302)
+	at com.sun.jersey.server.impl.uri.rules.RightHandPathRule.accept(RightHandPathRule.java:147)
+	at com.sun.jersey.server.impl.uri.rules.ResourceClassRule.accept(ResourceClassRule.java:108)
+	at com.sun.jersey.server.impl.uri.rules.RightHandPathRule.accept(RightHandPathRule.java:147)
+	at com.sun.jersey.server.impl.uri.rules.RootResourceClassesRule.accept(RootResourceClassesRule.java:84)
+	at com.sun.jersey.server.impl.application.WebApplicationImpl._handleRequest(WebApplicationImpl.java:1542)
+	at com.sun.jersey.server.impl.application.WebApplicationImpl._handleRequest(WebApplicationImpl.java:1473)
+	at com.sun.jersey.server.impl.application.WebApplicationImpl.handleRequest(WebApplicationImpl.java:1419)
+	at com.sun.jersey.server.impl.application.WebApplicationImpl.handleRequest(WebApplicationImpl.java:1409)
+	at com.sun.jersey.spi.container.servlet.WebComponent.service(WebComponent.java:409)
+	at com.sun.jersey.spi.container.servlet.ServletContainer.service(ServletContainer.java:558)
+	at com.sun.jersey.spi.container.servlet.ServletContainer.service(ServletContainer.java:733)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:742)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:230)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:165)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:52)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:192)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:165)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:198)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:96)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:478)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:140)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:80)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:624)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:87)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:341)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:799)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:66)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:861)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1455)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:49)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.lang.Thread.run(Thread.java:745)
+<<< End getRootCauseStackTrace.
+15:49:04.891 [http-nio-8080-exec-7] ERROR rifGenericLibrary.util.RIFLogger : [rifServices.dataStorageLayer.ms.MSSQLStudyExtractManager]:
+MSSQLStudyExtractManager ERROR
+getMessage:          SQLServerException: Invalid column name 'study_statey'.
+getRootCauseMessage: SQLServerException: Invalid column name 'study_statey'.
+getThrowableCount:   1
+getRootCauseStackTrace >>>
+com.microsoft.sqlserver.jdbc.SQLServerException: Invalid column name 'study_statey'.
+	at com.microsoft.sqlserver.jdbc.SQLServerException.makeFromDatabaseError(SQLServerException.java:232)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.getNextResult(SQLServerStatement.java:1672)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.doExecutePreparedStatement(SQLServerPreparedStatement.java:460)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement$PrepStmtExecCmd.doExecute(SQLServerPreparedStatement.java:405)
+	at com.microsoft.sqlserver.jdbc.TDSCommand.execute(IOBuffer.java:7535)
+	at com.microsoft.sqlserver.jdbc.SQLServerConnection.executeCommand(SQLServerConnection.java:2438)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeCommand(SQLServerStatement.java:208)
+	at com.microsoft.sqlserver.jdbc.SQLServerStatement.executeStatement(SQLServerStatement.java:183)
+	at com.microsoft.sqlserver.jdbc.SQLServerPreparedStatement.executeQuery(SQLServerPreparedStatement.java:317)
+	at rifServices.dataStorageLayer.ms.MSSQLStudyExtractManager.getRif40StudyState(MSSQLStudyExtractManager.java:773)
+	at rifServices.dataStorageLayer.ms.MSSQLStudyExtractManager.getExtractStatus(MSSQLStudyExtractManager.java:263)
+	at rifServices.dataStorageLayer.ms.MSSQLAbstractRIFStudySubmissionService.getExtractStatus(MSSQLAbstractRIFStudySubmissionService.java:1190)
+	at rifServices.restfulWebServices.ms.MSSQLAbstractRIFWebServiceResource.getExtractStatus(MSSQLAbstractRIFWebServiceResource.java:972)
+	at rifServices.restfulWebServices.ms.MSSQLRIFStudySubmissionWebServiceResource.getExtractStatus(MSSQLRIFStudySubmissionWebServiceResource.java:1216)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at com.sun.jersey.spi.container.JavaMethodInvokerFactory$1.invoke(JavaMethodInvokerFactory.java:60)
+	at com.sun.jersey.server.impl.model.method.dispatch.AbstractResourceMethodDispatchProvider$ResponseOutInvoker._dispatch(AbstractResourceMethodDispatchProvider.java:205)
+	at com.sun.jersey.server.impl.model.method.dispatch.ResourceJavaMethodDispatcher.dispatch(ResourceJavaMethodDispatcher.java:75)
+	at com.sun.jersey.server.impl.uri.rules.HttpMethodRule.accept(HttpMethodRule.java:302)
+	at com.sun.jersey.server.impl.uri.rules.RightHandPathRule.accept(RightHandPathRule.java:147)
+	at com.sun.jersey.server.impl.uri.rules.ResourceClassRule.accept(ResourceClassRule.java:108)
+	at com.sun.jersey.server.impl.uri.rules.RightHandPathRule.accept(RightHandPathRule.java:147)
+	at com.sun.jersey.server.impl.uri.rules.RootResourceClassesRule.accept(RootResourceClassesRule.java:84)
+	at com.sun.jersey.server.impl.application.WebApplicationImpl._handleRequest(WebApplicationImpl.java:1542)
+	at com.sun.jersey.server.impl.application.WebApplicationImpl._handleRequest(WebApplicationImpl.java:1473)
+	at com.sun.jersey.server.impl.application.WebApplicationImpl.handleRequest(WebApplicationImpl.java:1419)
+	at com.sun.jersey.server.impl.application.WebApplicationImpl.handleRequest(WebApplicationImpl.java:1409)
+	at com.sun.jersey.spi.container.servlet.WebComponent.service(WebComponent.java:409)
+	at com.sun.jersey.spi.container.servlet.ServletContainer.service(ServletContainer.java:558)
+	at com.sun.jersey.spi.container.servlet.ServletContainer.service(ServletContainer.java:733)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:742)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:230)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:165)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:52)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:192)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:165)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:198)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:96)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:478)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:140)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:80)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:624)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:87)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:341)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:799)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:66)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:861)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1455)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:49)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.lang.Thread.run(Thread.java:745)
+<<< End getRootCauseStackTrace.
+15:49:04.893 [http-nio-8080-exec-7] ERROR rifGenericLibrary.util.RIFLogger : [rifServices.dataStorageLayer.ms.MSSQLAbstractRIFService]:
+getExtractStatus
+getMessage:          RIFServiceException: Unable to get extract zipfile status for user "peter", study "53", zipfile "UNKNOWN".
+getRootCauseMessage: RIFServiceException: Unable to get extract zipfile status for user "peter", study "53", zipfile "UNKNOWN".
+getThrowableCount:   1
+getRootCauseStackTrace >>>
+rifGenericLibrary.system.RIFServiceException: Unable to get extract zipfile status for user "peter", study "53", zipfile "UNKNOWN".
+	at rifServices.dataStorageLayer.ms.MSSQLStudyExtractManager.getExtractStatus(MSSQLStudyExtractManager.java:313)
+	at rifServices.dataStorageLayer.ms.MSSQLAbstractRIFStudySubmissionService.getExtractStatus(MSSQLAbstractRIFStudySubmissionService.java:1190)
+	at rifServices.restfulWebServices.ms.MSSQLAbstractRIFWebServiceResource.getExtractStatus(MSSQLAbstractRIFWebServiceResource.java:972)
+	at rifServices.restfulWebServices.ms.MSSQLRIFStudySubmissionWebServiceResource.getExtractStatus(MSSQLRIFStudySubmissionWebServiceResource.java:1216)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at com.sun.jersey.spi.container.JavaMethodInvokerFactory$1.invoke(JavaMethodInvokerFactory.java:60)
+	at com.sun.jersey.server.impl.model.method.dispatch.AbstractResourceMethodDispatchProvider$ResponseOutInvoker._dispatch(AbstractResourceMethodDispatchProvider.java:205)
+	at com.sun.jersey.server.impl.model.method.dispatch.ResourceJavaMethodDispatcher.dispatch(ResourceJavaMethodDispatcher.java:75)
+	at com.sun.jersey.server.impl.uri.rules.HttpMethodRule.accept(HttpMethodRule.java:302)
+	at com.sun.jersey.server.impl.uri.rules.RightHandPathRule.accept(RightHandPathRule.java:147)
+	at com.sun.jersey.server.impl.uri.rules.ResourceClassRule.accept(ResourceClassRule.java:108)
+	at com.sun.jersey.server.impl.uri.rules.RightHandPathRule.accept(RightHandPathRule.java:147)
+	at com.sun.jersey.server.impl.uri.rules.RootResourceClassesRule.accept(RootResourceClassesRule.java:84)
+	at com.sun.jersey.server.impl.application.WebApplicationImpl._handleRequest(WebApplicationImpl.java:1542)
+	at com.sun.jersey.server.impl.application.WebApplicationImpl._handleRequest(WebApplicationImpl.java:1473)
+	at com.sun.jersey.server.impl.application.WebApplicationImpl.handleRequest(WebApplicationImpl.java:1419)
+	at com.sun.jersey.server.impl.application.WebApplicationImpl.handleRequest(WebApplicationImpl.java:1409)
+	at com.sun.jersey.spi.container.servlet.WebComponent.service(WebComponent.java:409)
+	at com.sun.jersey.spi.container.servlet.ServletContainer.service(ServletContainer.java:558)
+	at com.sun.jersey.spi.container.servlet.ServletContainer.service(ServletContainer.java:733)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:742)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:230)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:165)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:52)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:192)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:165)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:198)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:96)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:478)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:140)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:80)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:624)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:87)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:341)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:799)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:66)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:861)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1455)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:49)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.lang.Thread.run(Thread.java:745)
+<<< End getRootCauseStackTrace.
+15:49:04.894 [http-nio-8080-exec-7] INFO  rifGenericLibrary.util.RIFLogger : [rifServices.dataStorageLayer.ms.MSSQLProductionRIFStudySubmissionService]:
+get ZIP file extract status: null
+15:49:04.895 [http-nio-8080-exec-7] ERROR rifGenericLibrary.util.RIFLogger : [rifServices.restfulWebServices.ms.MSSQLRIFStudySubmissionWebServiceResource]:
+MSSQLAbstractRIFWebServiceResource.getExtractStatus error
+getMessage:          RIFServiceException: Unable to get extract zipfile status for user "peter", study "53", zipfile "UNKNOWN".
+getRootCauseMessage: RIFServiceException: Unable to get extract zipfile status for user "peter", study "53", zipfile "UNKNOWN".
+getThrowableCount:   1
+getRootCauseStackTrace >>>
+rifGenericLibrary.system.RIFServiceException: Unable to get extract zipfile status for user "peter", study "53", zipfile "UNKNOWN".
+	at rifServices.dataStorageLayer.ms.MSSQLStudyExtractManager.getExtractStatus(MSSQLStudyExtractManager.java:313)
+	at rifServices.dataStorageLayer.ms.MSSQLAbstractRIFStudySubmissionService.getExtractStatus(MSSQLAbstractRIFStudySubmissionService.java:1190)
+	at rifServices.restfulWebServices.ms.MSSQLAbstractRIFWebServiceResource.getExtractStatus(MSSQLAbstractRIFWebServiceResource.java:972)
+	at rifServices.restfulWebServices.ms.MSSQLRIFStudySubmissionWebServiceResource.getExtractStatus(MSSQLRIFStudySubmissionWebServiceResource.java:1216)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at com.sun.jersey.spi.container.JavaMethodInvokerFactory$1.invoke(JavaMethodInvokerFactory.java:60)
+	at com.sun.jersey.server.impl.model.method.dispatch.AbstractResourceMethodDispatchProvider$ResponseOutInvoker._dispatch(AbstractResourceMethodDispatchProvider.java:205)
+	at com.sun.jersey.server.impl.model.method.dispatch.ResourceJavaMethodDispatcher.dispatch(ResourceJavaMethodDispatcher.java:75)
+	at com.sun.jersey.server.impl.uri.rules.HttpMethodRule.accept(HttpMethodRule.java:302)
+	at com.sun.jersey.server.impl.uri.rules.RightHandPathRule.accept(RightHandPathRule.java:147)
+	at com.sun.jersey.server.impl.uri.rules.ResourceClassRule.accept(ResourceClassRule.java:108)
+	at com.sun.jersey.server.impl.uri.rules.RightHandPathRule.accept(RightHandPathRule.java:147)
+	at com.sun.jersey.server.impl.uri.rules.RootResourceClassesRule.accept(RootResourceClassesRule.java:84)
+	at com.sun.jersey.server.impl.application.WebApplicationImpl._handleRequest(WebApplicationImpl.java:1542)
+	at com.sun.jersey.server.impl.application.WebApplicationImpl._handleRequest(WebApplicationImpl.java:1473)
+	at com.sun.jersey.server.impl.application.WebApplicationImpl.handleRequest(WebApplicationImpl.java:1419)
+	at com.sun.jersey.server.impl.application.WebApplicationImpl.handleRequest(WebApplicationImpl.java:1409)
+	at com.sun.jersey.spi.container.servlet.WebComponent.service(WebComponent.java:409)
+	at com.sun.jersey.spi.container.servlet.ServletContainer.service(ServletContainer.java:558)
+	at com.sun.jersey.spi.container.servlet.ServletContainer.service(ServletContainer.java:733)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:742)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:230)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:165)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:52)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:192)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:165)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:198)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:96)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:478)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:140)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:80)
+	at org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:624)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:87)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:341)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:799)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:66)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:861)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1455)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:49)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.lang.Thread.run(Thread.java:745)
+<<< End getRootCauseStackTrace.
 ```
 
   
