@@ -14,6 +14,11 @@ Creating a new restful web service
   - [2.3 Add to the Common Business Concept Layer RIFStudySubmissionAPI class](#23-add-to-the-common-business-concept-layer-rifstudysubmissionapi-class)
   - [2.4 Add to PG/MSSQLAbstractRIFStudySubmissionService class](#24-add-to-pgmssqlabstractrifstudysubmissionservice-class)
   - [2.5 Add to the PG/MSSQLStudyExtractManager class](#25-add-to-the-pgmssqlstudyextractmanager-class)
+  - [2.6 Addtional files needing editing](#26-addtional-files-needing-editing)
+    - [2.6.1 Add audit trail message](#261-add-audit-trail-message)
+    - [2.6.2 Add error code to RIFServiceError enum](#262-add-error-code-to-rifserviceerror-enum)
+    - [2.6.3 To add SQL statement debug to AbstractSQLManager properties file](#263-to-add-sql-statement-debug-to-abstractsqlmanager-properties-file)
+- [3. Front End Steps](#3-front-end-steps)
   
 # 1. Define the web service
 
@@ -164,6 +169,8 @@ This class hierarchy probably cannot be de-duplicated, but it does allow webserv
 
 * rapidInquiryFacility\rifServices\src\main\java\rifServices\businessConceptLayer\RIFStudySubmissionAPI.java
 
+This defines PG/MSSQLAbstractRIFStudySubmissionService.getExtractStatus() in the data storage layer
+
 ```
 	public String getExtractStatus(
 		final User user,
@@ -175,6 +182,16 @@ This class hierarchy probably cannot be de-duplicated, but it does allow webserv
 
 * rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\PGSQLAbstractRIFStudySubmissionService.java
 * rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\MSSQLAbstractRIFStudySubmissionService.java
+
+This function:
+
+* Gets a database connection from the pool;
+* Checks the user is not blocked (DDoS) protection;
+* Validates the web service fields;
+* Audits service call;
+* Get the Study submission object (RIFStudySubmission);
+* Calls: PG/MSSQLStudyExtractManager.getExtractStatus();
+* All exceptions are merely logged (i.e. null is returned instead of the expected string)
 
 ```
 	/**
@@ -313,6 +330,14 @@ This class hierarchy probably cannot be de-duplicated, but it does allow webserv
 * rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\ms\MSSQLStudyExtractManager.java
 * rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\PGSQLStudyExtractManager.java
 
+This function:
+
+* Get the study state from the database using getRif40StudyState();
+* Sets STUDY_INCOMPLETE_NOT_ZIPPABLE or STUDY_FAILED_NOT_ZIPPABLE as the return value
+  or if the state is **S** sets STUDY_EXTRACTABLE_NEEDS_ZIPPING/STUDY_EXTRABLE_ZIPPID as the return value depending
+  on whether the ZIP file needs creating or not;
+* Exceptions are logged and re-thrown as a RIFServiceException
+  
 ```
 	/**
 	 * Get textual extract status of a study.                          
@@ -465,31 +490,41 @@ This class hierarchy probably cannot be de-duplicated, but it does allow webserv
 **In some cases the code is identical.**. Principally Microsoft SQL Server has no concept on an object search path or SYNONYMS so requires 
 the the table name to be prefixed with the schema name. The same code would work on Postgres, but this reduces deployment functionality. 
 
-## Add audit trail message
+## 2.6 Addtional files needing editing
 
-To: rapidInquiryFacility\rifServices\src\main\resources\RIFServiceMessages.properties
+### 2.6.1 Add audit trail message
+
+Add messaage template for RIFServiceMessages.getMessage() messages to: 
+
+* rapidInquiryFacility\rifServices\src\main\resources\RIFServiceMessages.properties
 
 ```
 logging.getExtractStatus=User:\"{0}\" IP:\"{1}\" Cheking status of extract for study {2}.
 
-
 sqlStudyStateManager.error.unableToGetExtractStatus=Unable to get extract zipfile status for user \"{0}\", study \"{1}\", zipfile \"{2}\".
 ```
 
-## To error code to RIFServiceError enum
+### 2.6.2 Add error code to RIFServiceError enum
 
-To: rapidInquiryFacility\rifServices\src\main\java\rifServices\system\RIFServiceError.java
+Add error code to RIFServiceError enum to: 
+
+* rapidInquiryFacility\rifServices\src\main\java\rifServices\system\RIFServiceError.java
+
 ```
 	ZIPFILE_GET_STATUS_FAILED,/* Unable to get Zipfile status*/
 ```
 
-## To add debug to AbstractSQLManager properties file
+### 2.6.3 To add SQL statement debug to AbstractSQLManager properties file
 
-To: rapidInquiryFacility\rifServices\src\main\resources\AbstractSQLManager.properties
+Add logSQLQuery() SQL statment name to: 
+
+* rapidInquiryFacility\rifServices\src\main\resources\AbstractSQLManager.properties
 
 ```
 getRif40StudyState=true
 ```
+
+# 3. Front End Steps
 
 ## Add web service for all requests to the middleware
 
