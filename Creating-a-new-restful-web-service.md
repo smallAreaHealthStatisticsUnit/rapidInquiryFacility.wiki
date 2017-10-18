@@ -10,7 +10,7 @@ Creating a new restful web service
   - [1.3 GetExtractStatus Return Data](#13-getextractstatus-return-data)
 - [2. Middleware Steps](#2-middleware-steps)
   - [2.1 Add to the PG/MSSQLRIFStudySubmissionWebServiceResource class](#21-add-to-the-pgmssqlrifstudysubmissionwebserviceresource-class)
-  - [2.2 Add to the PG/MSSQLAbstractRIFWebServiceResource class](#22-add-to-the-pg-mssqlabstractrifwebserviceresource-class)
+  - [2.2 Add to the PG/MSSQLAbstractRIFWebServiceResource class](#22-add-to-the-pgmssqlabstractrifwebserviceresource-class)
   
 # 1. Define the web service
 
@@ -25,11 +25,11 @@ The web services are thus the key interface in the software, and this document d
 principally focused on the Middleware, with the interfacing with the front end and the database detailed.
 
 It should be noted that come in Microsoft SQL Server and Postgres variants. The code in the data storage layer is separated 
-into separate ms and pg directories with no common code. This causes substantial code duplication abd will be rectified by 
-the new Java Developer currently being hired (October 2017)
+into separate *ms* and *pg* path components with no common code. This causes substantial code duplication abd will be rectified by 
+the new Java Developer currently being hired (October 2017).
 
-* (http://localhost:8080/rifServices/studySubmission/pg/getExtractStatus=dwmorley&studyID=46)
-* (http://localhost:8080/rifServices/studySubmission/ms/getExtractStatus=dwmorley&studyID=46)
+* http://localhost:8080/rifServices/studySubmission/pg/getExtractStatus=dwmorley&studyID=46
+* http://localhost:8080/rifServices/studySubmission/ms/getExtractStatus=dwmorley&studyID=46
 
 This is work in progress and is not complete.
 
@@ -46,19 +46,19 @@ Returns the following textual strings:
   * V: verified, but no other work done; [NOT USED BY MIDDLEWARE]
   * E: extracted imported or created, but no results or maps created;
   * R: initial results population, create map table; [NOT USED BY MIDDLEWARE] design]
-  * W: R warning. [NOT USED BY MIDDLEWARE]
+  * W: R warning. [NOT USED BY MIDDLEWARE];
 
 * STUDY_FAILED_NOT_ZIPPABLE: returned for the following rif40_studies.study_state codes/meanings:
   * G: Extract failure, extract, results or maps not created;
-  * F: R failure, R has caught one or more exceptions [depends on the exception handler]
+  * F: R failure, R has caught one or more exceptions [depends on the exception handler];
 
 * STUDY_EXTRACTABLE_NEEDS_ZIPPING: returned for the following rif40_studies.study_state code/meaning of: S: R success; 
-  when the ZIP extrsct file has not yet been created
+  when the ZIP extrsct file has not yet been created;
 
 * STUDY_EXTRABLE_ZIPPID: returned for the following rif40_studies.study_statu code/meaning of: S: R success; 
-  when the ZIP extrsct file has been created
+  when the ZIP extrsct file has been created;
 
-* STUDY_NOT_FOUND: returned where the studyID was not found in rif40_studies
+* STUDY_NOT_FOUND: returned where the studyID was not found in rif40_studies.
 	
 ## 1.2 GetExtractStatus Parameters
 
@@ -83,12 +83,12 @@ The middleware consists of ? layers:
 
 ## 2.1 Add to the PG/MSSQLRIFStudySubmissionWebServiceResource class
 
-The key PG/MSSQLRIFStudySubmissionWebServiceResource classes define the *ms* and *pg* family webservices.
+The key *PG/MSSQLRIFStudySubmissionWebServiceResource* classes define the *ms* and *pg* family webservices:
 
-rapidInquiryFacility\rifServices\src\main\java\rifServices\restfulWebServices\ms\MSSQLRIFStudySubmissionWebServiceResource.java
-rapidInquiryFacility\rifServices\src\main\java\rifServices\restfulWebServices\pg\PGSQLRIFStudySubmissionWebServiceResource.java
+* rapidInquiryFacility\rifServices\src\main\java\rifServices\restfulWebServices\ms\MSSQLRIFStudySubmissionWebServiceResource.java
+* rapidInquiryFacility\rifServices\src\main\java\rifServices\restfulWebServices\pg\PGSQLRIFStudySubmissionWebServiceResource.java
 
-In most cases this extends the PG/MSSQLAbstractRIFWebServiceResource class
+In most cases, as in this example, this extends the *PG/MSSQLAbstractRIFWebServiceResource* class
 
 ```
 	@GET
@@ -105,14 +105,14 @@ In most cases this extends the PG/MSSQLAbstractRIFWebServiceResource class
 			studyID);
 	}
 ```
-The function super.getExtractStatus() is analogous to PG/MSSQLAbstractRIFWebServiceResource.getExtractStatus()
+The function *super.getExtractStatus()* is analogous to *PG/MSSQLAbstractRIFWebServiceResource.getExtractStatus()*
 
 This class hierarchy probably cannot be de-duplicated, but it does allow webservics to be disabled for one of the database ports.
 
 ## 2.2 Add to the PG/MSSQLAbstractRIFWebServiceResource class
 
-rapidInquiryFacility\rifServices\src\main\java\rifServices\restfulWebServices\ms\MSSQLAbstractRIFWebServiceResource.java
-rapidInquiryFacility\rifServices\src\main\java\rifServices\restfulWebServices\pg\PGSQLAbstractRIFWebServiceResource.java
+* rapidInquiryFacility\rifServices\src\main\java\rifServices\restfulWebServices\ms\MSSQLAbstractRIFWebServiceResource.java
+* rapidInquiryFacility\rifServices\src\main\java\rifServices\restfulWebServices\pg\PGSQLAbstractRIFWebServiceResource.java
 
 ```
 	protected Response getExtractStatus(
@@ -148,7 +148,10 @@ rapidInquiryFacility\rifServices\src\main\java\rifServices\restfulWebServices\pg
 	}
 ```
 
-## Add to RIFStudySubmissionAPI
+**In virtually all cases the code is identical.**. A new class *AbstractRIFWebServiceResource* should be extended by the
+*PG/MSSQLAbstractRIFWebServiceResource* class.
+
+## 2.3 Add to the common Business Concept Layer RIFStudySubmissionAPI class
 
 rapidInquiryFacility\rifServices\src\main\java\rifServices\businessConceptLayer\RIFStudySubmissionAPI.java
 
