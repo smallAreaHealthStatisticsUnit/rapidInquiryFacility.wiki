@@ -39,7 +39,7 @@ The web services are thus the key interface in the software, and this document d
 principally focused on the Middleware, with the interfacing with the front end and the database detailed.
 
 It should be noted that come in Microsoft SQL Server and Postgres variants. The code in the data storage layer is separated 
-into separate *ms* and *pg* path components with no common code. This causes substantial code duplication abd will be rectified by 
+into separate *ms* and *pg* path components with no common code. This causes substantial code duplication and will be rectified by 
 the new Java Developer currently being hired (October 2017).
 
 * http://localhost:8080/rifServices/studySubmission/pg/getExtractStatus=dwmorley&studyID=46
@@ -54,10 +54,132 @@ This function determines whether a study can be extracted from the database and 
 It is intended that during 2018 this function be enhanced to support the information governance requirements that should an organisation wish, the 
 (to be created) Informartion Governance tool will control none, one or both of:
 
-* Data extraction fro mthe database to perform the study;
+* Data extraction from the database to perform the study;
 * Data delivery to the user (in the form of a ZIP file);
 
-Returns the following textual strings:
+The *GetExtractStatus* web service is used by the export dashboard in the front end and on is one of three export related middleware calls:
+ 
+* *createStudyExtract*: This creates the ZIP file if the study completed without error;
+* *getStudyExtract*: This fetches the ZIP file for the user (i.e. is a download link).
+
+The purpose of the *GetExtractStatus* web service is to manage what the download button does. The *export" button can:
+
+* Do nothing: the download button is disabled; either the study has not yet compoleted, did not complete correctly or in future is not yet permitted by 
+  Information Governance. Currently studies where the study has not yet compoleted or did not complete correctly are not displayed on the export 
+  dashboard;
+* Export a study: This gets the muddleware to create the zipfile;
+* Download a study: This permits the user the download the newly created zip file. 
+
+Currently the user has to push the export button at least twice; 
+firstly to create the extract and then again one or more time every time the extract is downloaded. I.e. the study export omnly needs to be created
+once! As exporting a large study may take some minutes it was decided not the "click" the completed download link for the user as the user may have 
+moved onto other tasks.
+
+A screenshot of the process is shown below:
+
+![RIF Export](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/RIF_export.png)
+
+If the export is then saved to disk and unzipped, the R phase of the study can be re-run. This proves the validity of the extract and 
+gives the investigator the basis of future analysis. The export will be enhanced to add maps over the winter of 2017:
+
+```
+C:\Users\Peter\Downloads\peter_s53a\data>rif40_run_R.bat
+##########################################################################################
+#
+# Run R script on a study extract.
+#
+# USERID=peter
+# DBNAME=sahsuland
+# DBHOST=localhost\SQLEXPRESS
+# DBPORT=1433
+# DB_DRIVER_PREFIX=jdbc:sqlserver
+# DB_DRIVER_CLASS_NAME=com.microsoft.sqlserver.jdbc.SQLServerDriver
+# STUDYID=53
+# INVESTIGATIONNAME=TEST_1002
+# INVESTIGATIONID=53
+# ODBCDATASOURCE=SQLServer11
+# MODEL=HET
+# COVARIATENAME=none
+#
+##########################################################################################
+"C:\Program Files\R\R-3.4.0\bin\x64\RScript" Adj_Cov_Smooth_csv.R ^
+--db_driver_prefix=jdbc:sqlserver --db_driver_class_name=com.microsoft.sqlserver.jdbc.SQLServerDriver --odbcDataSource=SQLServer11 ^
+
+--dbHost=localhost\SQLEXPRESS --dbPort=1433 --dbName=sahsuland ^
+--studyID=53 --investigationName=TEST_1002 --investigationId=53 ^
+--model=HET --covariateName=none ^
+--userID=peter --password=XXXXXXXXXXXXXXXXXXXXXX ^
+--scratchspace=c:\rifDemo\scratchSpace\ --dumpframestocsv=FALSE
+Warning message:
+package 'pryr' was built under R version 3.4.2
+Loading required package: sp
+Loading required package: methods
+Loading required package: Matrix
+This is INLA 0.0-1485844051, dated 2017-01-31 (09:14:12+0300).
+See www.r-inla.org/contact-us for how to get help.
+
+Attaching package: 'INLA'
+
+The following object is masked from 'package:pryr':
+
+    f
+
+Checking rgeos availability: FALSE
+        Note: when rgeos is not available, polygon geometry     computations in maptools depend on gpclib,
+        which has a restricted licence. It is disabled by default;
+        to enable gpclib, type gpclibPermit()
+CATALINA_HOME=C:\Program Files\Apache Software Foundation\Tomcat 8.5
+Source: C:\Program Files\Apache Software Foundation\Tomcat 8.5\webapps\rifServices\WEB-INF\classes\performSmoothingActivity.R
+13  arguments were supplied
+Parsing parameters
+                   name                                        value
+1      db_driver_prefix                               jdbc:sqlserver
+2  db_driver_class_name com.microsoft.sqlserver.jdbc.SQLServerDriver
+3        odbcDataSource                                  SQLServer11
+4                dbHost                        localhost\\SQLEXPRESS
+5                dbPort                                         1433
+6                dbName                                    sahsuland
+7               studyID                                           53
+8     investigationName                                    TEST_1002
+9       investigationId                                           53
+10                model                                          HET
+11        covariateName                                         none
+12         scratchspace                  c:\\rifDemo\\scratchSpace\\
+13      dumpframestocsv                                        FALSE
+Performing basic stats and smoothing
+Covariates: NONE
+Bayes smoothing with HET model type no adjustment
+Posterior probability calculated
+callPerformSmoothingActivity exitValue: 0
+performSmoothingActivity() OK:  0
+check.integer: 01.001.000100.1; as.numeric(str): 1; isNumeric: TRUE; isInteger: TRUE; isNotRounded: TRUE; isIntRegexp: FALSE; check.
+integer.Result: FALSE
+typeof(result$area_id[1]) ---->  integer ; check.integer(result$area_id[1]):  FALSE ; result$area_id[1]:  01.001.000100.1
+check.integer: 01.001.000100.1; as.numeric(str): 1; isNumeric: TRUE; isInteger: TRUE; isNotRounded: TRUE; isIntRegexp: FALSE; check.
+integer.Result: FALSE
+.Primitive("return")
+Total memory is use: 145322216
+Memory by object:
+AdjRowset: 309240
+area_id_is_integer: 48
+data: 4414272
+errorTrace: 1048
+ototal: 48
+result: 746696
+Garbage collection 169 = 133+15+21 (level 2) ...
+103.1 Mbytes of cons cells used (34%)
+30.6 Mbytes of vectors used (32%)
+Free 5471352 memory; total memory is use: 140009424
+Memory by object:
+errorTrace: 1048
+R script ran OK
+Adj_Cov_Smooth_csv.R procedure OK for study: 53; investigation: 53
+```
+
+The middleware export functionality will shortly be modified to use numbered directories (1-100 etc) to reduce the number of files/directories per 
+directory to 100. This is to improve filesystem performance on Windows Tomcat servers.
+
+The *GetExtractStatus* web service returns the following textual strings:
 
 * STUDY_INCOMPLETE_NOT_ZIPPABLE: returned for the following rif40_studies.study_state codes/meanings:
   * C: created, not verified;
