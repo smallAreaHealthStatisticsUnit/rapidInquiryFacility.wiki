@@ -75,9 +75,10 @@ firstly to create the extract and then again one or more time every time the ext
 once! As exporting a large study may take some minutes it was decided not the "click" the completed download link for the user as the user may have 
 moved onto other tasks.
 
-A screenshot of the process is shown below:
+Two screenshots of the process are shown below:
 
 ![RIF Export](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/RIF_export.png)
+![RIF Export](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/RIF_export2.png)
 
 If the export is then saved to disk and unzipped, the R phase of the study can be re-run. This proves the validity of the extract and 
 gives the investigator the basis of future analysis. The export will be enhanced to add maps over the winter of 2017:
