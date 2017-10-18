@@ -6,8 +6,9 @@ Creating a new restful web service
 
 - [1. Define the web service](#1-define-the-web-service)
   - [1.1 GetExtractStatus Definition](#11-getextractstatus-definition)
-  - [1.2 GetExtractStatus Parameters](#12-getextractstatus-parameters)
-  - [1.3 GetExtractStatus Return Data](#13-getextractstatus-return-data)
+  - [1.2 GetExtractStatus Usage](#12-getextractstatus-usage)
+  - [1.3 GetExtractStatus Parameters](#12-getextractstatus-parameters)
+  - [1.4 GetExtractStatus Return Data](#13-getextractstatus-return-data)
 - [2. Middleware Steps](#2-middleware-steps)
   - [2.1 Add to the PG/MSSQLRIFStudySubmissionWebServiceResource class](#21-add-to-the-pgmssqlrifstudysubmissionwebserviceresource-class)
   - [2.2 Add to the PG/MSSQLAbstractRIFWebServiceResource class](#22-add-to-the-pgmssqlabstractrifwebserviceresource-class)
@@ -56,6 +57,32 @@ It is intended that during 2018 this function be enhanced to support the informa
 
 * Data extraction from the database to perform the study;
 * Data delivery to the user (in the form of a ZIP file);
+
+The middleware export functionality will shortly be modified to use numbered directories (1-100 etc) to reduce the number of files/directories per 
+directory to 100. This is to improve filesystem performance on Windows Tomcat servers.
+
+The *GetExtractStatus* web service returns the following textual strings:
+
+* STUDY_INCOMPLETE_NOT_ZIPPABLE: returned for the following rif40_studies.study_state codes/meanings:
+  * C: created, not verified;
+  * V: verified, but no other work done; [NOT USED BY MIDDLEWARE]
+  * E: extracted imported or created, but no results or maps created;
+  * R: initial results population, create map table; [NOT USED BY MIDDLEWARE] design]
+  * W: R warning. [NOT USED BY MIDDLEWARE];
+
+* STUDY_FAILED_NOT_ZIPPABLE: returned for the following rif40_studies.study_state codes/meanings:
+  * G: Extract failure, extract, results or maps not created;
+  * F: R failure, R has caught one or more exceptions [depends on the exception handler];
+
+* STUDY_EXTRACTABLE_NEEDS_ZIPPING: returned for the following rif40_studies.study_state code/meaning of: S: R success; 
+  when the ZIP extrsct file has not yet been created;
+
+* STUDY_EXTRABLE_ZIPPID: returned for the following rif40_studies.study_statu code/meaning of: S: R success; 
+  when the ZIP extrsct file has been created;
+
+* STUDY_NOT_FOUND: returned where the studyID was not found in rif40_studies.
+	
+## 1.2 GetExtractStatus Usage
 
 The *GetExtractStatus* web service is used by the export dashboard in the front end and on is one of three export related middleware calls:
  
@@ -180,39 +207,15 @@ errorTrace: 1048
 R script ran OK
 Adj_Cov_Smooth_csv.R procedure OK for study: 53; investigation: 53
 ```
-
-The middleware export functionality will shortly be modified to use numbered directories (1-100 etc) to reduce the number of files/directories per 
-directory to 100. This is to improve filesystem performance on Windows Tomcat servers.
-
-The *GetExtractStatus* web service returns the following textual strings:
-
-* STUDY_INCOMPLETE_NOT_ZIPPABLE: returned for the following rif40_studies.study_state codes/meanings:
-  * C: created, not verified;
-  * V: verified, but no other work done; [NOT USED BY MIDDLEWARE]
-  * E: extracted imported or created, but no results or maps created;
-  * R: initial results population, create map table; [NOT USED BY MIDDLEWARE] design]
-  * W: R warning. [NOT USED BY MIDDLEWARE];
-
-* STUDY_FAILED_NOT_ZIPPABLE: returned for the following rif40_studies.study_state codes/meanings:
-  * G: Extract failure, extract, results or maps not created;
-  * F: R failure, R has caught one or more exceptions [depends on the exception handler];
-
-* STUDY_EXTRACTABLE_NEEDS_ZIPPING: returned for the following rif40_studies.study_state code/meaning of: S: R success; 
-  when the ZIP extrsct file has not yet been created;
-
-* STUDY_EXTRABLE_ZIPPID: returned for the following rif40_studies.study_statu code/meaning of: S: R success; 
-  when the ZIP extrsct file has been created;
-
-* STUDY_NOT_FOUND: returned where the studyID was not found in rif40_studies.
 	
-## 1.2 GetExtractStatus Parameters
+## 1.3 GetExtractStatus Parameters
 
 Tne web service has the following parameters:
 
 * userID: Database username of logged on user.
 * studyID: Integer study identifier (database study_id field).
 	
-## 1.3 GetExtractStatus Return Data
+## 1.4 GetExtractStatus Return Data
 
 The GetExtractStatus web service returns the textual extract status, e.g. ```STUDY_EXTRABLE_ZIPPID``` or a JSON error:
 ```
