@@ -8,10 +8,28 @@ Creating a new restful web service
   - [1.1 GetExtractStatus Definition](#11-getextractstatus-definition)
   - [1.2 GetExtractStatus Parameters](#12-getextractstatus-parameters)
   - [1.3 GetExtractStatus Return Data](#13-getextractstatus-return-data)
+- [2. Middleware Steps](#2-middleware-steps)
+  - [2.1 Add to the PG/MSSQLRIFStudySubmissionWebServiceResource class](#21-add-to-the-pgmssqlrifstudysubmissionwebserviceresource-class)
+  - [2.2 Add to the PG/MSSQLAbstractRIFWebServiceResource class](#22-add-to-the-pg-mssqlabstractrifwebserviceresource-class)
   
 # 1. Define the web service
 
-The object of this document is to detail how to add a restful web service to the RIF.
+The object of this document is to detail how to add a restful web service to the RIF. The RIF is structured with an HTML5/Javascript 
+front end, using [Angular.js](https://angularjs.org/) and [Leaflet](http://leafletjs.com/). Middleware is implemented using 
+Restfull web services written in [Java](https://www.java.com/en/) and running in [Apache Tomcat](http://tomcat.apache.org/). All data is stored in a 
+GeoSptial database, with a choice of [MicroSoft SQL Server](https://www.microsoft.com/en-us/sql-server/default.aspx) or [Postgres](https://www.postgresql.org/).
+
+![RIF Architecture](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/RIF_architecture.png)
+
+The web services are thus the key interface in the software, and this document details who to create one. The example code is 
+principally focused on the Middleware, with the interfacing with the front end and the database detailed.
+
+It should be noted that come in Microsoft SQL Server and Postgres variants. The code in the data storage layer is separated 
+into separate ms and pg directories with no common code. This causes substantial code duplication abd will be rectified by 
+the new Java Developer currently being hired (October 2017)
+
+* (http://localhost:8080/rifServices/studySubmission/pg/getExtractStatus=dwmorley&studyID=46)
+* (http://localhost:8080/rifServices/studySubmission/ms/getExtractStatus=dwmorley&studyID=46)
 
 This is work in progress and is not complete.
 
@@ -19,7 +37,7 @@ This is work in progress and is not complete.
 
 Get textual extract status of a study.                          
   
-This fucntion determines whether a study can be extracted from the database and the results returned to the user in a ZIP file 
+This function determines whether a study can be extracted from the database and the results returned to the user in a ZIP file. 
 
 Returns the following textual strings:
 
@@ -42,24 +60,35 @@ Returns the following textual strings:
 
 * STUDY_NOT_FOUND: returned where the studyID was not found in rif40_studies
 	
-## 1.1 GetExtractStatus Parameters
+## 1.2 GetExtractStatus Parameters
+
+Tne web service has the following parameters:
 
 * userID: Database username of logged on user.
 * studyID: Integer study identifier (database study_id field).
 	
 ## 1.3 GetExtractStatus Return Data
 
-GetExtractStatus returns textual extract status, e.g. ```STUDY_EXTRABLE_ZIPPID``` or a JSON error:
+The GetExtractStatus web service returns the textual extract status, e.g. ```STUDY_EXTRABLE_ZIPPID``` or a JSON error:
 ```
 [{"errorMessages":["Record \"Study\" with value \"535\" not found in the database."]}]
 ```
 	 
-## Add to PG/MSSQLRIFStudySubmissionWebServiceResource class:
+# 2. Middleware Steps
+	 
+The middleware consists of ? layers:
+
+* PG/MSSQLRIFStudySubmissionWebServiceResource class
+* PG/MSSQLAbstractRIFWebServiceResource class
+
+## 2.1 Add to the PG/MSSQLRIFStudySubmissionWebServiceResource class
+
+The key PG/MSSQLRIFStudySubmissionWebServiceResource classes define the *ms* and *pg* family webservices.
 
 rapidInquiryFacility\rifServices\src\main\java\rifServices\restfulWebServices\ms\MSSQLRIFStudySubmissionWebServiceResource.java
 rapidInquiryFacility\rifServices\src\main\java\rifServices\restfulWebServices\pg\PGSQLRIFStudySubmissionWebServiceResource.java
 
-This extends the PG/MSSQLAbstractRIFWebServiceResource class
+In most cases this extends the PG/MSSQLAbstractRIFWebServiceResource class
 
 ```
 	@GET
@@ -76,9 +105,11 @@ This extends the PG/MSSQLAbstractRIFWebServiceResource class
 			studyID);
 	}
 ```
-The function super.getExtractStatus() is PG/MSSQLAbstractRIFWebServiceResource.getExtractStatus()
+The function super.getExtractStatus() is analogous to PG/MSSQLAbstractRIFWebServiceResource.getExtractStatus()
 
-## Add to PG/MSSQLAbstractRIFWebServiceResource.
+This class hierarchy probably cannot be de-duplicated, but it does allow webservics to be disabled for one of the database ports.
+
+## 2.2 Add to the PG/MSSQLAbstractRIFWebServiceResource class
 
 rapidInquiryFacility\rifServices\src\main\java\rifServices\restfulWebServices\ms\MSSQLAbstractRIFWebServiceResource.java
 rapidInquiryFacility\rifServices\src\main\java\rifServices\restfulWebServices\pg\PGSQLAbstractRIFWebServiceResource.java
@@ -293,7 +324,7 @@ rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\M
 	 *   <li>STUDY_EXTRACTABLE_NEEDS_ZIPPING: returned for the following rif40_studies.study_state code/meaning of: S: R success; 
 	 *       when the ZIP extrsct file has not yet been created
 	 *   </il>
-	 *   <li>STUDY_EXTRABLE_ZIPPID: returned for the following rif40_studies.study_statu  code/meaning of: S: R success; 
+	 *   <li>STUDY_EXTRABLE_ZIPPID: returned for the following rif40_studies.study_status code/meaning of: S: R success; 
 	 *       when the ZIP extrsct file has been created
 	 *   </il>
 	 * </il>
@@ -441,6 +472,55 @@ To: rapidInquiryFacility\rifServices\src\main\resources\AbstractSQLManager.prope
 
 ```
 getRif40StudyState=true
+```
+
+## Add web service for all requests to the middleware
+
+### Add to backup requests
+
+* rapidInquiryFacility\rifWebApplication\src\main\webapp\WEB-INF\backend\services\rifs-back-requests.js
+```
+				//Get Extract Status - can Zip file be created/fetched
+               self.getExtractStatus = function (username, studyID) {
+                    //http://localhost:8080/rifServices/studySubmission/pg/getExtractStatus=dwmorley&studyID=46
+                    return studySubmissionURL + DatabaseService.getDatabase() + 'getExtractStatus?userID=' + username + '&studyID=' + studyID;
+                };
+```
+
+### Add to controller
+
+* rapidInquiryFacility\rifWebApplication\src\main\webapp\WEB-INF\dashboards\export\controllers\rifc-expt-export.js
+```
+				$scope.setupZipButton = function setupZipButton() {
+					$scope.extractStatus=user.getExtractStatus(user.currentUser, $scope.studyID["exportmap"].study_id).then(function (res) {
+						if (res.data === "STUDY_EXTRACTABLE_NEEDS_ZIPPING") {			
+							$scope.exportTAG="Export Study Tables";
+							$scope.exportURL = undefined;
+							$scope.disableMapListButton=false;
+						}
+						else if (res.data === "STUDY_EXTRABLE_ZIPPID") {
+							$scope.exportURL = user.getZipFileURL(user.currentUser, $scope.studyID["exportmap"].study_id, 
+								$scope.exportLevel); // Set mapListButtonExport URL
+							$scope.exportTAG="Download Study Export";
+							$scope.disableMapListButton=false;
+						}
+						else if (res.data === "STUDY_INCOMPLETE_NOT_ZIPPABLE") {
+							$scope.exportTAG="Study Incomplete";
+							$scope.exportURL = undefined;
+							$scope.disableMapListButton=true;
+						}
+						else if (res.data === "STUDY_FAILED_NOT_ZIPPABLE") {
+							$scope.exportTAG="Study Failed";
+							$scope.exportURL = undefined;
+							$scope.disableMapListButton=true;
+						}
+						else {		
+							$scope.exportTAG="Study NOT Exportable";
+							$scope.exportURL = undefined;
+							$scope.disableMapListButton=true;
+						}
+					});
+				}
 ```
 
 * Example log of error from restful services, including stacks
