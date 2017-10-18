@@ -41,12 +41,14 @@ principally focused on the Middleware, with the interfacing with the front end a
 
 This markdown document details the steps needed to create the latest Restful web service: *getExtractStatus*.
 
-It should be noted that come in Microsoft SQL Server and Postgres variants. The code in the data storage layer is separated 
+It should be noted that RIF web services come in Microsoft SQL Server and Postgres variants. The code in the data storage layer is separated 
 into separate *ms* and *pg* path components with no common code. This causes substantial code duplication and will be rectified by 
-the new Java Developer currently being hired (October 2017).
+the new Java Developer currently being hired (October 2017). These links will only work in a RIF browser session!
 
-* http://localhost:8080/rifServices/studySubmission/pg/getExtractStatus=dwmorley&studyID=46
-* http://localhost:8080/rifServices/studySubmission/ms/getExtractStatus=dwmorley&studyID=46
+* http://localhost:8080/rifServices/studySubmission/pg/getExtractStatus?userID=peter&studyID=51
+* http://localhost:8080/rifServices/studySubmission/ms/getExtractStatus?userID=peter&studyID=51
+
+This returns the reposnse: ```STUDY_EXTRACTABLE_NEEDS_ZIPPING```.
 
 ## 1.1 GetExtractStatus Definition
 
