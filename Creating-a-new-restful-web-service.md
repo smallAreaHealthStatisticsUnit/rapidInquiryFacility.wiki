@@ -75,9 +75,13 @@ firstly to create the extract and then again one or more time every time the ext
 once! As exporting a large study may take some minutes it was decided not the "click" the completed download link for the user as the user may have 
 moved onto other tasks.
 
-Two screenshots of the process are shown below:
+Two screenshots of the process are shown below. Firstly, after an export has been requested, including showing the effect of clicking the 
+download link:
 
 ![RIF Export](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/RIF_export.png)
+
+And secondly, after the download the file is available for fresh download:
+
 ![RIF Export](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/RIF_export2.png)
 
 If the export is then saved to disk and unzipped, the R phase of the study can be re-run. This proves the validity of the extract and 
