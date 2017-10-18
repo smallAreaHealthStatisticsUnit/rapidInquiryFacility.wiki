@@ -23,6 +23,9 @@ Creating a new restful web service
   - [3.2 Add to controller](#32-add-to-controller)
 - [4. Example log of error from restful services, including stacks](#4-example-log-of-error-from-restful-services-including-stacks)  
 
+Peter Hambly
+16th October 2017
+
 # 1. Define the web service
 
 The object of this document is to detail how to add a restful web service to the RIF. The RIF is structured with an HTML5/Javascript 
@@ -42,13 +45,17 @@ the new Java Developer currently being hired (October 2017).
 * http://localhost:8080/rifServices/studySubmission/pg/getExtractStatus=dwmorley&studyID=46
 * http://localhost:8080/rifServices/studySubmission/ms/getExtractStatus=dwmorley&studyID=46
 
-This is work in progress and is not complete.
-
 ## 1.1 GetExtractStatus Definition
 
 Get textual extract status of a study.                          
   
 This function determines whether a study can be extracted from the database and the results returned to the user in a ZIP file. 
+
+It is intended that during 2018 this function be enhanced to support the information governance requirements that should an organisation wish, the 
+(to be created) Informartion Governance tool will control none, one or both of:
+
+* Data extraction fro mthe database to perform the study;
+* Data delivery to the user (in the form of a ZIP file);
 
 Returns the following textual strings:
 
@@ -490,7 +497,7 @@ This function does the principal work associated with the web service specificat
 	}		
 ```
 
-**In some cases the code is identical.**. Principally Microsoft SQL Server has no concept on an object search path or SYNONYMS so requires 
+**In some cases the code is identical**. Principally Microsoft SQL Server has no concept on an object search path or **SYNONYM**s so requires 
 the the table name to be prefixed with the schema name. The same code would work on Postgres, but this reduces deployment functionality. 
 
 ## 2.6 Addtional files needing editing
@@ -507,7 +514,7 @@ logging.getExtractStatus=User:\"{0}\" IP:\"{1}\" Cheking status of extract for s
 sqlStudyStateManager.error.unableToGetExtractStatus=Unable to get extract zipfile status for user \"{0}\", study \"{1}\", zipfile \"{2}\".
 ```
 
-### 2.6.2 Add error code to RIFServiceError enum
+### 2.6.2 Add the new error code to RIFServiceError enum
 
 Add error code to RIFServiceError enum to: 
 
