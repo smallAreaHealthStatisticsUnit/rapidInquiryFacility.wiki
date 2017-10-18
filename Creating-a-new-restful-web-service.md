@@ -39,6 +39,8 @@ GeoSptial database, with a choice of [MicroSoft SQL Server](https://www.microsof
 The web services are thus the key interface in the software, and this document details who to create one. The example code is 
 principally focused on the Middleware, with the interfacing with the front end and the database detailed.
 
+This markdown document details the steps needed to create the latest Restful web service: *getExtractStatus*.
+
 It should be noted that come in Microsoft SQL Server and Postgres variants. The code in the data storage layer is separated 
 into separate *ms* and *pg* path components with no common code. This causes substantial code duplication and will be rectified by 
 the new Java Developer currently being hired (October 2017).
