@@ -7,8 +7,8 @@ Creating a new restful web service
 - [1. Define the web service](#1-define-the-web-service)
   - [1.1 GetExtractStatus Definition](#11-getextractstatus-definition)
   - [1.2 GetExtractStatus Usage](#12-getextractstatus-usage)
-  - [1.3 GetExtractStatus Parameters](#12-getextractstatus-parameters)
-  - [1.4 GetExtractStatus Return Data](#13-getextractstatus-return-data)
+  - [1.3 GetExtractStatus Parameters](#13-getextractstatus-parameters)
+  - [1.4 GetExtractStatus Return Data](#14-getextractstatus-return-data)
 - [2. Middleware Steps](#2-middleware-steps)
   - [2.1 Add to the PG/MSSQLRIFStudySubmissionWebServiceResource class](#21-add-to-the-pgmssqlrifstudysubmissionwebserviceresource-class)
   - [2.2 Add to the PG/MSSQLAbstractRIFWebServiceResource class](#22-add-to-the-pgmssqlabstractrifwebserviceresource-class)
@@ -59,7 +59,7 @@ It is intended that during 2018 this function be enhanced to support the informa
 * Data delivery to the user (in the form of a ZIP file);
 
 The middleware export functionality will shortly be modified to use numbered directories (1-100 etc) to reduce the number of files/directories per 
-directory to 100. This is to improve filesystem performance on Windows Tomcat servers.
+directory to 100. This is to improve filesystem performance on Windows Tomcat servers. This will result in the code changing from this example.
 
 The *GetExtractStatus* web service returns the following textual strings:
 
