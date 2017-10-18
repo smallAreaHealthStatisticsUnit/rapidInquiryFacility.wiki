@@ -11,6 +11,9 @@ Creating a new restful web service
 - [2. Middleware Steps](#2-middleware-steps)
   - [2.1 Add to the PG/MSSQLRIFStudySubmissionWebServiceResource class](#21-add-to-the-pgmssqlrifstudysubmissionwebserviceresource-class)
   - [2.2 Add to the PG/MSSQLAbstractRIFWebServiceResource class](#22-add-to-the-pgmssqlabstractrifwebserviceresource-class)
+  - [2.3 Add to the Common Business Concept Layer RIFStudySubmissionAPI class](#23-add-to-the-common-business-concept-layer-rifstudysubmissionapi-class)
+  - [2.4 Add to PG/MSSQLAbstractRIFStudySubmissionService class](#24-add-to-pgmssqlabstractrifstudysubmissionservice-class)
+  - [2.5 Add to the PG/MSSQLStudyExtractManager class](#25-add-to-the-pgmssqlstudyextractmanager-class)
   
 # 1. Define the web service
 
@@ -76,10 +79,16 @@ The GetExtractStatus web service returns the textual extract status, e.g. ```STU
 	 
 # 2. Middleware Steps
 	 
-The middleware consists of ? layers:
+The middleware consists of five class in three distinct layers:
 
-* PG/MSSQLRIFStudySubmissionWebServiceResource class
-* PG/MSSQLAbstractRIFWebServiceResource class
+* Restful Web Services: 
+  * PG/MSSQLRIFStudySubmissionWebServiceResource class
+  * PG/MSSQLAbstractRIFWebServiceResource class
+* Common Business Concept Layer:
+  * RIFStudySubmissionAPI class
+* Data storage layer:
+  * PG/MSSQLAbstractRIFStudySubmissionService class
+  * PG/MSSQLStudyExtractManager class
 
 ## 2.1 Add to the PG/MSSQLRIFStudySubmissionWebServiceResource class
 
@@ -149,11 +158,11 @@ This class hierarchy probably cannot be de-duplicated, but it does allow webserv
 ```
 
 **In virtually all cases the code is identical.**. A new class *AbstractRIFWebServiceResource* should be extended by the
-*PG/MSSQLAbstractRIFWebServiceResource* class.
+*PG/MSSQLAbstractRIFWebServiceResource* class [PH suggestion - I may be wrong as I am not a Java programmer].
 
-## 2.3 Add to the common Business Concept Layer RIFStudySubmissionAPI class
+## 2.3 Add to the Common Business Concept Layer RIFStudySubmissionAPI class
 
-rapidInquiryFacility\rifServices\src\main\java\rifServices\businessConceptLayer\RIFStudySubmissionAPI.java
+* rapidInquiryFacility\rifServices\src\main\java\rifServices\businessConceptLayer\RIFStudySubmissionAPI.java
 
 ```
 	public String getExtractStatus(
@@ -162,10 +171,10 @@ rapidInquiryFacility\rifServices\src\main\java\rifServices\businessConceptLayer\
 		throws RIFServiceException;
 ```
 
-## Add to PG/MSSQLAbstractRIFStudySubmissionService
+## 2.4 Add to PG/MSSQLAbstractRIFStudySubmissionService class
 
-rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\PGSQLAbstractRIFStudySubmissionService.java
-rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\MSSQLAbstractRIFStudySubmissionService.java
+* rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\PGSQLAbstractRIFStudySubmissionService.java
+* rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\MSSQLAbstractRIFStudySubmissionService.java
 
 ```
 	/**
@@ -297,7 +306,9 @@ rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\M
 	}	
 ```
 
-## Add to PG/MSSQLStudyExtractManager
+**In virtually all cases the code is identical.**. 
+
+## 2.5 Add to the PG/MSSQLStudyExtractManager class
 
 * rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\ms\MSSQLStudyExtractManager.java
 * rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\PGSQLStudyExtractManager.java
@@ -450,6 +461,9 @@ rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\M
 		return studyStatus;
 	}		
 ```
+
+**In some cases the code is identical.**. Principally Microsoft SQL Server has no concept on an object search path or SYNONYMS so requires 
+the the table name to be prefixed with the schema name. The same code would work on Postgres, but this reduces deployment functionality. 
 
 ## Add audit trail message
 
