@@ -19,7 +19,10 @@ Creating a new restful web service
     - [2.6.2 Add error code to RIFServiceError enum](#262-add-error-code-to-rifserviceerror-enum)
     - [2.6.3 To add SQL statement debug to AbstractSQLManager properties file](#263-to-add-sql-statement-debug-to-abstractsqlmanager-properties-file)
 - [3. Front End Steps](#3-front-end-steps)
-  
+  - [3.1 Add to backend requests](#31-add-to-backend-requests)
+  - [3.2 Add to controller](#32-add-to-controller)
+- [4. Example log of error from restful services, including stacks](#4-example-log-of-error-from-restful-services-including-stacks)  
+
 # 1. Define the web service
 
 The object of this document is to detail how to add a restful web service to the RIF. The RIF is structured with an HTML5/Javascript 
@@ -183,7 +186,7 @@ This defines PG/MSSQLAbstractRIFStudySubmissionService.getExtractStatus() in the
 * rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\PGSQLAbstractRIFStudySubmissionService.java
 * rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\MSSQLAbstractRIFStudySubmissionService.java
 
-This function:
+This function is principally to set up the web service and the call the worker function in the Extract Manager:
 
 * Gets a database connection from the pool;
 * Checks the user is not blocked (DDoS) protection;
@@ -330,9 +333,9 @@ This function:
 * rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\ms\MSSQLStudyExtractManager.java
 * rapidInquiryFacility\rifServices\src\main\java\rifServices\dataStorageLayer\pg\PGSQLStudyExtractManager.java
 
-This function:
+This function does the principal work associated with the web service specification:
 
-* Get the study state from the database using getRif40StudyState();
+* Gets the study state from the database using getRif40StudyState();
 * Sets STUDY_INCOMPLETE_NOT_ZIPPABLE or STUDY_FAILED_NOT_ZIPPABLE as the return value
   or if the state is **S** sets STUDY_EXTRACTABLE_NEEDS_ZIPPING/STUDY_EXTRABLE_ZIPPID as the return value depending
   on whether the ZIP file needs creating or not;
@@ -526,9 +529,7 @@ getRif40StudyState=true
 
 # 3. Front End Steps
 
-## Add web service for all requests to the middleware
-
-### Add to backup requests
+## 3.1 Add to backend requests
 
 * rapidInquiryFacility\rifWebApplication\src\main\webapp\WEB-INF\backend\services\rifs-back-requests.js
 ```
@@ -539,7 +540,7 @@ getRif40StudyState=true
                 };
 ```
 
-### Add to controller
+## 3.2 Add to controller
 
 * rapidInquiryFacility\rifWebApplication\src\main\webapp\WEB-INF\dashboards\export\controllers\rifc-expt-export.js
 ```
@@ -575,7 +576,14 @@ getRif40StudyState=true
 				}
 ```
 
-* Example log of error from restful services, including stacks
+The function ```$scope.setupZipButton();``` is then called at appropriate points in the controller so the export tag (button title), export 
+download URL and button disable/enable state is set appropriately. See github change: 
+https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/commit/606fb25e5dd0745f8c26bdf91d27716e44cf11d0
+
+# 4. Example log of error from restful services, including stacks
+
+In this case the study state column was deliberately missspelt to generate an error! (*study_statey* instead of *study_state*):
+
 ```
 User:"peter" IP:"0:0:0:0:0:0:0:1" Cheking status of extract for study 53.
 15:49:04.857 [http-nio-8080-exec-7] WARN  rifGenericLibrary.util.RIFLogger : [rifServices.dataStorageLayer.ms.MSSQLStudyExtractManager]:
