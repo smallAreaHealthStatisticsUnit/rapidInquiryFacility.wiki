@@ -179,12 +179,14 @@ This is focussed on getting the RIF ready for testing by SAHSU and the CDC.
 
 TileMaker is currently working with some minor faults but needs to:
 
-1. Run the generated scripts. This requires the ability to logon and PSQL copy needs to be replaced to SQL COPY from STDIN/to STDOUT with STDIN/STOUT
-   file handlers in Node.js.
-2. Support very large shapefiles (e.g. COA2011)
-3. Needs a manual!
-4. GUI's needs to be merged and brought up to same standard as the rest of the RIF. The TileViewer screen is in better shape 
-   than the TileMaker screen. Probably the best solution is to use Angular.
-5. Support for database logons.
-6. Needs to calculate geographic centroids using the database.
+1. Support for geogrpahic centroids];
+2. Run the generated scripts. This requires the ability to logon and PSQL copy needs to be replaced to SQL COPY from STDIN/to STDOUT with STDIN/STOUT
+   file handlers in Node.js;
+3. UTF8/16 support (e.g. Slättåkra-Kvibille should not be mangled as at present);
+4. Support very large shapefiles (e.g. COA2011);
+5. Needs a manual!
+6. GUI's needs to be merged and brought up to same standard as the rest of the RIF. The TileViewer screen is in better shape
+   than the TileMaker screen. Probably the best solution is to use Angular;
+7. Support for database logons;
+8. Needs to calculate geographic centroids using the database.
 
