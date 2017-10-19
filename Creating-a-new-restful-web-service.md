@@ -249,19 +249,19 @@ The key *PG/MSSQLRIFStudySubmissionWebServiceResource* classes define the *ms* a
 In most cases, as in this example, this extends the *PG/MSSQLAbstractRIFWebServiceResource* class
 
 ```
-	@GET
-	@Produces({"application/json"})	
-	@Path("/getExtractStatus")
-	public Response getExtractStatus(
-		@Context HttpServletRequest servletRequest,
-		@QueryParam("userID") String userID,
-		@QueryParam("studyID") String studyID) {
-	
-		return super.getExtractStatus(
-			servletRequest, 
-			userID, 
-			studyID);
-	}
+@GET
+@Produces({"application/json"})	
+@Path("/getExtractStatus")
+public Response getExtractStatus(
+	@Context HttpServletRequest servletRequest,
+	@QueryParam("userID") String userID,
+	@QueryParam("studyID") String studyID) {
+
+	return super.getExtractStatus(
+		servletRequest, 
+		userID, 
+		studyID);
+}
 ```
 The function *super.getExtractStatus()* is analogous to *PG/MSSQLAbstractRIFWebServiceResource.getExtractStatus()*
 
@@ -273,37 +273,37 @@ This class hierarchy probably cannot be de-duplicated, but it does allow webserv
 * rapidInquiryFacility\rifServices\src\main\java\rifServices\restfulWebServices\pg\PGSQLAbstractRIFWebServiceResource.java
 
 ```
-	protected Response getExtractStatus(
-			final HttpServletRequest servletRequest,
-			final String userID,
-			final String studyID) { 
+protected Response getExtractStatus(
+		final HttpServletRequest servletRequest,
+		final String userID,
+		final String studyID) { 
+	
 		
-			
-		String result = null;
+	String result = null;
 
-		try {
-			User user = createUser(servletRequest, userID);
+	try {
+		User user = createUser(servletRequest, userID);
 
-			RIFStudySubmissionAPI studySubmissionService
-			= getRIFStudySubmissionService();
+		RIFStudySubmissionAPI studySubmissionService
+		= getRIFStudySubmissionService();
 
-			result=studySubmissionService.getExtractStatus(
-					user, 
-					studyID);
-		}
-		catch(RIFServiceException rifServiceException) {
-			rifLogger.error(this.getClass(), 
-				"MSSQLAbstractRIFWebServiceResource.getExtractStatus error", rifServiceException);
-			result 
-			= serialiseException(
-					servletRequest,
-					rifServiceException);			
-		}
-
-		return webServiceResponseGenerator.generateWebServiceResponse(
-				servletRequest,
-				result);		
+		result=studySubmissionService.getExtractStatus(
+				user, 
+				studyID);
 	}
+	catch(RIFServiceException rifServiceException) {
+		rifLogger.error(this.getClass(), 
+			"MSSQLAbstractRIFWebServiceResource.getExtractStatus error", rifServiceException);
+		result 
+		= serialiseException(
+				servletRequest,
+				rifServiceException);			
+	}
+
+	return webServiceResponseGenerator.generateWebServiceResponse(
+			servletRequest,
+			result);		
+}
 ```
 
 **In virtually all cases the code is identical.**. A new class *AbstractRIFWebServiceResource* should be extended by the
@@ -316,10 +316,10 @@ This class hierarchy probably cannot be de-duplicated, but it does allow webserv
 This defines PG/MSSQLAbstractRIFStudySubmissionService.getExtractStatus() in the data storage layer
 
 ```
-	public String getExtractStatus(
-		final User user,
-		final String studyID)
-		throws RIFServiceException;
+public String getExtractStatus(
+	final User user,
+	final String studyID)
+	throws RIFServiceException;
 ```
 
 ## 2.4 Add to PG/MSSQLAbstractRIFStudySubmissionService class
@@ -338,133 +338,133 @@ This function is principally to set up the web service and the call the worker f
 * All exceptions are merely logged (i.e. null is returned instead of the expected string)
 
 ```
-	/**
-	 * Get textual extract status of a study.                          
-	 * <p>   
-	 * This fucntion determines whether a study can be extracted from the database and the results returned to the user in a ZIP file 
-	 * </p>
-	 * <p>
-	 * Returns the following textual strings:
-	 * <il>
-	 *   <li>STUDY_INCOMPLETE_NOT_ZIPPABLE: returned for the following rif40_studies.study_state codes/meanings:
-	 *     <ul>
-	 *	     <li>C: created, not verified;</li>
-	 *	     <li>V: verified, but no other work done; [NOT USED BY MIDDLEWARE]</li>
-	 *	     <li>E: extracted imported or created, but no results or maps created;</li> 
-	 *	     <li>R: initial results population, create map table; [NOT USED BY MIDDLEWARE] design]</li>
-	 *	     <li>W: R warning. [NOT USED BY MIDDLEWARE]</li>
-	 *     <ul>
-	 *   </li>
-	 *   <li>STUDY_FAILED_NOT_ZIPPABLE: returned for the following rif40_studies.study_state codes/meanings:
-	 *	     <li>G: Extract failure, extract, results or maps not created;</li> 
-	 *	     <li>F: R failure, R has caught one or more exceptions [depends on the exception handler]</li> 
-	 *   </li>
-	 *   <li>STUDY_EXTRACTABLE_NEEDS_ZIPPING: returned for the following rif40_studies.study_state code/meaning of: S: R success; 
-	 *       when the ZIP extrsct file has not yet been created
-	 *   </il>
-	 *   <li>STUDY_EXTRABLE_ZIPPID: returned for the following rif40_studies.study_statu  code/meaning of: S: R success; 
-	 *       when the ZIP extrsct file has been created
-	 *   </il>
-	 * </il>
-	 * </p>
-	 * <p>
-	 * Calls MSSQLStudyExtractManager.getExtractStatus()
-	 * </p>
-	 *
-	 * @param  _user 		Database username of logged on user.
-	 * @param  studyID 		Integer study identifier (database study_id field).
-	 *
-	 * @return 				Textual extract status 
-	 *						NULL on exception or permission denied by sqlConnectionManager
-	 */
-	public String getExtractStatus(
-			final User _user,
-			final String studyID) 
-					throws RIFServiceException {
-						
-						
-		String result = null;
-		RIFLogger rifLogger = RIFLogger.getLogger();
-		
-		//Defensively copy parameters and guard against blocked users
-		User user = User.createCopy(_user);
-		PGSQLConnectionManager sqlConnectionManager
-		= rifServiceResources.getSqlConnectionManager();			
-		
-		if (sqlConnectionManager.isUserBlocked(user) == true) {
-			return null;
-		}
+/**
+ * Get textual extract status of a study.                          
+ * <p>   
+ * This fucntion determines whether a study can be extracted from the database and the results returned to the user in a ZIP file 
+ * </p>
+ * <p>
+ * Returns the following textual strings:
+ * <il>
+ *   <li>STUDY_INCOMPLETE_NOT_ZIPPABLE: returned for the following rif40_studies.study_state codes/meanings:
+ *     <ul>
+ *	     <li>C: created, not verified;</li>
+ *	     <li>V: verified, but no other work done; [NOT USED BY MIDDLEWARE]</li>
+ *	     <li>E: extracted imported or created, but no results or maps created;</li> 
+ *	     <li>R: initial results population, create map table; [NOT USED BY MIDDLEWARE] design]</li>
+ *	     <li>W: R warning. [NOT USED BY MIDDLEWARE]</li>
+ *     <ul>
+ *   </li>
+ *   <li>STUDY_FAILED_NOT_ZIPPABLE: returned for the following rif40_studies.study_state codes/meanings:
+ *	     <li>G: Extract failure, extract, results or maps not created;</li> 
+ *	     <li>F: R failure, R has caught one or more exceptions [depends on the exception handler]</li> 
+ *   </li>
+ *   <li>STUDY_EXTRACTABLE_NEEDS_ZIPPING: returned for the following rif40_studies.study_state code/meaning of: S: R success; 
+ *       when the ZIP extrsct file has not yet been created
+ *   </il>
+ *   <li>STUDY_EXTRABLE_ZIPPID: returned for the following rif40_studies.study_statu  code/meaning of: S: R success; 
+ *       when the ZIP extrsct file has been created
+ *   </il>
+ * </il>
+ * </p>
+ * <p>
+ * Calls MSSQLStudyExtractManager.getExtractStatus()
+ * </p>
+ *
+ * @param  _user 		Database username of logged on user.
+ * @param  studyID 		Integer study identifier (database study_id field).
+ *
+ * @return 				Textual extract status 
+ *						NULL on exception or permission denied by sqlConnectionManager
+ */
+public String getExtractStatus(
+		final User _user,
+		final String studyID) 
+				throws RIFServiceException {
+					
+					
+	String result = null;
+	RIFLogger rifLogger = RIFLogger.getLogger();
+	
+	//Defensively copy parameters and guard against blocked users
+	User user = User.createCopy(_user);
+	PGSQLConnectionManager sqlConnectionManager
+	= rifServiceResources.getSqlConnectionManager();			
+	
+	if (sqlConnectionManager.isUserBlocked(user) == true) {
+		return null;
+	}
 
-		Connection connection = null;
-		try {
+	Connection connection = null;
+	try {
 
-			//Part II: Check for empty parameter values
-			FieldValidationUtility fieldValidationUtility
-			= new FieldValidationUtility();
-			fieldValidationUtility.checkNullMethodParameter(
-					"getExtractStatus",
-					"user",
-					user);
-			fieldValidationUtility.checkNullMethodParameter(
-					"getExtractStatus",
-					"studyID",
-					studyID);	
+		//Part II: Check for empty parameter values
+		FieldValidationUtility fieldValidationUtility
+		= new FieldValidationUtility();
+		fieldValidationUtility.checkNullMethodParameter(
+				"getExtractStatus",
+				"user",
+				user);
+		fieldValidationUtility.checkNullMethodParameter(
+				"getExtractStatus",
+				"studyID",
+				studyID);	
 
-			//Check for security violations
-			validateUser(user);
-			fieldValidationUtility.checkMaliciousMethodParameter(
-					"getExtractStatus", 
-					"studyID", 
-					studyID);
+		//Check for security violations
+		validateUser(user);
+		fieldValidationUtility.checkMaliciousMethodParameter(
+				"getExtractStatus", 
+				"studyID", 
+				studyID);
 
-			//Audit attempt to do operation
-			String auditTrailMessage
-			= RIFServiceMessages.getMessage("logging.getExtractStatus",
-					user.getUserID(),
-					user.getIPAddress(),
-					studyID);
-			rifLogger.info(
-					getClass(),
-					auditTrailMessage);
+		//Audit attempt to do operation
+		String auditTrailMessage
+		= RIFServiceMessages.getMessage("logging.getExtractStatus",
+				user.getUserID(),
+				user.getIPAddress(),
+				studyID);
+		rifLogger.info(
+				getClass(),
+				auditTrailMessage);
 
-			//Assign pooled connection
-			connection
-			= sqlConnectionManager.assignPooledWriteConnection(user);
+		//Assign pooled connection
+		connection
+		= sqlConnectionManager.assignPooledWriteConnection(user);
 
-			PGSQLRIFSubmissionManager sqlRIFSubmissionManager
-			= rifServiceResources.getRIFSubmissionManager();
-			RIFStudySubmission rifStudySubmission
-			= sqlRIFSubmissionManager.getRIFStudySubmission(
-					connection, 
-					user, 
-					studyID);
+		PGSQLRIFSubmissionManager sqlRIFSubmissionManager
+		= rifServiceResources.getRIFSubmissionManager();
+		RIFStudySubmission rifStudySubmission
+		= sqlRIFSubmissionManager.getRIFStudySubmission(
+				connection, 
+				user, 
+				studyID);
 
-			PGSQLStudyExtractManager studyExtractManager
-			= rifServiceResources.getSQLStudyExtractManager();
-			result=studyExtractManager.getExtractStatus(
-					connection, 
-					user, 
-					rifStudySubmission,
-					studyID);
+		PGSQLStudyExtractManager studyExtractManager
+		= rifServiceResources.getSQLStudyExtractManager();
+		result=studyExtractManager.getExtractStatus(
+				connection, 
+				user, 
+				rifStudySubmission,
+				studyID);
 
-		}
-		catch(RIFServiceException rifServiceException) {
-			//Audit failure of operation
-			logException(
-					user,
-					"getExtractStatus",
-					rifServiceException);	
-		}
-		finally {
-			rifLogger.info(getClass(), "get ZIP file extract status: " + result);
-			//Reclaim pooled connection
-			sqlConnectionManager.reclaimPooledWriteConnection(
-					user, 
-					connection);			
-		}	
-		
-		return result;
+	}
+	catch(RIFServiceException rifServiceException) {
+		//Audit failure of operation
+		logException(
+				user,
+				"getExtractStatus",
+				rifServiceException);	
+	}
+	finally {
+		rifLogger.info(getClass(), "get ZIP file extract status: " + result);
+		//Reclaim pooled connection
+		sqlConnectionManager.reclaimPooledWriteConnection(
+				user, 
+				connection);			
 	}	
+	
+	return result;
+}	
 ```
 
 **In virtually all cases the code is identical.**. 
@@ -483,152 +483,152 @@ This function does the principal work associated with the web service specificat
 * Exceptions are logged and re-thrown as a RIFServiceException
   
 ```
-	/**
-	 * Get textual extract status of a study.                          
-	 * <p>   
-	 * This fucntion determines whether a study can be extracted from the database and the results returned to the user in a ZIP file 
-	 * </p>
-	 * <p>
-	 * Returns the following textual strings:
-	 * <il>
-	 *   <li>STUDY_INCOMPLETE_NOT_ZIPPABLE: returned for the following rif40_studies.study_state codes/meanings:
-	 *     <ul>
-	 *	     <li>C: created, not verified;</li>
-	 *	     <li>V: verified, but no other work done; [NOT USED BY MIDDLEWARE]</li>
-	 *	     <li>E: extracted imported or created, but no results or maps created;</li> 
-	 *	     <li>R: initial results population, create map table; [NOT USED BY MIDDLEWARE] design]</li>
-	 *	     <li>W: R warning. [NOT USED BY MIDDLEWARE]</li>
-	 *     <ul>
-	 *   </li>
-	 *   <li>STUDY_FAILED_NOT_ZIPPABLE: returned for the following rif40_studies.study_state codes/meanings:
-	 *	     <li>G: Extract failure, extract, results or maps not created;</li> 
-	 *	     <li>F: R failure, R has caught one or more exceptions [depends on the exception handler]</li> 
-	 *   </li>
-	 *   <li>STUDY_EXTRACTABLE_NEEDS_ZIPPING: returned for the following rif40_studies.study_state code/meaning of: S: R success; 
-	 *       when the ZIP extrsct file has not yet been created
-	 *   </il>
-	 *   <li>STUDY_EXTRABLE_ZIPPID: returned for the following rif40_studies.study_status code/meaning of: S: R success; 
-	 *       when the ZIP extrsct file has been created
-	 *   </il>
-	 * </il>
-	 * </p>
-	 *
-	 * @param  connection	Database specfic Connection object assigned from pool
-	 * @param  user 		Database username of logged on user.
-	 * @param  rifStudySubmission 		RIFStudySubmission object.
-	 * @param  studyID 		Study_id (as text!).
-	 *
-	 * @return 				Textual extract status 
-	 * 
-	 * @exception  			RIFServiceException		Catches all exceptions, logs, and re-throws as RIFServiceException
-	 */
-	 public String getExtractStatus(
-			final Connection connection,
-			final User user,
-			final RIFStudySubmission rifStudySubmission,
-			final String studyID
-			)
-					throws RIFServiceException {
+/**
+ * Get textual extract status of a study.                          
+ * <p>   
+ * This fucntion determines whether a study can be extracted from the database and the results returned to the user in a ZIP file 
+ * </p>
+ * <p>
+ * Returns the following textual strings:
+ * <il>
+ *   <li>STUDY_INCOMPLETE_NOT_ZIPPABLE: returned for the following rif40_studies.study_state codes/meanings:
+ *     <ul>
+ *	     <li>C: created, not verified;</li>
+ *	     <li>V: verified, but no other work done; [NOT USED BY MIDDLEWARE]</li>
+ *	     <li>E: extracted imported or created, but no results or maps created;</li> 
+ *	     <li>R: initial results population, create map table; [NOT USED BY MIDDLEWARE] design]</li>
+ *	     <li>W: R warning. [NOT USED BY MIDDLEWARE]</li>
+ *     <ul>
+ *   </li>
+ *   <li>STUDY_FAILED_NOT_ZIPPABLE: returned for the following rif40_studies.study_state codes/meanings:
+ *	     <li>G: Extract failure, extract, results or maps not created;</li> 
+ *	     <li>F: R failure, R has caught one or more exceptions [depends on the exception handler]</li> 
+ *   </li>
+ *   <li>STUDY_EXTRACTABLE_NEEDS_ZIPPING: returned for the following rif40_studies.study_state code/meaning of: S: R success; 
+ *       when the ZIP extrsct file has not yet been created
+ *   </il>
+ *   <li>STUDY_EXTRABLE_ZIPPID: returned for the following rif40_studies.study_status code/meaning of: S: R success; 
+ *       when the ZIP extrsct file has been created
+ *   </il>
+ * </il>
+ * </p>
+ *
+ * @param  connection	Database specfic Connection object assigned from pool
+ * @param  user 		Database username of logged on user.
+ * @param  rifStudySubmission 		RIFStudySubmission object.
+ * @param  studyID 		Study_id (as text!).
+ *
+ * @return 				Textual extract status 
+ * 
+ * @exception  			RIFServiceException		Catches all exceptions, logs, and re-throws as RIFServiceException
+ */
+ public String getExtractStatus(
+		final Connection connection,
+		final User user,
+		final RIFStudySubmission rifStudySubmission,
+		final String studyID
+		)
+				throws RIFServiceException {
+	
+	String result=null;
+	File submissionZipFile = null;
+	String zipFileName="UNKNOWN";
 		
-		String result=null;
-		File submissionZipFile = null;
-		String zipFileName="UNKNOWN";
-			
-		try {
-			//Establish the phrase that will be used to help name the main zip
-			//file and data files within its directories
-			
-			String studyStatus=getRif40StudyState(connection, studyID);
-			
-			if (studyStatus == null) { 	// Study ID does not exist. You will not get this
-										// [this is raised as an exception in the calling function: RIFStudySubmission.getRIFStudySubmission()]
-				throw new Exception("STUDY_NOT_FOUND: " + studyID);
-			}
-					
-			if (result != null && studyStatus != null) { 
-				switch (studyStatus.charAt(0)) {
-					case 'C':
-					case 'V':
-					case 'E':
-					case 'R':
-					case 'W':
-						result="STUDY_INCOMPLETE_NOT_ZIPPABLE";
-						break;
-					case 'G':
-					case 'F':
-						result="STUDY_FAILED_NOT_ZIPPABLE";
-						break;
-					case 'S':	/* R success */
-						break;
-					default:
-						throw new Exception("Invalid rif40_studies.study_state: " + studyStatus);
-				}
-			}
-			
-			if (result == null) {
-				String baseStudyName 
-				= createBaseStudyFileName(rifStudySubmission, studyID);
+	try {
+		//Establish the phrase that will be used to help name the main zip
+		//file and data files within its directories
+		
+		String studyStatus=getRif40StudyState(connection, studyID);
+		
+		if (studyStatus == null) { 	// Study ID does not exist. You will not get this
+									// [this is raised as an exception in the calling function: RIFStudySubmission.getRIFStudySubmission()]
+			throw new Exception("STUDY_NOT_FOUND: " + studyID);
+		}
 				
-				submissionZipFile = createSubmissionZipFile(
-						user,
-						baseStudyName);
-				zipFileName=submissionZipFile.getAbsolutePath();
-				if (submissionZipFile.isFile()) { // ZIP file exists - no need to recreate
-					result="STUDY_EXTRABLE_ZIPPID";
-				}
-				else { // No zip file 
-					result="STUDY_EXTRACTABLE_NEEDS_ZIPPING";
-				}
+		if (result != null && studyStatus != null) { 
+			switch (studyStatus.charAt(0)) {
+				case 'C':
+				case 'V':
+				case 'E':
+				case 'R':
+				case 'W':
+					result="STUDY_INCOMPLETE_NOT_ZIPPABLE";
+					break;
+				case 'G':
+				case 'F':
+					result="STUDY_FAILED_NOT_ZIPPABLE";
+					break;
+				case 'S':	/* R success */
+					break;
+				default:
+					throw new Exception("Invalid rif40_studies.study_state: " + studyStatus);
 			}
 		}
-		catch(Exception exception) {
-			rifLogger.error(this.getClass(), "PGSQLStudyExtractManager ERROR", exception);
-				
-			String errorMessage
-				= RIFServiceMessages.getMessage(
-					"sqlStudyStateManager.error.unableToGetExtractStatus",
-					user.getUserID(),
-					studyID,
-					zipFileName);
-			RIFServiceException rifServiceExeption
-				= new RIFServiceException(
-					RIFServiceError.ZIPFILE_GET_STATUS_FAILED, 
-					errorMessage);
-			throw rifServiceExeption;
-		}
 		
-		return result;
+		if (result == null) {
+			String baseStudyName 
+			= createBaseStudyFileName(rifStudySubmission, studyID);
+			
+			submissionZipFile = createSubmissionZipFile(
+					user,
+					baseStudyName);
+			zipFileName=submissionZipFile.getAbsolutePath();
+			if (submissionZipFile.isFile()) { // ZIP file exists - no need to recreate
+				result="STUDY_EXTRABLE_ZIPPID";
+			}
+			else { // No zip file 
+				result="STUDY_EXTRACTABLE_NEEDS_ZIPPING";
+			}
+		}
 	}
+	catch(Exception exception) {
+		rifLogger.error(this.getClass(), "PGSQLStudyExtractManager ERROR", exception);
+			
+		String errorMessage
+			= RIFServiceMessages.getMessage(
+				"sqlStudyStateManager.error.unableToGetExtractStatus",
+				user.getUserID(),
+				studyID,
+				zipFileName);
+		RIFServiceException rifServiceExeption
+			= new RIFServiceException(
+				RIFServiceError.ZIPFILE_GET_STATUS_FAILED, 
+				errorMessage);
+		throw rifServiceExeption;
+	}
+	
+	return result;
+}
 
-	public String getRif40StudyState(
-			final Connection connection,
-			final String studyID)
-					throws Exception {
-						
-		//get study_state
-		SQLGeneralQueryFormatter studyStatusQueryFormatter = new SQLGeneralQueryFormatter();	
-		studyStatusQueryFormatter.addQueryLine(0, "SELECT a.study_state");
-		studyStatusQueryFormatter.addQueryLine(0, "FROM rif40.rif40_studies a");
-		studyStatusQueryFormatter.addQueryLine(0, "WHERE a.study_id = ?");
+public String getRif40StudyState(
+		final Connection connection,
+		final String studyID)
+				throws Exception {
 					
-		ResultSet studyStatusResultSet = null;
-		String studyStatus = null;
-		
-		try {
-			logSQLQuery("getRif40StudyState", studyStatusQueryFormatter, studyID);
-			PreparedStatement studyStatusStatement = createPreparedStatement(connection, studyStatusQueryFormatter);
-			studyStatusStatement.setInt(1, Integer.parseInt(studyID));	
-			studyStatusResultSet = studyStatusStatement.executeQuery();
-			studyStatusResultSet.next();
-			studyStatus = studyStatusResultSet.getString(1);
-		}
-		catch (Exception exception) {
-			rifLogger.error(this.getClass(), "Error in SQL Statement: >>> " + lineSeparator + studyStatusQueryFormatter.generateQuery(),
-				exception);
-			throw exception;
-		}
-		return studyStatus;
-	}		
+	//get study_state
+	SQLGeneralQueryFormatter studyStatusQueryFormatter = new SQLGeneralQueryFormatter();	
+	studyStatusQueryFormatter.addQueryLine(0, "SELECT a.study_state");
+	studyStatusQueryFormatter.addQueryLine(0, "FROM rif40.rif40_studies a");
+	studyStatusQueryFormatter.addQueryLine(0, "WHERE a.study_id = ?");
+				
+	ResultSet studyStatusResultSet = null;
+	String studyStatus = null;
+	
+	try {
+		logSQLQuery("getRif40StudyState", studyStatusQueryFormatter, studyID);
+		PreparedStatement studyStatusStatement = createPreparedStatement(connection, studyStatusQueryFormatter);
+		studyStatusStatement.setInt(1, Integer.parseInt(studyID));	
+		studyStatusResultSet = studyStatusStatement.executeQuery();
+		studyStatusResultSet.next();
+		studyStatus = studyStatusResultSet.getString(1);
+	}
+	catch (Exception exception) {
+		rifLogger.error(this.getClass(), "Error in SQL Statement: >>> " + lineSeparator + studyStatusQueryFormatter.generateQuery(),
+			exception);
+		throw exception;
+	}
+	return studyStatus;
+}		
 ```
 
 **In some cases the code is identical**. Principally Microsoft SQL Server has no concept on an object search path or **SYNONYM**s so requires 
@@ -655,7 +655,7 @@ Add error code to RIFServiceError enum to:
 * rapidInquiryFacility\rifServices\src\main\java\rifServices\system\RIFServiceError.java
 
 ```
-	ZIPFILE_GET_STATUS_FAILED,/* Unable to get Zipfile status*/
+ZIPFILE_GET_STATUS_FAILED,/* Unable to get Zipfile status*/
 ```
 
 ### 2.6.3 To add SQL statement debug to AbstractSQLManager properties file
@@ -674,47 +674,47 @@ getRif40StudyState=true
 
 * rapidInquiryFacility\rifWebApplication\src\main\webapp\WEB-INF\backend\services\rifs-back-requests.js
 ```
-				//Get Extract Status - can Zip file be created/fetched
-               self.getExtractStatus = function (username, studyID) {
-                    //http://localhost:8080/rifServices/studySubmission/pg/getExtractStatus=dwmorley&studyID=46
-                    return studySubmissionURL + DatabaseService.getDatabase() + 'getExtractStatus?userID=' + username + '&studyID=' + studyID;
-                };
+//Get Extract Status - can Zip file be created/fetched
+self.getExtractStatus = function (username, studyID) {
+	//http://localhost:8080/rifServices/studySubmission/pg/getExtractStatus=dwmorley&studyID=46
+	return studySubmissionURL + DatabaseService.getDatabase() + 'getExtractStatus?userID=' + username + '&studyID=' + studyID;
+};
 ```
 
 ## 3.2 Add to controller
 
 * rapidInquiryFacility\rifWebApplication\src\main\webapp\WEB-INF\dashboards\export\controllers\rifc-expt-export.js
 ```
-				$scope.setupZipButton = function setupZipButton() {
-					$scope.extractStatus=user.getExtractStatus(user.currentUser, $scope.studyID["exportmap"].study_id).then(function (res) {
-						if (res.data === "STUDY_EXTRACTABLE_NEEDS_ZIPPING") {			
-							$scope.exportTAG="Export Study Tables";
-							$scope.exportURL = undefined;
-							$scope.disableMapListButton=false;
-						}
-						else if (res.data === "STUDY_EXTRABLE_ZIPPID") {
-							$scope.exportURL = user.getZipFileURL(user.currentUser, $scope.studyID["exportmap"].study_id, 
-								$scope.exportLevel); // Set mapListButtonExport URL
-							$scope.exportTAG="Download Study Export";
-							$scope.disableMapListButton=false;
-						}
-						else if (res.data === "STUDY_INCOMPLETE_NOT_ZIPPABLE") {
-							$scope.exportTAG="Study Incomplete";
-							$scope.exportURL = undefined;
-							$scope.disableMapListButton=true;
-						}
-						else if (res.data === "STUDY_FAILED_NOT_ZIPPABLE") {
-							$scope.exportTAG="Study Failed";
-							$scope.exportURL = undefined;
-							$scope.disableMapListButton=true;
-						}
-						else {		
-							$scope.exportTAG="Study NOT Exportable";
-							$scope.exportURL = undefined;
-							$scope.disableMapListButton=true;
-						}
-					});
-				}
+$scope.setupZipButton = function setupZipButton() {
+	$scope.extractStatus=user.getExtractStatus(user.currentUser, $scope.studyID["exportmap"].study_id).then(function (res) {
+		if (res.data === "STUDY_EXTRACTABLE_NEEDS_ZIPPING") {			
+			$scope.exportTAG="Export Study Tables";
+			$scope.exportURL = undefined;
+			$scope.disableMapListButton=false;
+		}
+		else if (res.data === "STUDY_EXTRABLE_ZIPPID") {
+			$scope.exportURL = user.getZipFileURL(user.currentUser, $scope.studyID["exportmap"].study_id, 
+				$scope.exportLevel); // Set mapListButtonExport URL
+			$scope.exportTAG="Download Study Export";
+			$scope.disableMapListButton=false;
+		}
+		else if (res.data === "STUDY_INCOMPLETE_NOT_ZIPPABLE") {
+			$scope.exportTAG="Study Incomplete";
+			$scope.exportURL = undefined;
+			$scope.disableMapListButton=true;
+		}
+		else if (res.data === "STUDY_FAILED_NOT_ZIPPABLE") {
+			$scope.exportTAG="Study Failed";
+			$scope.exportURL = undefined;
+			$scope.disableMapListButton=true;
+		}
+		else {		
+			$scope.exportTAG="Study NOT Exportable";
+			$scope.exportURL = undefined;
+			$scope.disableMapListButton=true;
+		}
+	});
+}
 ```
 
 The function ```$scope.setupZipButton();``` is then called at appropriate points in the controller so the export tag (button title), export 
