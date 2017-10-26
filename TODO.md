@@ -155,7 +155,7 @@ This is focussed on getting the RIF ready for testing by SAHSU and the CDC.
    * Dump adjacency matrix in R to CSV
    * Develop a script to re-run R without front end (i.e. recreate the R faults)
 
-2. Reporting study run to users:
+2. Reporting study run to users: [DONE]
 
    * Fix rifc-util-tabctrl.js to handle studies completing correctly; currently reports all studies and does not report errors from either
      the data extract or the R smoothing.
