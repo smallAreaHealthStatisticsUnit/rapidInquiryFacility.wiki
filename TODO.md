@@ -153,6 +153,7 @@ RIF TODO LIST
 15.	Add save study/comparison bands to file. Upload from file must have fields named ID,Band and can have 
     other fields (e.g. NAME). Names are restricted and a save to file option would be good. 
     File: rifd-dsub-maptable.js;
+	
 16. Map synchronisation issues:
 	* A change in geography from one study to another causes chaos in the data viewer and disease 
 	  mapping tabs. The best solution is to set both tabs to the same geography then set up the maps
@@ -160,7 +161,10 @@ RIF TODO LIST
 	* Chrome is the worst browser and often does not refresh unless the map setup is reapplied;
 	* Needs caching (i.e. the middleware slowes it down). This is particularily noticeable on 
 	  slow systems;
-17. Null zoomlevel error, appears when moving between the data viewer and the disease mapper. Made much more
+	  
+17. The map hover displays the *area_id* prperty and should also display the "name" property if it is available;
+
+18. Null zoomlevel error, appears when moving between the data viewer and the disease mapper. Made much more
     likely by changing from one geography to another! 	
 	```
 	11:58:59.708 XML Parsing Error: no element found
@@ -170,7 +174,7 @@ RIF TODO LIST
 	
     Appears to stop the "zoom" to map and then to study extent;
 	
-18. Memory leaks
+19. Memory leaks
 
 	* Layer orphan issues (fixed temporarily by removing the layer):
 	  ```
