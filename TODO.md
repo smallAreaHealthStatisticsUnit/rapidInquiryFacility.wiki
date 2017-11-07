@@ -162,7 +162,7 @@ RIF TODO LIST
 	* Needs caching (i.e. the middleware slowes it down). This is particularily noticeable on 
 	  slow systems;
 	  
-17. The map hover displays the *area_id* prperty and should also display the "name" property if it is available;
+17. The map hover displays the *area_id* prperty and should also display the *name* property if it is available;
 
 18. Null zoomlevel error, appears when moving between the data viewer and the disease mapper. Made much more
     likely by changing from one geography to another! 	
@@ -219,7 +219,7 @@ RIF TODO LIST
 		a leak! 60 javascript files were found to contain the string ```.length=```.
 	  * Lots of *_map()* objects leaking re-inforcing the above observations
 	  * SVG related leaks as seen above.
-	* Microsoft Edge does **NOT** leak. I beleive this is because the browser is much less 
+	* Microsoft Edge does **NOT** leak when doing nothing. I beleive this is because the browser is much less 
 	  aggressively asynchronous and the Leaflet asynchronous issues do not occur!
 	  
 # Database
