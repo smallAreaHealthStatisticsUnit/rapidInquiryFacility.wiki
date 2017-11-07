@@ -143,6 +143,7 @@ RIF TODO LIST
 	ERROR: API method "isLoggedIn" has a null "userID" parameter.
 	ERROR: Record "User" field "User ID" cannot be empty.
 	```
+	
     Normally reloading the RIF allows the user to logon again; although if the user is already logged on 
     the Middleware will not let the user log on a second time;
 	
@@ -161,25 +162,27 @@ RIF TODO LIST
 	  slow systems;
 17. Null zoomlevel error, appears when moving between the data viewer and the disease mapper. Made much more
     likely by changing from one geography to another! 	
-```
-11:58:59.708 XML Parsing Error: no element found
-Location: https://localhost:8080/rifServices/studyResultRetrieval/ms/getTileMakerTiles?userID=peter&geographyName=USA_2014&geoLevelSelectName=CB_2014_US_COUNTY_500K&zoomlevel=null&x=1&y=0
-Line Number 1, Column 1: 1 getTileMakerTiles:1:1
-```  
+	```
+	11:58:59.708 XML Parsing Error: no element found
+	Location: https://localhost:8080/rifServices/studyResultRetrieval/ms/getTileMakerTiles?userID=peter&geographyName=USA_2014&geoLevelSelectName=CB_2014_US_COUNTY_500K&zoomlevel=null&x=1&y=0
+	Line Number 1, Column 1: 1 getTileMakerTiles:1:1
+	```  
+	
     Appears to stop the "zoom" to map and then to study extent;
 	
 18. Memory leaks
 
 	* Layer orphan issues (fixed temporarily by removing the layer):
-	```
+	  ```
 		if (mapID === undefined) { // Occurs only on SQL Server!
-	//							Do nothing!						
+	  //							  Do nothing!						
 			$scope.consoleError("Null mapID; layer options: " + JSON.stringify(layer.options, null, 2));
 			if (layer !== undefined) {
 				layer.remove(); 	// Remove 
 			}
 		}
-	```
+	  ```
+	  
 	  This appears to only occur in SQL Server; this is probably because the SQL Server 
 	  code is faster.
 	  This has dealt with the symptoms, **not the cause**. The direct cause is the layer add 
@@ -205,6 +208,7 @@ Line Number 1, Column 1: 1 getTileMakerTiles:1:1
 					// A fix
 			};
 		```
+		
 		This may be a Chrome specific bug; as the original code **should** work. It is 
 		a widespread problem in the code; e.g. *clearTheMapOnError(mapID)* in 
 		*rifc-util-mapping.js*; and more testing is needed to determine if this really causes 
@@ -290,3 +294,6 @@ Needs to be specified.
 # Data Loading Tool
 
 Needs to be discussed with CDC.
+
+Peter Hambly
+November 2017
