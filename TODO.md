@@ -100,7 +100,9 @@ RIF TODO LIST
     ```
     The solution is to restart tomcat. Server reload needs to stop R. This requires a ```@WebListener 
 	[Context Listener (javax.servlet.ServletContextListener)]```.
-  
+
+9.  Log4j logging is not flushing new logs on day turn.
+	
 # JavaScript
 
 1.	Code mostly works - may need some tidying in places
