@@ -2,7 +2,7 @@ RIF TODO LIST
 =============
 
 * David Morley, September 2017
-* Peter Hambly, October 2017
+* Peter Hambly, October-November 2017
 
 # Contents
 
@@ -440,9 +440,9 @@ This is focussed on getting the RIF ready for testing by SAHSU and the CDC.
 ## November 2017
 
 * Prepare for SAHSU 30th with full SQL Server US SEER data demonstrator working on all supported Browsers [Chrome/Firefox/Edge] [Done]
-* Security Testing
+* Security testing and fixes
 
 Otherwise to be decided.
 
 Peter Hambly
-November 2017
+November 8th 2017
