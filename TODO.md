@@ -284,6 +284,9 @@ RIF TODO LIST
    
    Data is extracted SQL server in 35s and R INLA in 40s.
    
+   ![SEER Lung Cancer Disease Mapping](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/US_SEER_2.png)
+
+   
 # Security Testing
 
 205 unique URLs were tested using OWASP ZAP (https://www.owasp.org/index.php/OWASP_Zed_Attack_Proxy_Project) Ajax Spider
