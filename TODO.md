@@ -284,7 +284,7 @@ RIF TODO LIST
    
    Data is extracted SQL server in 35s and R INLA in 40s.
    
-   ![SEER Lung Cancer Disease Mapping](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/US_SEER_2.png)
+   ![SEER Lung Cancer Disease Mapping](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/US_SEER_2.PNG)
 
    
 # Security Testing
