@@ -158,7 +158,7 @@ RIF TODO LIST
     other fields (e.g. NAME). Names are restricted and a save to file option would be good. 
     File: rifd-dsub-maptable.js;
 	
-16. Map synchronisation issues:
+16. Map synchronisation issues: [Done: 18/12/2017]
 	* A change in geography from one study to another causes chaos in the data viewer and disease 
 	  mapping tabs. The best solution is to set both tabs to the same geography then set up the maps
 	  and finally zoom to map extent. This will fix the map to the correct location;
@@ -169,7 +169,7 @@ RIF TODO LIST
 17. The map hover displays the *area_id* prperty and should also display the *name* property if it is available [Done: 7/11/2017];
 
 18. Null zoomlevel error, appears when moving between the data viewer and the disease mapper. Made much more
-    likely by changing from one geography to another! 	
+    likely by changing from one geography to another! [Done: 18/12/2017]
 	```
 	11:58:59.708 XML Parsing Error: no element found
 	Location: https://localhost:8080/rifServices/studyResultRetrieval/ms/getTileMakerTiles?userID=peter&geographyName=USA_2014&geoLevelSelectName=CB_2014_US_COUNTY_500K&zoomlevel=null&x=1&y=0
@@ -178,7 +178,7 @@ RIF TODO LIST
 	
     Appears to stop the "zoom" to map and then to study extent;
 	
-19. Memory leaks
+19. Memory leaks [Done: 18/12/2017]
 
 	* Layer orphan issues (fixed temporarily by removing the layer):
 	  ```
@@ -223,8 +223,6 @@ RIF TODO LIST
 		a leak! 60 javascript files were found to contain the string ```.length=```.
 	  * Lots of *_map()* objects leaking re-inforcing the above observations
 	  * SVG related leaks as seen above.
-	* Microsoft Edge generally does **NOT** leak when doing nothing. I beleive this is because the browser is much less 
-	  aggressively asynchronous and the Leaflet asynchronous issues do not occur!
 	  
 # Database
 
@@ -239,7 +237,7 @@ RIF TODO LIST
 
 1. The Postgres port is slow. This is because by the logging function *rif40_log()* is not compiled in Postgres and therefore slow. Needs to 
    either be made acceptablely fast or the debug messages commented out. This particularily effects triggers. The Postgres SEER data is also 
-   extrscting 3x slower than SQL Server; this requires further analysis;
+   extrscting 3x slower than SQL Server; this requires further analysis; [Done: 6/11/2017]
 2. Data loading scripts needs to be made make independent - i.e. run from a single script like the SQL server ones, with one file/object;
 3. Patches needs to be merged.
 
@@ -289,7 +287,7 @@ RIF TODO LIST
    ![SEER Lung Cancer Disease Mapping](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/US_SEER_2.PNG)
 
    
-# Security Testing
+# Security Testing  [Done: 11/2017]
 
 205 unique URLs were tested using OWASP ZAP (https://www.owasp.org/index.php/OWASP_Zed_Attack_Proxy_Project) Ajax Spider
 
