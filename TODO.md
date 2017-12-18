@@ -425,6 +425,8 @@ Needs to be discussed with CDC.
 
 ### Database 
 
+Add the follow new fields:
+
 * Add statistical method to rif40_studies
 * Add population to map table (max, min, average, rate increase/decrease?), remove join from getAttributes
 * Add viewer/diseasemap[12]_mapping, export_date, last_update_date to rif40_studies
@@ -445,8 +447,8 @@ Needs to be discussed with CDC.
   * Angular exception handler
   * Alert messages list popup
   * Scan last 15s for duplicates not just the last message
-  * Limit new/coml,eted messages to within 30s of message time
-  * Kev's irritating messages caused by logout not waiting for the tab control status timer to stop:
+  * Limit new/completed messages to within 30s of message time
+  * Irritating logout messages:
     * ERROR: API method "isLoggedIn" has a null "userID" parameter.
 	* ERROR: Record "User" field "User ID" cannot be empty.
 
