@@ -223,6 +223,10 @@ RIF TODO LIST
 		a leak! 60 javascript files were found to contain the string ```.length=```.
 	  * Lots of *_map()* objects leaking re-inforcing the above observations
 	  * SVG related leaks as seen above.
+	* Leak actual caused by $watch synchronmisation in disease mapping D3 graphs. This was redrawing 
+	  the graphs several times per second! The actual leak was not fixed since it is small. The omly conclusion is to avoid
+	  overly complex directives as self modification will cause a re-run! 
+	* Code was restructured to remove mal-synchronisation issues and to parallelise tile and data fetching
 	  
 # Database
 
@@ -237,7 +241,7 @@ RIF TODO LIST
 
 1. The Postgres port is slow. This is because by the logging function *rif40_log()* is not compiled in Postgres and therefore slow. Needs to 
    either be made acceptablely fast or the debug messages commented out. This particularily effects triggers. The Postgres SEER data is also 
-   extrscting 3x slower than SQL Server; this requires further analysis; [Done: 6/11/2017]
+   extrscting 3x slower than SQL Server; this requires further analysis; [Done: 13/11/2017]
 2. Data loading scripts needs to be made make independent - i.e. run from a single script like the SQL server ones, with one file/object;
 3. Patches needs to be merged.
 
@@ -287,7 +291,7 @@ RIF TODO LIST
    ![SEER Lung Cancer Disease Mapping](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/US_SEER_2.PNG)
 
    
-# Security Testing  [Done: 11/2017]
+# Security Testing  [Done: 24/11/2017]
 
 205 unique URLs were tested using OWASP ZAP (https://www.owasp.org/index.php/OWASP_Zed_Attack_Proxy_Project) Ajax Spider
 
