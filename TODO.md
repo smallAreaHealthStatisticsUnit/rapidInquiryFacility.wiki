@@ -16,9 +16,10 @@ RIF TODO LIST
 - [Information Governance Tool](#information-governance-tool)
 - [Data Loading Tool](#data-loading-tool)
 - [Security Testing](#security-testing)
-- [PH October TODO](#ph-todo)
-  - [October 2017](#october-2017)
-  - [November 2017](#november-2017)
+- [PH TODO](#ph-todo)
+  - [December 2017](#december-2017)
+  - [January 2017](#january-2018)
+  - [February to March 2018](#february-to-march-02018)
 
 # Java
 
@@ -449,7 +450,7 @@ Needs to be discussed with CDC.
     * ERROR: API method "isLoggedIn" has a null "userID" parameter.
 	* ERROR: Record "User" field "User ID" cannot be empty.
 
-## February/March 2018
+## February to March 2018
 
 * Risk analysis middleware [Needs new Java developer]
 * SAHSU production system install [Needs new SAHSU System Administrator]	
