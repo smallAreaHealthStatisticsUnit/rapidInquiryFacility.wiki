@@ -3,6 +3,7 @@ RIF TODO LIST
 
 * David Morley, September 2017
 * Peter Hambly, October-December 2017
+* Peter Hambly, March 2018
 
 # Contents
 
@@ -16,16 +17,16 @@ RIF TODO LIST
 - [Information Governance Tool](#information-governance-tool)
 - [Data Loading Tool](#data-loading-tool)
 - [Security Testing](#security-testing)
-- [PH TODO](#ph-todo)
-  - [December 2017](#december-2017)
-  - [January 2018](#january-2018)
-  - [February to March 2018](#february-to-march-2018)
+- [TODO](#podo)
+  - [March to May 2018](#march-to-may-2018)
 
 # Java
 
 1.	Note that Kevin Garwood was the lead Java developer who left in March 2017. Since then there has not been a full-time Java developer 
     working on the RIF. The below are just things that I have noticed and not had the time and/or expertise in Java to fix.
 
+	Note: new lead Java developer (Martin  McCallion) to start on the 5th March 2018.
+	
 2.	DataStorageLayer is split into ms and pg. All web services have either /ms or /pg in the URL to signify which database is being used.
     This needs to be refactored into a common super class for both databases and dispense of the two separate lumps of code for each 
 	database type. The actual differences between ms and pg are not very big. The RIF works the way things are now, but there is a lot 
