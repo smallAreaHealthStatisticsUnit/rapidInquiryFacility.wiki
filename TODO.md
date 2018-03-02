@@ -419,8 +419,8 @@ Needs to be discussed with CDC.
 
 ## March to May 2018
 
-* Risk analysis middleware [Needs new Java developer]
-* SAHSU production system install [Needs new SAHSU System Administrator]	
+* Risk analysis middleware [Needs new Java developer: Martin McCallion]
+* SAHSU production system install [Needs new SAHSU System Administrator: Vakeesan Kingsley]	
 
 ### Database 
 
