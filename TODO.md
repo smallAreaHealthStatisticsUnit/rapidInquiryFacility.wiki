@@ -17,7 +17,7 @@ RIF TODO LIST
 - [Information Governance Tool](#information-governance-tool)
 - [Data Loading Tool](#data-loading-tool)
 - [Security Testing](#security-testing)
-- [TODO](#podo)
+- [TODO](#todo)
   - [March to May 2018](#march-to-may-2018)
 
 # Java
@@ -34,6 +34,9 @@ RIF TODO LIST
 
 	See: [Creating a new restful web service](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/Creating-a-new-restful-web-service)
 	for examples of this and a discussion of the solutions.
+	
+	A partial solution has been implemented for the ZIP and extract services as a proof of concept. Common SQL code
+	with port specific differences has been implmented.
 	
 3.	The R script uses ODBC. Now that JRI is used this can be changed to JDBC to allow Linux version of RIF. The JRI code has now been 
     isolated into RIF_odbc.R proior to conversion.
