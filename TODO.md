@@ -7,7 +7,7 @@ RIF TODO LIST
 
 # Contents
 
-- [Java](#java)
+- [Java Middleware](#java-middleware)
 - [JavaScript](#javascript)
 - [Database](#database)
   - [Missing information not stored in the database](#missing-information-not-stored-in-the-database)
@@ -18,9 +18,20 @@ RIF TODO LIST
 - [Data Loading Tool](#data-loading-tool)
 - [Security Testing](#security-testing)
 - [TODO](#todo)
-  - [March to May 2018](#march-to-may-2018)
+  - [April to May 2018](#april-to-may-2018)
+  - [June to July 2018](#june-to-july-2018)
+  - [August to September 2018](#august-to-september-2018)
+- [Wish list](#wish-list)
+  - [Middleware Wish list](#middleware-wish-list)
+  - [Front End Wish list](#front-end-wish-list)
+- [Issues](#issues)
+  - [Middleware Issues](#middleware-issues)
+  - [Front End Issues](#front-end-issues)
+  - [Database Issues](#database-issues)
+  - [Data loader Issues](#data-loader-issues)
+  - [Documentation Issues](#documentation-issues) 
 
-# Java
+# Java Middleware
 
 1.	Note that Kevin Garwood was the lead Java developer who left in March 2017. Since then there has not been a full-time Java developer 
     working on the RIF. The below are just things that I have noticed and not had the time and/or expertise in Java to fix.
@@ -414,47 +425,189 @@ Needs to be specified.
 # Data Loading Tool
 
 Needs to be discussed with CDC.
-
+	
 # TODO
 
-## March to May 2018
+## April to May 2018
 
-* Risk analysis middleware [Needs new Java developer: Martin McCallion]
-* SAHSU production system install [Needs new SAHSU System Administrator: Vakeesan Kingsley]	
+### Dependencies
 
-### Database 
+* RIF results field renaming specification [Brandon Parkes];
+* Statistical script for processing risk analysis [Brandon Parkes];
 
-* Add generate_series() to SQL Server port
-* Add t_rif40_warnings/rif40_warnings to contain warning messages on a study basis. Can be created 
-  by extract or R scripts. Add traps for:
-  * Out of range or null covariates by year;
-  * Missing years of numerator or denominator data;
-  * Males/females not present when requested in numerator or denominator; 
-  * ICD codes not present when requested in numerator.
-* Add population to map table (max, min, average, rate increase/decrease?), remove join from getAttributes
-* Add viewer/diseasemap[12]_mapping, export_date, last_update_date, comparison_geolevel_select, 
-  study_geolevel_select to rif40_studies
-* Create t_rif40_study_select/rif40_study_select, t_rif40_comparison_select/rif40_comparison_select
-  for areas/bands actually seleted by user
-* Add area name to results map table
-* Add default background layer support for geography (so sahsuland has no background)
-* Rename results fields as required
-* Add unique keys to description files on rif tables/projects/health themes to protect against 
-  Kev using them as a Key
-  
-### Front End
+### Middleware 
+
+* Risk analysis middleware [Martin McCallion];
+* Fixed logging rotation problems [Peter Hambly];
+
+### SAHSU RIF [Peter Hambly];
+
+* SAHSU production system install;
+* Build UK 2011 geography for RIF;
+* Dataloader documentation;
+* RIF system manager manual;
+
+### Database [Peter Hambly];
+
+  * Support for (rif data) views
+  * Production install script:
+    * Need to create schema called %NEWUSER% not "peter"
+    * Create dummy pgpass.conf for admin and user
+    * Check that %NEWSER% != "rif40"
+	
+## June to July 2018
+
+### Middleware 
+
+* Risk analysis middleware [Martin McCallion]
+* Data loader [Martin McCallion]
+
+### Front End [Peter Hambly]
 
 * Save and restore map state in the database
+* Sort popups in data viewer and disease maps [need to discuss]
+
+### Database [Peter Hambly]
+
+  * Add generate_series() to SQL Server port
+  * Add t_rif40_warnings/rif40_warnings to contain warning messages on a study basis. Can be created 
+    by extract or R scripts. Add traps for:
+    * Out of range or null covariates by year;
+    * Missing years of numerator or denominator data;
+    * Males/females not present when requested in numerator or denominator; 
+    * ICD codes not present when requested in numerator.
+    * Maljoin detection
+  * Add population to map table (max, min, average, rate increase/decrease?), remove join from getAttributes
+  * Add viewer/diseasemap[12]_mapping, export_date, last_update_date, comparison_geolevel_select, 
+    study_geolevel_select to rif40_studies
+  * Create t_rif40_study_select/rif40_study_select, t_rif40_comparison_select/rif40_comparison_select
+    for areas/bands actually seleted by user
+  * Add area name to results map table
+  * Add default background layer support for geography (so sahsuland has no background)
+  * Rename results fields as required
+  * Add unique keys to description files on rif tables/projects/health themes to protect against 
+    Kev using them as a Key
+
+### Front End [Peter Hambly]
+	
+* Generate the study setup JSON used by the web browser [this will need the missing database fields to be added, principally smoothing 
+  type].
+  This **MUST** be exactly the same information as generated by the front end!
 * Update study and re-generate ZIP file  
-* Alerts:
-  * Create an alert service (for use in directives etc)
-  * Angular exception handler
-  * Alert messages list popup
-  * Scan last 15s for duplicates not just the last message
-  * Limit new/completed messages to within 30s of message time
-  * Irritating logout messages:
-    * ERROR: API method "isLoggedIn" has a null "userID" parameter.
-	* ERROR: Record "User" field "User ID" cannot be empty.
+
+## August to September 2018
+
+RIF Handover [Peter Hambly]
+
+* Document TileMaker
+* Handover documentation as required
+* Assist with testing of production RIF system
+
+* Dataloader [Martin McCallion]
+
+# Wish list
+
+This is nice to have functionality that is on hold pending an assessment of need and/or technical feasibility
+
+## Middleware Wish list
+
+* Maps if feasible:
+  * Investigate vector grid styling, e.g. grid labels (I don't think it is possible)
+  * Get SVG to support layers: http://batik.2283329.n4.nabble.com/Combine-SVG-out-of-single-SVG-files-td3616984.html
+* Graphs if feasible:
+  * Add support for css <style> tags in fjreechart SVG generator. Also support for rgb to hex 
+    conversion for end color when graphic bar renderer used. 
+  
+## Front End Wish list
+
+* Extend PouchDB to base layer [probably will defer as not needed yet]
+ 
+# Issues
+
+## Middleware Issues
+
+* Logging not rotating properly at end of day. Thought to be caused by log4j threading issues. A simple fix would be to get the 
+  taxonomy service to use a separate logger; it may be necessary to replace log4j with SLF4J;
+
+## Front End Issues
+
+* Leaflet sync plugin not panning correctly. Was upgraded to current version as part of leak testing. Will regress and re-test.  
+* Choropleth panel: the breaks displayed may not be correct when e.g. changed the number of quantiles will result in zeros!
+
+## Database Issues
+
+* AreaName duplicates to be allowed; key enforcementment to be in the heirarchy table; this allows 
+  for duplicate county names within a state
+* Change CREATE study to run in own schema; create procedure to transfer study/map tables to correct schema 
+  and grant back permissions [i.e. remove security issue with current Postgres code; SQL Server does not have this issue]
+* Add t_rif40_study_areas trigger check (once per INSERT/UPDATE) for correct use of band_id in rif40_study_shares. 
+  Alternatively check in rif40_run_study
+* Rename offset in age_sex_groups (reserved keyword)	
+* USA_2014 integration: 
+  * RIF40_GEOGRAPHIES set up wrong: default study and comnparison area names use original field name, no setup field names
+    Tomcat error:
+```
+    AbstractSQLManager logSQLQuery 1rifServices.dataStorageLayer.pg.PGSQLRIFContextManager==
+    ==========================================================
+QUERY NAME:checkGeoLevelViewExistsQuery
+PARAMETERS:
+        1:"GEOID"
+        2:"USA_2014"
+        3:"1"
+
+SQL QUERY TEXT
+SELECT 1
+FROM
+   rif40_geolevels
+WHERE
+   geolevel_name=? AND
+   geography=?;
+
+==========================================================
+
+rifGenericLibrary.system.RIFServiceException: Record "Area types" with value "GEOID" not found in the database.
+        at rifServices.dataStorageLayer.pg.PGSQLRIFContextManager.checkGeoLevelSelectExists(PGSQLRIFContextManager.java:1192)
+        at rifServices.dataStorageLayer.pg.PGSQLRIFContextManager.validateCommonMethodParameters(PGSQLRIFContextManager.
+```
+  This is caused by the wrong setup in rif40_geogrpaphies (i.e. tilemaker)
+```
+sahsuland=> select * from rif40_geographies;
+ geography |               description                |   hierarchytable    | srid  | defaultcomparea  | defaultstudyarea | postal_population_table | postal_point_column | partition | max_geojson_digits |   geometrytable    |    tiletable    | minzoomlevel | maxzoomlevel |   adjacencytable
+-----------+------------------------------------------+---------------------+-------+------------------+------------------+-------------------------+---------------------+-----------+--------------------+--------------------+-----------------+--------------+--------------+---------------------
+ SAHSULAND | SAHSU Example geography                  | HIERARCHY_SAHSULAND | 27700 | SAHSU_GRD_LEVEL1 | SAHSU_GRD_LEVEL3 |                         |                     |         1 |                  6 | GEOMETRY_SAHSULAND | TILES_SAHSULAND |            6 |           11 | ADJACENCY_SAHSULAND
+ USA_2014  | US 2014 Census geography to county level | HIERARCHY_USA_2014  |  4269 | GEOID            | STATENS          |                         |                     |         1 |                  6 | GEOMETRY_USA_2014  | TILES_USA_2014  |            6 |            9 |
+(2 rows)
+```
+    Attempt at fix failed (trigger fault) 
+```
+UPDATE rif40_geographies
+   SET defaultcomparea  = 'CB_2014_US_STATE_500K'
+ WHERE defaultcomparea  = 'GEOID' AND geography = 'USA_2014';
+UPDATE rif40_geographies
+   SET defaultstudyarea = 'CB_2014_US_COUNTY_500K'
+ WHERE  geography = 'USA_2014';
+```
+  So the script was fixed, reload needed DELETE FROM rif40_covariates WHERE geography = 'USA_2014' adding.
+  This was fixed from before; I appear to have used an older script!
+  Also STATE was not a comparison are; this is probably a fault in the scripts. All flags should be set in *rif40_geolevels* 
+  Postgres run study middleware code not stopping on error!
+* Harden SQL Server port against SQL Injection getting past middleware into meta data
+* Disable guest logins on SQL Server
+
+## Data loader Issues
+
+  * TOTAL_FIELD should be total
+  * No covariate fields in data table
+  * Data loader to generate primary keys. PK on pop_sahsuland_pop_pk + cluster (see: v4_0_create_sahsuland.sql)
+  
+## Documentation Issues
+  
+* Add localhost notes to tomcat install doc; add network setup to SQL Server install notes; 
+  add notes on cross site scripting errors (caused by URL/webservices name mismatch); firefox example:
+  ```
+  GET XHR https://peter-pc:8080/rifServices/studySubmission/ms/getDatabaseType?userID=peter [HTTP/1.1 200  25ms]
+  09:09:31.552 Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at https://peter-pc:8080/rifServices/studySubmission/ms/getDatabaseType?userID=peter. (Reason: CORS header 'Access-Control-Allow-Origin' missing). 1 (unknown)
+  ```
 	
 Peter Hambly
-March 2nd 2018
+March 29th 2018
