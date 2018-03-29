@@ -436,7 +436,7 @@ Needs to be discussed with CDC.
 
 ## Milestones
 
-* April to May 2018: Build SAHSU production system; 
+* April to May 2018: Build SAHSU production system; support CDC in installing RIF
 * June to July 2018: Complete risk analysis; test SAHSU production system; remaining database related functionality:
   * Support for study extract warning messages
   * Remaining data required for study JSON file (areas actually selected by the user)
@@ -447,7 +447,6 @@ Needs to be discussed with CDC.
 
 | Who              | April to May 2018                                 | June to July 2018                        | August  to September 2018                     |
 |------------------|---------------------------------------------------|------------------------------------------|-----------------------------------------------|
-|                  |                                                   |                                          |                                               |
 | Peter Hambly     | Build SAHSU production system, UK 2011 geography  | test SAHSU production system             | RIF Handover to Martin McCallion              |
 |                  | Manuals: system manager, data loader, revise user | Remaining database related functionality | Handover SAHSU production system to Hima Daby |
 | Martin McCallion | Risk analysis                                     | Complete risk analysis                   | Data loader                                   |
