@@ -437,11 +437,13 @@ Needs to be discussed with CDC.
 ## Milestones
 
 * April to May 2018: Build SAHSU production system; support CDC in installing RIF
-* June to July 2018: Complete risk analysis; test SAHSU production system; remaining database related functionality:
+* June to July 2018: Complete risk analysis; test SAHSU production system; remaining database related 
+  functionality:
   * Support for study extract warning messages
   * Remaining data required for study JSON file (areas actually selected by the user)
   * Save and restore map state in the database
-* August to September 2018: RIF Handover - Peter Hambly to Martin McCallion; handover SAHSU production system to Hima Daby
+* August to September 2018: RIF Handover - Peter Hambly to Martin McCallion; handover SAHSU production 
+  system to Hima Daby; add risk analysis to SAHSU production system
 
 ### Chart
 
