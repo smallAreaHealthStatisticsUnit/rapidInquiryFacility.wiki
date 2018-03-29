@@ -18,6 +18,7 @@ RIF TODO LIST
 - [Data Loading Tool](#data-loading-tool)
 - [Security Testing](#security-testing)
 - [TODO](#todo)
+  - [Milestones](#milestones)
   - [April to May 2018](#april-to-may-2018)
   - [June to July 2018](#june-to-july-2018)
   - [August to September 2018](#august-to-september-2018)
@@ -34,7 +35,7 @@ RIF TODO LIST
 # Java Middleware
 
 1.	Note that Kevin Garwood was the lead Java developer who left in March 2017. Since then there has not been a full-time Java developer 
-    working on the RIF. The below are just things that I have noticed and not had the time and/or expertise in Java to fix.
+    working on the RIF.
 
 	Note: new lead Java developer (Martin  McCallion) to start on the 5th March 2018.
 	
@@ -52,7 +53,8 @@ RIF TODO LIST
 3.	The R script uses ODBC. Now that JRI is used this can be changed to JDBC to allow Linux version of RIF. The JRI code has now been 
     isolated into RIF_odbc.R proior to conversion.
 
-4.	Improved logging. [PH done September 2017]; including correct error recovery tracing.
+4.	Improved logging. [PH done September 2017]; including correct error recovery tracing. Note there are issues with
+    log4j log rotation.
 
 5.	Still A LOT of redundant, dead-end, stubbed, duplicate or unused code resulting from the lack of initial scoping as to what the RIF 
     was going to do.
@@ -74,11 +76,13 @@ RIF TODO LIST
 
 	```"map_areas":{"map_area":[{"id":"01.008","gid":8,"label":"01.008","band":1}]}```
 
-	THERE IS NOTHING IN THE MIDDLEWARE/DATABASE/R TO HANDLE RISK ANALYSIS (at least I don't think so)
+	THERE IS NOTHING IN THE MIDDLEWARE/R TO HANDLE RISK ANALYSIS (at least I don't think so). The Database is 
+	believed to be complete an the middleware should be able to parse the JSON without too much restructuring.
 
 	There exists a class 'DiseaseMappingStudy' this will probably form the basis of a risk 	mapping study processing via runStudyThread. 
 	Either by incorporating risk analysis into this class, or duplicating the class, renaming to RiskAnalysisStudy and adjusting to 
-	handle risk analysis.
+	handle risk analysis. Note that the type of the study is not known until it is parsed so the abstrst class will need
+    to identify the study type and have an appropriate getStudyType() method	
 
 	The best possible outcome here is that we just have to keep the diseaseMappingStudy class as it is (assuming that the extract table 
 	for disease mapping and risk analysis can be the same). Then, within this class there is some kind of switch that just sets of a 
@@ -88,7 +92,7 @@ RIF TODO LIST
 	mapping Bayesian INLA R script.
 
 7.  Data Extract ZIP file. PH completed initial middleware support. The middleware export functionality will 
-    shortly be modified to: [Done]
+    shortly be modified to: [Done PH]
 
     * Use numbered directories (1-100 etc) to reduce the number of files/directories per directory to 100. This is to improve filesystem 
 	  performance on Windows Tomcat servers [Done];
@@ -131,11 +135,11 @@ RIF TODO LIST
 	removing functionality.
 
 	PH suggestion: this may be best done in R. Will probably need a shapefile with the results in it. Proof of concept rifMapping.R script
-	in progress; awaiting data. [Done using Java]
+	in progress; awaiting data. [Done PH using Java]
 	
 3.	Save rifSubmission to text file (.JSON). This is currently done with a directive in JS and as such is a bit temperamental because of 
     various browser/security issues. We need a new middleware method to save the rifSubmission.txt as a 
-	.json file [see above]. [Done - implmented using middleware]
+	.json file [see above]. [Done PH - implmented using middleware]
 
 4.	Some of the references to parent and child scopes are messy and non-angular and may need looking at. But it does work. 
 
@@ -167,7 +171,7 @@ RIF TODO LIST
 	```
 	
     Normally reloading the RIF allows the user to logon again; although if the user is already logged on 
-    the Middleware will not let the user log on a second time;
+    the Middleware will not let the user log on a second time; [Done: 29/3/2018 PH]
 	
 14. The newest study completed when the RIF initialised is displayed, this does not change with even when 
     the user goes to the tab for the first time;
@@ -176,7 +180,7 @@ RIF TODO LIST
     other fields (e.g. NAME). Names are restricted and a save to file option would be good. 
     File: rifd-dsub-maptable.js;
 	
-16. Map synchronisation issues: [Done: 18/12/2017]
+16. Map synchronisation issues: [Done: PH 18/12/2017]
 	* A change in geography from one study to another causes chaos in the data viewer and disease 
 	  mapping tabs. The best solution is to set both tabs to the same geography then set up the maps
 	  and finally zoom to map extent. This will fix the map to the correct location;
@@ -187,7 +191,7 @@ RIF TODO LIST
 17. The map hover displays the *area_id* prperty and should also display the *name* property if it is available [Done: 7/11/2017];
 
 18. Null zoomlevel error, appears when moving between the data viewer and the disease mapper. Made much more
-    likely by changing from one geography to another! [Done: 18/12/2017]
+    likely by changing from one geography to another! [Done: PH 18/12/2017]
 	```
 	11:58:59.708 XML Parsing Error: no element found
 	Location: https://localhost:8080/rifServices/studyResultRetrieval/ms/getTileMakerTiles?userID=peter&geographyName=USA_2014&geoLevelSelectName=CB_2014_US_COUNTY_500K&zoomlevel=null&x=1&y=0
@@ -196,7 +200,7 @@ RIF TODO LIST
 	
     Appears to stop the "zoom" to map and then to study extent;
 	
-19. Memory leaks [Done: 18/12/2017]
+19. Memory leaks [Done: PH 18/12/2017]
 
 	* Layer orphan issues (fixed temporarily by removing the layer):
 	  ```
@@ -250,10 +254,12 @@ RIF TODO LIST
 
 ## Missing information not stored in the database
 
-1.	Retrieve information on a completed study. Used in the info button in disease mapping and data viewer. The database cannot return 
-    all the required information. This requires changes to both the backend and middleware.
+1.	Retrieve information on a completed study. Used in the info button in disease mapping and data viewer. 
+    The database cannot return all the required information. This requires changes to both the backend and 
+	middleware. [Planned PH]
 
-2.	I'm not sure the statistical method is being stored in the database correctly, that is it is always NONE. [Done]
+2.	I'm not sure the statistical method is being stored in the database correctly, that is it is always NONE. 
+    [Done PH]
 
 ## Postgres Port
 
@@ -309,7 +315,7 @@ RIF TODO LIST
    ![SEER Lung Cancer Disease Mapping](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Progress%20Reports/Screenshots/US_SEER_2.PNG)
 
    
-# Security Testing  [Done: 24/11/2017]
+# Security Testing  [Done: PH 24/11/2017]
 
 205 unique URLs were tested using OWASP ZAP (https://www.owasp.org/index.php/OWASP_Zed_Attack_Proxy_Project) Ajax Spider
 
@@ -428,6 +434,15 @@ Needs to be discussed with CDC.
 	
 # TODO
 
+## Milestones
+
+* April to May 2018: Build SAHSU test system; 
+* June to July 2018: Complete risk analysis; test SAHSU test system; remaining database related functionality:
+  * Suport for study extract warning messages
+  * Remaining data required for study JSON file (areas actually selected by the user)
+  * Save and restore map state in the database
+* August to September 2018: RIF Handover - Peter Hambly to MArtin McCallion; handover SAHSU test system to Hima Daby
+
 ## April to May 2018
 
 ### Dependencies
@@ -449,11 +464,12 @@ Needs to be discussed with CDC.
 
 ### Database [Peter Hambly];
 
-  * Support for (rif data) views
-  * Production install script:
-    * Need to create schema called %NEWUSER% not "peter"
-    * Create dummy pgpass.conf for admin and user
-    * Check that %NEWSER% != "rif40"
+* Support for (rif data) views;
+* Fix maljoin in extract with covariates;
+* Production install script:
+  * Need to create schema called %NEWUSER% not "peter"
+  * Create dummy pgpass.conf for admin and user
+  * Check that %NEWSER% != "rif40"
 	
 ## June to July 2018
 
@@ -469,24 +485,24 @@ Needs to be discussed with CDC.
 
 ### Database [Peter Hambly]
 
-  * Add generate_series() to SQL Server port
-  * Add t_rif40_warnings/rif40_warnings to contain warning messages on a study basis. Can be created 
-    by extract or R scripts. Add traps for:
-    * Out of range or null covariates by year;
-    * Missing years of numerator or denominator data;
-    * Males/females not present when requested in numerator or denominator; 
-    * ICD codes not present when requested in numerator.
-    * Maljoin detection
-  * Add population to map table (max, min, average, rate increase/decrease?), remove join from getAttributes
-  * Add viewer/diseasemap[12]_mapping, export_date, last_update_date, comparison_geolevel_select, 
-    study_geolevel_select to rif40_studies
-  * Create t_rif40_study_select/rif40_study_select, t_rif40_comparison_select/rif40_comparison_select
-    for areas/bands actually seleted by user
-  * Add area name to results map table
-  * Add default background layer support for geography (so sahsuland has no background)
-  * Rename results fields as required
-  * Add unique keys to description files on rif tables/projects/health themes to protect against 
-    Kev using them as a Key
+* Add generate_series() to SQL Server port
+* Add t_rif40_warnings/rif40_warnings to contain warning messages on a study basis. Can be created 
+  by extract or R scripts. Add traps for:
+  * Out of range or null covariates by year;
+  * Missing years of numerator or denominator data;
+  * Males/females not present when requested in numerator or denominator; 
+  * ICD codes not present when requested in numerator.
+  * Maljoin detection
+* Add population to map table (max, min, average, rate increase/decrease?), remove join from getAttributes
+* Add viewer/diseasemap[12]_mapping, export_date, last_update_date, comparison_geolevel_select, 
+  study_geolevel_select to rif40_studies
+* Create t_rif40_study_select/rif40_study_select, t_rif40_comparison_select/rif40_comparison_select
+  for areas/bands actually seleted by user
+* Add area name to results map table
+* Add default background layer support for geography (so sahsuland has no background)
+* Rename results fields as required
+* Add unique keys to description files on rif tables/projects/health themes to protect against 
+  Kev using them as a Key
 
 ### Front End [Peter Hambly]
 	
@@ -494,6 +510,8 @@ Needs to be discussed with CDC.
   type].
   This **MUST** be exactly the same information as generated by the front end!
 * Update study and re-generate ZIP file  
+* Support for t_rif40_study_select/rif40_study_select, t_rif40_comparison_select/rif40_comparison_select
+  for areas/bands actually seleted by user
 
 ## August to September 2018
 
