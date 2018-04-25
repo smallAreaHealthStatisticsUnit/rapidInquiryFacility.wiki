@@ -23,6 +23,7 @@ Welcome to the rapidInquiryFacility wiki!
     - [6.2.1 Building the RIF SQL Server Database](#621-building-the-rif-sql-server-database)
     - [6.2.2 Installing the RIF SQL Server Database](#622-installing-the-rif-sql-server-database)
   - [6.3 Web Services](#63-web-services)
+    - [6.3.1 Taxonomy Services](631-taxonomy-services)
   - [6.4 Data Loading](#64-data-loading)
     - [6.4.1 Manual Data Loading](#641-manual-data-loading)
     - [6.4.2 Using the Data Loading Tool](#642-using-the-data-Loading-tool)
@@ -265,6 +266,10 @@ See: [Installing the RIF SQL Server database from a SAHSU supplied database expo
 ## 6.3 Web Services
 
 See: [Building RIF web services from github and installing securely in Tomcat](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifWebApplication/Readme.md)
+
+### 6.3.1 Taxonomy Services
+
+See: [RIF Taxonomy Services](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/wiki/Taxonmomy-Services.md)
 
 ## 6.4 Data Loading
 
