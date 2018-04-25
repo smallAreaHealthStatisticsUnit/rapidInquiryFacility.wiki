@@ -4,11 +4,11 @@ RIF Taxonomy Services
 # Contents
 
 - [1. Introduction](#1-introduction)
-  - [1.1 Configuration](#11-Configuration)
+  - [1.1 Configuration](#11-configuration)
   - [1.2 How it works](#12-how-it-works)
 - [2. Adding ICD 9 and ICD 11 support](#2-adding-icd-9-and-icd-11-support)
-  - [2.1 ICD 9](#21-icd9)
-  - [2.2 ICD 11](#22-icd11)
+  - [2.1 ICD 9](#21-icd-9)
+  - [2.2 ICD 11](#22-icd-11)
 - [3. Adding new ontologies](#3-adding-new-ontologies)
   
 # 1. Introduction
