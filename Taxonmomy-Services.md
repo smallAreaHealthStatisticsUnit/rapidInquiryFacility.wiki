@@ -39,17 +39,22 @@ For a full ICD10 listing add the following SAHSU supplied files (in *Taxonomy se
 * *ClaML.dtd* [The XML specification used to parse *icdClaML2016ens.xml* supplied with it]
 
 The taxonomy services does not startup until the first first user logon. It has to load and process a 
-number of different data sources, it is possible if you are quick to get errors from the front end:
+number of different data sources, it is possible if you are quick to get the error "The system for supporting the 
+taxonomy services has not yet been initialised" from the front end:
 
 * Investigations tab: Searching ICD codes;
 * Export: Save completed study
 * Export: Export study tables
 
-![alt text](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifWebApplication/taxonomy_sevice_error.png?raw=true "Taxonomy Services error")
+![alt text](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifWebApplication/taxonomy_sevice_warning.png?raw=true "Taxonomy Services warning")
 
 These will go away if you wait!
 
-Startup log:
+Errors, which are normally caused by configuration issues are displayed as:
+
+![alt text](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifWebApplication/taxonomy_sevice_error.png?raw=true "Taxonomy Services error")
+
+Look in the startup log. This is the normal case:
 
 ```
 08:03:17.131 [http-nio-8080-exec-8] INFO  rifGenericLibrary.util.TaxonomyLogger : [TaxonomyLogger]: Created TaxonomyLogger: rifGenericLibrary.util.TaxonomyLogger
@@ -64,7 +69,7 @@ icd101/1TaxonomyParser: ICD Taxonomy Service read: "C:\Program Files\Apache Soft
 icd101/1TaxonomyParser: ICD Taxonomy Service initialised: ICD 10 is a classification of diseases..
 ```
 
-Taxonomy services configuration file *TaxonomyServicesConfiguration.xml*:
+Check the taxonomy services configuration file *TaxonomyServicesConfiguration.xml*:
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -214,7 +219,7 @@ The taxonomy services has the following issues:
 * Initialization: remove annoying messages caused by initialization by run the initialization in a 
   service context listener, to the taxonomy service is initialized on service start; not first call;
 * List contains ICD 10 chapters. These should be removed from the list as they contain no identifiers,
-  e.g. Chapter II Neoplasms contains an identifier of !!-NULL which is not convertible to a database query);
+  e.g. Chapter II Neoplasms contains an identifier of *II-NULL* which is not convertible to a database query);
 * Range queries, e.g. A15-A19 Tuberculosis (identifier A15-A19-ICD10) are not converted to a workable 
   database query.
 
