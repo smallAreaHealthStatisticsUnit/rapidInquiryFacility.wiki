@@ -10,6 +10,7 @@ RIF Taxonomy Services
   - [2.1 ICD 9](#21-icd-9)
   - [2.2 ICD 11](#22-icd-11)
 - [3. Adding new ontologies](#3-adding-new-ontologies)
+- [4. Issues](#4-issues)
   
 # 1. Introduction
 
@@ -32,13 +33,21 @@ directly from the WHO.
 For a full ICD10 listing add the following SAHSU supplied files (in *Taxonomy services configuration files*) to: 
 *%CATALINA_HOME%\conf* and restart tomcat
 
-* *icdClaML2016ens.xml* [WHO ICD 10 2016 data from: ????]
+* *icdClaML2016ens.xml* [WHO ICD 10 2016 data from: [WHO Classifications Download Area](http://apps.who.int/classifications/apps/icd/ClassificationDownloadNR/login.aspx?ReturnUrl=%2fclassifications%2fapps%2ficd%2fClassificationDownload%2fdefault.aspx).
+  You will need to agree to a non commercial WHO license, declare your usage and create an account. 
 * *TaxonomyServicesConfiguration.xml* [The configuration file]
 * *ClaML.dtd* [The XML specification used to parse *icdClaML2016ens.xml* supplied with it]
 
 The taxonomy services does not startup until the first first user logon. It has to load and process a 
-number of different data sources
-[Taxonomy Services error](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifWebApplication/taxonomy_sevice_error.png?raw=true)
+number of different data sources, it is possible if you are quick to get errors from the front end:
+
+* Investigations tab: Searching ICD codes;
+* Export: Save completed study
+* Export: Export study tables
+
+![alt text](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifWebApplication/taxonomy_sevice_error.png?raw=true "Taxonomy Services error")
+
+These will go away if you wait!
 
 Startup log:
 
@@ -80,8 +89,8 @@ Taxonomy services configuration file *TaxonomyServicesConfiguration.xml*:
 
 The configuration file is read and parsed and then for each taxonomy service the &lt;ontology_service_class_name&gt;
 e.g. *taxonomyServices.ICDTaxonomyService* is loaded and the initialise() function called. 
-rapidInquiryFacility\taxonomyServices\src\main\java\taxonomyServices\ICDTaxonomyService.java then loads and 
-parses the file and sets a taxonomy services manager. The code for this is ion ICD10TaxonomyTermParser.java in 
+*taxonomyServices.ICDTaxonomyService.java* then loads and 
+parses the file and sets a taxonomy services manager. The code for this is in ICD10TaxonomyTermParser.java in 
 the rifGenericLibrary.taxonomyServices package. The taxonomy services manager is used by the taxonomy service 
 REST calls and then the front end.
  
@@ -134,11 +143,14 @@ The following do not appear to be in use:
 
 ## 2.1 ICD 9
 
-If you're wondering how an ICD 9 service could be made, you would make a class along the lines of 
-taxonomyServices.ICDTaxonomyService and ensure it implemented the interface 
+To create an ICD 9 service, you would make a class along the lines of 
+*taxonomyServices.ICDTaxonomyService* and ensure it implemented the interface 
 rifGenericLibrary.taxonomyServices.TaxonomyServiceAPI.  Note that most of the code used to support taxonomy 
 services is generic and does not rely on RIF concepts - this is why it is found in the 
 rifGenericLibrary.taxonomyServices package.
+
+This would need to parse the CSV file into a similar structure to that used by the CLaML parser and implement
+the required REST service callbacks. 
 
 ## 2.2 ICD 11
 
@@ -195,3 +207,15 @@ Currently all configured taxonomy services are loaded on service start.
 * Changes would be required to the *getTaxonomyServiceProviders* to filter on a named taxonomy and a 
   taxonomy parameter added to each taxonomy service.
 
+# 4. Issues
+
+The taxonomy services has the following issues:
+
+* Initialization: remove annoying messages caused by initialization by run the initialization in a 
+  service context listener, to the taxonomy service is initialized on service start; not first call;
+* List contains ICD 10 chapters. These should be removed from the list as they contain no identifiers,
+  e.g. Chapter II Neoplasms contains an identifier of !!-NULL which is not convertible to a database query);
+* Range queries, e.g. A15-A19 Tuberculosis (identifier A15-A19-ICD10) are not converted to a workable 
+  database query.
+
+These are intended to be resolved in the period May-September 2018 when ICD 9 support is added.
