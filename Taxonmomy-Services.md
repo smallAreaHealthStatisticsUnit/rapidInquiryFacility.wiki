@@ -63,7 +63,7 @@ Taxonomy services configuration file *TaxonomyServicesConfiguration.xml*:
 	<taxonomy_service>
 		<identifier>icd10</identifier>
 		<name>ICD Taxonomy Service</name>
-		<description>ICD 10 is a classification of diseases.</description>
+		<description>International classification of diseases and related health problems 10th revision (2016 version).</description>
 		<version>1.0</version>
 		<ontology_service_class_name>taxonomyServices.ICDTaxonomyService</ontology_service_class_name>
 		<parameters>
@@ -142,6 +142,51 @@ rifGenericLibrary.taxonomyServices package.
 
 ## 2.2 ICD 11
 
+Support for ICD 11 has been added to the ICDTaxonomyService; the parameter file is called *icd11_ClaML_file*.
+The following configuration would support both ICD10 and ICD11.
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<taxonomy_services>
+	<taxonomy_service>
+		<identifier>icd10</identifier>
+		<name>ICD Taxonomy Service</name>
+		<description>International classification of diseases and related health problems 10th revision (2016 version).</description>
+		<version>1.0</version>
+		<ontology_service_class_name>taxonomyServices.ICDTaxonomyService</ontology_service_class_name>
+		<parameters>
+			<parameter>
+				<name>icd10_ClaML_file</name>
+				<value>icdClaML2016ens.xml</value>
+			</parameter>
+		</parameters>
+	</taxonomy_service>
+
+	<taxonomy_service>
+		<identifier>icd10</identifier>
+		<name>ICD Taxonomy Service</name>
+		<description>International classification of diseases and related health problems 11th revision (2018 version).</description>
+		<version>1.0</version>
+		<ontology_service_class_name>taxonomyServices.ICDTaxonomyService</ontology_service_class_name>
+		<parameters>
+			<parameter>
+				<name>icd11_ClaML_file</name>
+				<value>icd11ClaML2018ens.xml</value>
+			</parameter>
+		</parameters>
+	</taxonomy_service>
+</taxonomy_services>
+```
+
+There are a number of inter related assumptions here that may not be correct:
+
+* The same CLaML data type description is used by ICD 10 and 11
+* The ICD 10 parser can parse the ICD 11 CLaML
+* ICD 11 codes will be set in the same way as ICD 10 (is the histology separate or part of the code or both 
+  and therefore data provider dependent)
+  
+Whilst it would be useful for the RIF to support ICD 11 as a training and familiarization; medical data containing 
+ICD 11 code is probably a decade away.  
 
 # 3. Adding new ontologies
 
