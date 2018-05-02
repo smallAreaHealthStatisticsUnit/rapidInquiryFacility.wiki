@@ -499,12 +499,31 @@ Needs to be discussed with CDC.
 
 ### Front End [Peter Hambly]
 
+#### High Priority
+
+* Package front end as WAR
+* Login screen: focus on user name field: https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/issues/22
+* Able to load, save and run risk analysis studies
+* Able to choose continuous covariate variables (not currently supported) https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/issues/20
+  
+#### Low Priority
+
 * Save and restore map state in the database;
 * Sort popups in data viewer and disease maps [need to discuss]
 
 ### Database [Peter Hambly]
 
+#### High Priority
+
 * Add generate_series() to SQL Server port;
+* Fix predefined_groiup name issues - should be length 30 in t_rif40_inv_conditions: https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/issues/21
+* Save risk analysis bands as geojson in the database and the save file. Circle may need conversion to geojson (as a polygon of many, many short, linestrings).
+* Save selection options (study and comparison resolution and selection geolevels, geolevels selected. Create 
+  t_rif40_study_select/rif40_study_select, t_rif40_comparison_select/rif40_comparison_select for areas/bands actually selected by user;
+* Add area name to results map table;
+  
+#### Low Priority
+
 * Add t_rif40_warnings/rif40_warnings to contain warning messages on a study basis. Can be created 
   by extract or R scripts. Add traps for:
   * Out of range or null covariates by year;
@@ -515,9 +534,6 @@ Needs to be discussed with CDC.
 * Add population to map table (max, min, average, rate increase/decrease?), remove join from getAttributes;
 * Add viewer/diseasemap[12]_mapping, export_date, last_update_date, comparison_geolevel_select, 
   study_geolevel_select to rif40_studies;
-* Create t_rif40_study_select/rif40_study_select, t_rif40_comparison_select/rif40_comparison_select
-  for areas/bands actually seleted by user;
-* Add area name to results map table;
 * Add default background layer support for geography (so sahsuland has no background);
 * Rename results fields as required;
 * Add unique keys to description files on rif tables/projects/health themes to protect against 
@@ -554,7 +570,7 @@ This is nice to have functionality that is on hold pending an assessment of need
   * Investigate vector grid styling, e.g. grid labels (I don't think it is possible)
   * Get SVG to support layers: http://batik.2283329.n4.nabble.com/Combine-SVG-out-of-single-SVG-files-td3616984.html
 * Graphs if feasible:
-  * Add support for css <style> tags in fjreechart SVG generator. Also support for rgb to hex 
+  * Add support for css <style> tags in jfreechart SVG generator. Also support for rgb to hex 
     conversion for end color when graphic bar renderer used. 
   
 ## Front End Wish list
@@ -569,7 +585,7 @@ These are issues that have been noted but do not affect the running of the RIF
 
 * Logging not rotating properly at end of day. Thought to be caused by log4j threading issues. A simple fix would be to get the 
   taxonomy service to use a separate logger; it may be necessary to replace log4j with SLF4J; Logs will appear 
-  if you stop and start the RIF via the catalina scripts.
+  if you stop and start the RIF via the catalina scripts. [Fixed: 21/4/2018]
 
 ## Front End Issues
 
