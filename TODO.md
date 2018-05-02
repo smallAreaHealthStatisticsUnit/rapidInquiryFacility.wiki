@@ -445,6 +445,41 @@ Needs to be discussed with CDC.
 * August to September 2018: RIF Handover - Peter Hambly to Martin McCallion; handover SAHSU production 
   system to Hima Daby; add risk analysis to SAHSU production system
 
+### PH Final Deliverables
+
+These are to end of contract 10th October 2018
+
+1.	Laymen installation manual and technical manual for setting up RIF software installation on a new machine by any 
+    of the members of the RIF core team (i.e. Martin, Brandon and Fred) – 10th May 2018
+
+    (Instruction to be cross checked on ICL on site computers by SAHSU team before sign off)
+
+2.	Layman method for adding new user login. For both non-secured and secure environment ie private network. Provided as 
+    part of the database administrators manual. To be provided in SQL and requires database administration privileges. 
+	Automation to be a part of the future information governance tool – May 2018
+
+3.	UK geographies to be added and protocol for adding new geographies to the RIF to be available. Clear documented methods for adding new geographies. – May-June 2018
+
+4.	Straightforward way of adding data to the RIF database. Supply data formatting instructions to the SAHSU data team lead. – June 2018
+
+5.	Disease mapping and risk analysis: the same functionalities as originally included in the RIF 3.2 (except multiple 
+    investigations) should be included and working. Having additional functionalities (e.g. SatSCAN) would be good, but if not possible, clear guidance on how to add functionalities should be available. All the functionalities available in the beta-version should have been tested by the end of the contract period (with the support of the RIF team, including Aina and Fred). While Brandon and Martin will have key roles in the development of the risk analysis functionalities, you will oversee the integration into the RIF of the different pieces developed by each of them. – July 2018
+
+6.	ICD codes. Provide protocol for application notes. Will add support to the RIF for using ICD9, 10 and 11 
+    simultaneously if time permits – Aug 2018
+
+7.	Confounders. Sex and age defaults. Protocol on how to add and test other cofounders to be made available for the 
+    SAHSU team to be able to manage. such as socio-demographic status (Carstairs or IMD), ethnicity or smoking. – Aug 2018
+
+8.	TileMaker and TileViewer: Details of coding and troubleshooting suggestions provided and possible bug fixes. 
+    Both to be tested on differing geographies before handover. – Apr-Sep 2018
+
+9.	A complete manual describing the functionalities of the RIF and their use, to be developed with other members of 
+    the RIF team, including Brandon, Martin, Aina and Fred. To be kept current. – Apr-Sep 2018
+
+10.	Fully up to date Github repository, with clear annotations and explanations. To be kept current – Apr-Sep 2018
+
+
 ### Chart
 
 | Who              | April to May 2018                                 | June to July 2018                        | August  to September 2018                     |
@@ -465,11 +500,11 @@ Needs to be discussed with CDC.
 ### Middleware 
 
 * Risk analysis middleware [Martin McCallion];
-* Fixed logging rotation problems [Peter Hambly];
+* Fixed logging rotation problems [Peter Hambly - DONE];
 
 ### SAHSU RIF [Peter Hambly];
 
-* SAHSU production system install;
+* SAHSU production system install [DONE];
 * Build UK 2011 geography for RIF;
 * Dataloader documentation;
 * RIF system manager manual;
@@ -478,8 +513,8 @@ Needs to be discussed with CDC.
 ### Database [Peter Hambly];
 
 * Support for (rif data) views;
-* Fix maljoin in extract with covariates;
-* Production install script:
+* Fix maljoin in extract with covariates [DONE - in report not extract];
+* Production install script [DONE]:
   * Need to create schema called %NEWUSER% not "peter";
   * Create dummy pgpass.conf for admin and user;
   * Check that %NEWSER% != "rif40"
@@ -669,4 +704,4 @@ UPDATE rif40_geographies
   ```
 	
 Peter Hambly
-March 29th 2018
+May 2nd 2018
