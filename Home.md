@@ -283,10 +283,16 @@ See: [RIF Data Loader Manual](https://github.com/smallAreaHealthStatisticsUnit/r
 
 # 7. Manuals
 
-Currently there are two manuals:
+Currently there are eight manuals:
 
-* [RIF 4.0 Manual](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Documentation/RIF%20v4%200%20Manual.pdf)
-* [RIF 4.0 Data Loader Manual](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Documentation/RIF%20Data%20Loader%20Manual.pdf)
+- [RIF 4.0 Manual](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Documentation/RIF%20v4%200%20Manual.pdf)
+- [RIF 4.0 Data Loader Manual](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/Documentation/RIF%20Data%20Loader%20Manual.pdf)
+- [RIF Web Application and Middleware Installation](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifWebApplication/Readme.md)
+- [Windows Postgres Install using pg_dump and scripts](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/Postgres/production/windows_install_from_pg_dump.md)
+- [SQL Server Production Database Installation](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/SQLserver/production/INSTALL.md)
+- [Manual data loading](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifDatabase/DataLoaderData/DataLoading.md)
+- [Tile maker Manual](https://github.com/smallAreaHealthStatisticsUnit/rapidInquiryFacility/blob/master/rifNodeServices/tileMaker.md)
+- [Database Management Manual](databaseManagementManual.html)
 
 # 8. For Developers
 
